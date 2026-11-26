@@ -1,0 +1,146 @@
+<script setup lang="ts">
+import { computed, onMounted, ref } from "vue";
+import StudioSidebar from "./StudioSidebar.vue";
+import StudioHero from "./StudioHero.vue";
+import LiveCatalog from "./LiveCatalog.vue";
+import StudioDialog from "./StudioDialog.vue";
+import LoginPanel from "./LoginPanel.vue";
+import "../studio.css";
+import { useRoute, useRouter } from "vue-router";
+import { useStudioSession } from "../useStudioSession";
+import CreateDesign from "./CreateDesign.vue";
+import MyWorkspace from "./MyWorkspace.vue";
+const route = useRoute(),
+  router = useRouter();
+const session = useStudioSession();
+const { user } = session;
+onMounted(() => {
+  void session.init();
+});
+async function logout() {
+  try {
+    await session.logout();
+  } catch (error) {
+    notice.value = (error as Error).message;
+    modal.value = "账号提示";
+  }
+}
+function loggedIn() {
+  close();
+  void router.push("/my");
+}
+
+const active = computed(() => (route.path === "/my" ? "我的" : "创作"));
+const category = ref("全部分类");
+const query = ref("");
+const modal = ref("");
+const notice = ref("");
+function gallery() {
+  requestAnimationFrame(() =>
+    document
+      .getElementById("template-gallery")
+      ?.scrollIntoView({ behavior: "smooth" })
+  );
+}
+function search(value: string) {
+  query.value = value.trim();
+  gallery();
+}
+function chooseCategory(value: string) {
+  category.value = value;
+  gallery();
+}
+async function navigate(value: string) {
+  if (value === "我的") {
+    await router.push("/my");
+    return;
+  }
+  await router.push("/");
+  if (value === "发现") gallery();
+  else
+    document
+      .querySelector(".studio-main")
+      ?.scrollTo({ top: 0, behavior: "smooth" });
+}
+function tool(value: string) {
+  notice.value = "";
+  const paths: Record<string, string> = {
+    自由创作: "create",
+    图片编辑: "edit",
+    图片裁剪: "crop",
+    人像抠图: "cutout",
+    批量处理: "batch",
+    全部工具: "all",
+  };
+  if (paths[value]) void router.push("/tools/" + paths[value]);
+}
+function close() {
+  modal.value = "";
+  notice.value = "";
+}
+</script>
+<template>
+  <div class="design-studio">
+    <StudioSidebar
+      :active="active"
+      :username="user?.nickname || user?.username"
+      @navigate="navigate"
+      @login="user ? navigate('我的') : (modal = '登录绘作设计')"
+      @create="tool('自由创作')"
+      @help="modal = '使用帮助'"
+    />
+    <main class="studio-main" :class="{ 'my-main': active === '我的' }">
+      <header class="studio-header">
+        <a class="wordmark" href="/">绘作设计 <span>灵感，由你定义</span></a>
+        <div class="header-actions">
+          <RouterLink v-if="user" to="/account">账户设置</RouterLink>
+          <RouterLink v-if="user" to="/jobs">任务中心</RouterLink>
+          <span class="internal-badge"><i />图片创作工作台</span
+          ><template v-if="user"
+            ><button class="account-chip" @click="navigate('我的')">
+              <span>{{ (user.nickname || user.username).slice(0, 1) }}</span
+              >{{ user.nickname || user.username }}</button
+            ><button class="logout-button" @click="logout">
+              退出
+            </button></template
+          ><button v-else class="header-login" @click="modal = '登录绘作设计'">
+            登录
+          </button>
+        </div>
+      </header>
+      <MyWorkspace
+        v-if="active === '我的'"
+        @login="modal = '登录绘作设计'"
+        @create="tool('自由创作')"
+      />
+      <StudioHero
+        v-else
+        :category="category"
+        @search="search"
+        @category="chooseCategory"
+        @tool="tool"
+      />
+      <div v-if="active !== '我的'" class="studio-content">
+        <LiveCatalog :category="category" :query="query" />
+      </div>
+    </main>
+    <StudioDialog
+      v-if="modal"
+      :title="modal"
+      :wide="modal === '创建设计'"
+      @close="close"
+    >
+      <LoginPanel v-if="modal === '登录绘作设计'" @success="loggedIn" />
+      <p v-else-if="modal === '账号提示'" role="alert">{{ notice }}</p>
+      <CreateDesign
+        v-else-if="modal === '创建设计'"
+        @login="modal = '登录绘作设计'"
+      />
+      <div v-else-if="modal === '使用帮助'" class="tool-panel">
+        <p>搜索或选择分类，找到想要的图片模板。</p>
+        <p>点击模板查看预览，使用左侧“创建”选择画布尺寸。</p>
+        <p>登录后可创建画布、导入图片，并在“我的”中管理已保存的作品。</p>
+      </div>
+    </StudioDialog>
+  </div>
+</template>

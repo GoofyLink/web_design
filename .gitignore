@@ -1,0 +1,56 @@
+.DS_Store
+node_modules
+dist
+
+stats.html
+# local env files
+.env.local
+.env.*.local
+
+# Log files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor directories and files
+.idea
+.vscode
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+dist/*
+dev-dist/*
+types/auto-imports.d.ts
+types/components.d.ts
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+
+# Generated caches and reports
+.cache/
+.vite/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+*.log
+Thumbs.db
+
+# Local UI verification screenshots (source assets remain included)
+/*-preview.png
+/*-mobile.png
+/*-debug.png
+/*-review.png
+/*-test.png
+/*-test.jpg
+
+# Upstream deployment workflows target the original author's infrastructure
+/.github/workflows/

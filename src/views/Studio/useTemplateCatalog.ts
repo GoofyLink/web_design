@@ -1,0 +1,217 @@
+import { onMounted, ref, shallowRef, watch } from "vue";
+import { useRouter } from "vue-router";
+import { studioRequest, useStudioSession } from "./useStudioSession";
+export interface PublicTemplate {
+  id: string;
+  title: string;
+  categoryId?: string;
+  tags?: string[];
+  width?: number;
+  height?: number;
+  cover: string;
+}
+export interface CatalogCategory {
+  id: string;
+  name: string;
+}
+export interface CatalogTopic {
+  id: string;
+  title: string;
+  description: string;
+  templates?: PublicTemplate[];
+}
+export function useTemplateCatalog(props: { category: string; query: string }) {
+  const router = useRouter(),
+    session = useStudioSession();
+  const categories = ref<CatalogCategory[]>([]),
+    topics = ref<CatalogTopic[]>([]),
+    items = ref<PublicTemplate[]>([]),
+    detail = shallowRef<PublicTemplate>(),
+    topic = shallowRef<CatalogTopic>();
+  const page = shallowRef(1),
+    total = shallowRef(0),
+    sort = shallowRef("latest"),
+    ratio = shallowRef(""),
+    busy = shallowRef(false),
+    acting = shallowRef(false),
+    error = shallowRef(""),
+    notice = shallowRef(""),
+    login = shallowRef(false);
+  let generation = 0,
+    pending: (() => Promise<void>) | undefined;
+  const keys = new Map<string, string>();
+  const topicsPage = shallowRef(1), topicsTotal = shallowRef(0), topicsSlot = shallowRef("");
+  async function browseTopics(reset = false) {
+    if(reset) topicsPage.value=1;
+    error.value="";
+    try {const result=await studioRequest<{items:CatalogTopic[];total:number}>("/topics?"+new URLSearchParams({page:String(topicsPage.value),pageSize:"12",slot:topicsSlot.value}));topics.value=result.items;topicsTotal.value=result.total;}
+    catch(e){error.value=(e as Error).message;}
+  }
+  async function load() {
+    const current = ++generation;
+    busy.value = true;
+    error.value = "";
+    try {
+      if (topic.value) {
+        const result = await studioRequest<CatalogTopic>(
+          "/topics/" + topic.value.id
+        );
+        if (current === generation) {
+          topic.value = result;
+          items.value = result.templates || [];
+          total.value = items.value.length;
+        }
+        return;
+      }
+      const categoryId =
+        categories.value.find((c) => c.name === props.category)?.id || "";
+      const params = new URLSearchParams({
+        page: String(page.value),
+        pageSize: "24",
+        keyword: props.query,
+        categoryId,
+        sort: sort.value,
+        ratio: ratio.value,
+      });
+      const result = await studioRequest<{
+        items: PublicTemplate[];
+        total: number;
+      }>("/templates?" + params);
+      if (current === generation) {
+        items.value = result.items;
+        total.value = result.total;
+      }
+    } catch (e) {
+      if (current === generation) error.value = (e as Error).message;
+    } finally {
+      if (current === generation) busy.value = false;
+    }
+  }
+  async function preview(item: PublicTemplate) {
+    error.value = "";
+    notice.value = "";
+    acting.value = true;
+    try {
+      detail.value = await studioRequest<PublicTemplate>(
+        "/templates/" + item.id
+      );
+    } catch (e) {
+      error.value = (e as Error).message;
+    } finally {
+      acting.value = false;
+    }
+  }
+  async function authorized(action: () => Promise<void>) {
+    await session.init();
+    if (!session.user.value) {
+      pending = action;
+      login.value = true;
+      return;
+    }
+    await action();
+  }
+  async function useTemplate() {
+    const item = detail.value;
+    if (!item || acting.value) return;
+    await authorized(async () => {
+      acting.value = true;
+      error.value = "";
+      try {
+        let key = keys.get(item.id);
+        if (!key) {
+          key = crypto.randomUUID();
+          keys.set(item.id, key);
+        }
+        const result = await studioRequest<{ id: string }>(
+          "/templates/" + item.id + "/use",
+          {
+            method: "POST",
+            headers: { "Idempotency-Key": key },
+            body: JSON.stringify({ title: item.title }),
+          }
+        );
+        await router.push("/design/" + result.id);
+      } catch (e) {
+        error.value = (e as Error).message;
+      } finally {
+        acting.value = false;
+      }
+    });
+  }
+  async function favorite(add: boolean) {
+    const item = detail.value;
+    if (!item || acting.value) return;
+    await authorized(async () => {
+      acting.value = true;
+      error.value = "";
+      try {
+        await studioRequest("/favorites/" + item.id, {
+          method: add ? "PUT" : "DELETE",
+        });
+        notice.value = add ? "已加入我的收藏" : "已取消收藏";
+      } catch (e) {
+        error.value = (e as Error).message;
+      } finally {
+        acting.value = false;
+      }
+    });
+  }
+  async function loggedIn() {
+    login.value = false;
+    const action = pending;
+    pending = undefined;
+    if (action) await action();
+  }
+  function chooseTopic(value?: CatalogTopic) {
+    topic.value = value;
+    page.value = 1;
+    void load();
+  }
+  watch(
+    () => [props.category, props.query, sort.value, ratio.value],
+    () => {
+      topic.value = undefined;
+      if (page.value !== 1) page.value = 1;
+      else void load();
+    }
+  );
+  watch(page, () => void load());
+  onMounted(async () => {
+    busy.value = true;
+    try {
+      const home = await studioRequest<{
+        categories: CatalogCategory[];
+        topics: { items: CatalogTopic[] };
+      }>("/home");
+      categories.value = home.categories;
+      topics.value = home.topics.items;
+      await load();
+    } catch (e) {
+      error.value = (e as Error).message;
+      busy.value = false;
+    }
+  });
+  return {
+    topicsPage, topicsTotal, topicsSlot, browseTopics,
+    categories,
+    topics,
+    items,
+    detail,
+    topic,
+    page,
+    total,
+    sort,
+    ratio,
+    busy,
+    acting,
+    error,
+    notice,
+    login,
+    load,
+    preview,
+    useTemplate,
+    favorite,
+    loggedIn,
+    chooseTopic,
+  };
+}

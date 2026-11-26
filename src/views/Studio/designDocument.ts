@@ -1,0 +1,116 @@
+import { studioRequest } from "./useStudioSession";
+export interface DesignContent {
+  width: number;
+  height: number;
+  engine: string;
+  engineVersion: string;
+  schemaVersion: number;
+  coverAssetId?: string;
+  document: Record<string, any>;
+}
+export interface SavedDesign {
+  id: string;
+  title: string;
+  version: number;
+  content: DesignContent;
+}
+export function checkSize(width: number, height: number) {
+  if (
+    !Number.isInteger(width) ||
+    !Number.isInteger(height) ||
+    width < 1 ||
+    height < 1 ||
+    width > 8192 ||
+    height > 8192 ||
+    width * height > 40000000
+  )
+    throw new Error("宽高须为 1–8192 的整数，总像素不超过 4000 万");
+}
+export function blankContent(width: number, height: number): DesignContent {
+  checkSize(width, height);
+  return {
+    width,
+    height,
+    engine: "fabric",
+    engineVersion: "6.7.1",
+    schemaVersion: 1,
+    document: { version: "6.7.1", background: "#ffffff", objects: [] },
+  };
+}
+export async function uploadImage(file: File) {
+  if (
+    !["image/png", "image/jpeg", "image/webp"].includes(file.type) ||
+    file.size > 20 * 1024 * 1024
+  )
+    throw new Error("请选择 20 MB 以内的 PNG、JPG 或 WebP 图片");
+  const bitmap = await createImageBitmap(file);
+  const width = bitmap.width,
+    height = bitmap.height;
+  bitmap.close();
+  checkSize(width, height);
+  const body = new FormData();
+  body.append("file", file);
+  body.append("kind", "image");
+  const asset = await studioRequest<{ id: string }>("/assets", {
+    method: "POST",
+    body,
+  });
+  return { id: asset.id, width, height };
+}
+export async function imageContent(file: File) {
+  const asset = await uploadImage(file);
+  const content = blankContent(asset.width, asset.height);
+  content.coverAssetId = asset.id;
+  content.document.objects = [
+    {
+      type: "Image",
+      version: "6.7.1",
+      assetId: asset.id,
+      src: `asset:${asset.id}`,
+      left: 0,
+      top: 0,
+      width: asset.width,
+      height: asset.height,
+      scaleX: 1,
+      scaleY: 1,
+      originX: "left",
+      originY: "top",
+    },
+  ];
+  return content;
+}
+export async function createDesign(
+  title: string,
+  content: DesignContent,
+  key: string
+) {
+  return studioRequest<{ id: string; version: number }>("/designs", {
+    method: "POST",
+    headers: { "Idempotency-Key": key },
+    body: JSON.stringify({ title, content }),
+  });
+}
+export async function readLocalDesign(
+  file: File
+): Promise<{ title: string; content: DesignContent }> {
+  if (!file.name.toLowerCase().endsWith(".json") || file.size > 5 * 1024 * 1024)
+    throw new Error("请选择本站导出的设计 JSON 文件，最大 5 MB；暂不支持 PSD");
+  let data;
+  try {
+    data = JSON.parse(await file.text());
+  } catch {
+    throw new Error("设计文件不是有效的 JSON");
+  }
+  if (
+    data?.format !== "huizuo-design" ||
+    data?.version !== 1 ||
+    !data?.content?.document ||
+    !Array.isArray(data.content.document.objects)
+  )
+    throw new Error("不是本站支持的设计文件，请使用“保存到本地”导出的文件");
+  checkSize(data.content.width, data.content.height);
+  return {
+    title: String(data.title || "本地设计").slice(0, 100),
+    content: data.content,
+  };
+}

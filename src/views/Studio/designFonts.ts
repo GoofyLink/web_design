@@ -1,0 +1,28 @@
+import { studioRequest } from "./useStudioSession";
+const fonts = new Map<string, Promise<string>>();
+export function loadDesignFont(id: string): Promise<string> {
+  if (!/^\d+$/.test(id)) return Promise.reject(new Error("字体编号无效"));
+  const existing = fonts.get(id);
+  if (existing) return existing;
+  const pending = (async () => {
+    const ticket = await studioRequest<{ url: string }>(
+      `/assets/${id}/access-url`,
+      { method: "POST" }
+    );
+    if (!ticket.url.startsWith("/api/v1/")) throw new Error("字体地址无效");
+    const response = await fetch(ticket.url);
+    if (!response.ok) throw new Error("字体加载失败，请重试");
+    const family = `asset-font-${id}`;
+    const font = await new FontFace(
+      family,
+      await response.arrayBuffer()
+    ).load();
+    document.fonts.add(font);
+    return family;
+  })().catch((error) => {
+    fonts.delete(id);
+    throw error;
+  });
+  fonts.set(id, pending);
+  return pending;
+}

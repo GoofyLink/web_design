@@ -1,0 +1,264 @@
+.studio-tools {
+  height: 100dvh;
+  overflow-y: auto;
+  min-height: 100vh;
+  background: #f6f7fb;
+  color: #222638;
+  font-family: Inter, "Microsoft YaHei", sans-serif;
+  padding-bottom: 60px;
+}
+.studio-tools header {
+  height: 76px;
+  background: white;
+  border-bottom: 1px solid #eceef4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+}
+.studio-tools a {
+  text-decoration: none;
+  color: inherit;
+}
+.tools-brand {
+  font-size: 24px;
+  font-weight: 800;
+  color: #4965ed !important;
+}
+.studio-tools nav {
+  display: flex;
+  gap: 12px;
+  padding: 24px 5%;
+  flex-wrap: wrap;
+}
+.studio-tools nav a {
+  padding: 10px 18px;
+  border-radius: 10px;
+  color: #626b80;
+}
+.studio-tools nav .router-link-active {
+  background: #e7ecff;
+  color: #4761d9;
+}
+.tools-heading {
+  text-align: center;
+  padding: 25px 20px 35px;
+}
+.tools-heading > span {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: #6f80b6;
+}
+.tools-heading h1 {
+  font-size: 32px;
+  margin: 14px 0;
+}
+.tools-heading p,
+.tool-hint {
+  color: #788297;
+  line-height: 1.8;
+}
+.tools-directory {
+  max-width: 1120px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 0 24px;
+}
+.tools-directory > a {
+  padding: 30px;
+  background: #fff;
+  border: 1px solid #e9edf5;
+  border-radius: 18px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.tools-directory > a:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px #465fb112;
+}
+.tools-directory i {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  background: #eef1ff;
+  color: #647be5;
+  border-radius: 14px;
+  font-size: 28px;
+  font-style: normal;
+}
+.tools-directory h2 {
+  font-size: 19px;
+}
+.tools-directory p {
+  color: #8790a3;
+  font-size: 14px;
+  line-height: 1.8;
+  min-height: 50px;
+}
+.tools-directory b {
+  color: #6076db;
+  font-size: 13px;
+}
+.tool-workspace {
+  max-width: 1120px;
+  margin: 0 auto;
+  background: white;
+  border: 1px solid #e8ebf4;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.image-tool-upload {
+  padding: 40px;
+  text-align: center;
+}
+.tool-drop {
+  border: 2px dashed #dce3f3;
+  border-radius: 16px;
+  padding: 36px;
+  margin-bottom: 24px;
+  background: #fafbff;
+}
+.tool-drop img {
+  max-width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+}
+.tool-drop h2 {
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+.tool-drop p {
+  font-size: 13px;
+  color: #8892a7;
+}
+.upload-symbol {
+  font-size: 55px;
+  color: #7b8fe7;
+}
+.studio-tools button,
+.tool-file {
+  border: 1px solid #dce2f0;
+  border-radius: 8px;
+  background: white;
+  padding: 10px 16px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  display: inline-block;
+}
+.studio-tools button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.studio-tools .tool-primary,
+.tool-file {
+  background: #5b73e8;
+  color: white;
+  border-color: #5b73e8;
+}
+.tool-file input[type="file"] {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  font-size: 12px;
+  margin-top: 8px;
+}
+.tool-error {
+  color: #c34a51;
+  overflow-wrap: anywhere;
+}
+.raster-tool {
+  padding: 28px;
+}
+.tool-controls {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.tool-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+}
+.tool-controls input[type="number"],
+.tool-controls select {
+  border: 1px solid #dce2f0;
+  padding: 9px;
+  border-radius: 6px;
+  max-width: 130px;
+}
+.eraser-stage {
+  padding: 24px;
+  min-height: 300px;
+  display: grid;
+  place-items: center;
+  background-color: #e9ebf0;
+  background-image: conic-gradient(
+    #fff 25%,
+    transparent 0 50%,
+    #fff 0 75%,
+    transparent 0
+  );
+  background-size: 20px 20px;
+  border-radius: 12px;
+}
+.eraser-stage canvas {
+  max-width: 100%;
+  max-height: 650px;
+  object-fit: contain;
+  touch-action: none;
+  cursor: crosshair;
+}
+.batch-list {
+  list-style: none;
+  padding: 0;
+  max-height: 320px;
+  overflow: auto;
+}
+.batch-list li {
+  padding: 12px 4px;
+  border-bottom: 1px solid #edf0f7;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+.batch-list span {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.batch-list small {
+  white-space: nowrap;
+  color: #8b94a8;
+}
+@media (max-width: 700px) {
+  .tools-directory {
+    grid-template-columns: 1fr;
+  }
+  .tool-workspace {
+    margin: 0 12px;
+  }
+  .image-tool-upload,
+  .raster-tool {
+    padding: 18px;
+  }
+  .tool-drop {
+    padding: 20px;
+  }
+  .studio-tools nav {
+    gap: 4px;
+  }
+  .studio-tools nav a {
+    padding: 8px 10px;
+  }
+  .tools-heading h1 {
+    font-size: 26px;
+  }
+  .eraser-stage {
+    padding: 8px;
+  }
+}

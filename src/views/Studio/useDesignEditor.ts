@@ -1,0 +1,716 @@
+import { computed, onBeforeUnmount, shallowRef } from "vue";
+import {
+  Canvas,
+  FabricImage,
+  FabricObject,
+  Rect,
+  Textbox,
+  StaticCanvas,
+  Point,
+  version as fabricVersion,
+} from "fabric";
+import { studioRequest } from "./useStudioSession";
+import { loadDesignFont } from "./designFonts";
+import {
+  checkSize,
+  uploadImage,
+  type SavedDesign,
+  type DesignContent,
+} from "./designDocument";
+import { useCanvasEditing, type EditableObject } from "./useCanvasEditing";
+FabricObject.customProperties = [
+  ...new Set([
+    ...FabricObject.customProperties,
+    "assetId",
+    "fontAssetId",
+    "editorId",
+    "editorLocked",
+  ]),
+];
+export function useDesignEditor(id: string) {
+  const design = shallowRef<SavedDesign>(),
+    busy = shallowRef(false),
+    error = shallowRef(""),
+    dirty = shallowRef(false),
+    ready = shallowRef(false);
+  let canvas: Canvas | undefined;
+  let disposed = false;
+  let scale = 1;
+  const zoom = shallowRef(100),
+    historyIndex = shallowRef(0),
+    historyCount = shallowRef(0);
+  const canUndo = computed(() => historyIndex.value > 0);
+  const canRedo = computed(() => historyIndex.value < historyCount.value - 1);
+  const background = shallowRef("#ffffff");
+  let suppress = false;
+  let history: string[] = [],
+    savedJSON = "";
+  let host: HTMLElement | undefined;
+  let resizeObserver: ResizeObserver | undefined;
+  const editing = useCanvasEditing(
+    () => canvas,
+    changed,
+    () => busy.value || !ready.value,
+    (message) => {
+      error.value = message;
+    }
+  );
+  const blobs: string[] = [];
+  const assetCache = new Map<string, string>();
+  function changed() {
+    if (suppress || !ready.value) return;
+    editing.sync();
+    const value = JSON.stringify(canonical());
+    dirty.value = value !== savedJSON;
+    if (history[historyIndex.value] !== value) {
+      history = history.slice(0, historyIndex.value + 1);
+      history.push(value);
+      while (
+        history.length > 1 &&
+        (history.length > 50 ||
+          history.reduce((sum, item) => sum + item.length, 0) >
+            20 * 1024 * 1024)
+      )
+        history.shift();
+      historyIndex.value = history.length - 1;
+      historyCount.value = history.length;
+    }
+  }
+  function unload(e: BeforeUnloadEvent) {
+    if (dirty.value) {
+      e.preventDefault();
+      e.returnValue = "";
+    }
+  }
+  window.addEventListener("beforeunload", unload);
+  async function assetURL(assetId: string) {
+    if (assetCache.has(assetId)) return assetCache.get(assetId)!;
+    const ticket = await studioRequest<{ url: string }>(
+      `/assets/${assetId}/access-url`,
+      { method: "POST" }
+    );
+    if (!ticket.url.startsWith("/api/v1/")) throw new Error("素材地址无效");
+    const response = await fetch(ticket.url);
+    if (!response.ok) throw new Error("图片已失效，请重新打开作品");
+    const blob = await response.blob();
+    if (disposed) throw new Error("编辑器已关闭");
+    const url = URL.createObjectURL(blob);
+    blobs.push(url);
+    assetCache.set(assetId, url);
+    return url;
+  }
+  async function hydrate(node: any): Promise<void> {
+    if (!node || typeof node !== "object") return;
+    if (node.editorLocked) {
+      node.selectable = false;
+      node.evented = false;
+    }
+    if (node.fontAssetId)
+      node.fontFamily = await loadDesignFont(node.fontAssetId);
+    if (String(node.type).toLowerCase() === "image") {
+      node.src = await assetURL(node.assetId);
+    }
+    await Promise.all(
+      Object.values(node)
+        .filter((v) => typeof v === "object")
+        .map(hydrate)
+    );
+  }
+  async function init(element: HTMLCanvasElement, container?: HTMLElement) {
+    host = container;
+    busy.value = true;
+    try {
+      const data = await studioRequest<SavedDesign>(`/designs/${id}`);
+      const document = structuredClone(data.content.document);
+      await hydrate(document);
+      if (disposed) return;
+      design.value = data;
+      scale = 1;
+      canvas = new Canvas(element, {
+        width: data.content.width * scale,
+        height: data.content.height * scale,
+        backgroundColor: "#ffffff",
+        preserveObjectStacking: true,
+      });
+      await canvas.loadFromJSON(document);
+      if (disposed) return;
+      fit();
+      canvas.requestRenderAll();
+      canvas.on("selection:created", editing.sync);
+      canvas.on("selection:updated", editing.sync);
+      canvas.on("selection:cleared", editing.sync);
+      canvas.on("text:changed", changed);
+      canvas.on("object:modified", changed);
+      canvas.on("object:added", changed);
+      canvas.on("object:removed", changed);
+      ready.value = true;
+      background.value =
+        typeof canvas.backgroundColor === "string"
+          ? canvas.backgroundColor || "#ffffff"
+          : "#ffffff";
+      editing.sync();
+      savedJSON = JSON.stringify(canonical());
+      history = [savedJSON];
+      historyCount.value = 1;
+      const first = canvas
+        .getObjects()
+        .find(
+          (obj) =>
+            obj instanceof FabricImage &&
+            !(obj as EditableObject).editorLocked &&
+            obj.visible
+        );
+      if (first) canvas.setActiveObject(first);
+      editing.sync();
+      if (host) {
+        resizeObserver = new ResizeObserver(() => {
+          if (!busy.value) fit();
+        });
+        resizeObserver.observe(host);
+      }
+    } catch (e) {
+      error.value = (e as Error).message;
+    } finally {
+      busy.value = false;
+    }
+  }
+  function canonical(): DesignContent {
+    if (!canvas || !design.value) throw new Error("画布尚未就绪");
+    const document = canvas.toObject();
+    const walk = (node: any) => {
+      if (!node || typeof node !== "object") return;
+      if (String(node.type).toLowerCase() === "image") {
+        if (!node.assetId) throw new Error("图片缺少素材标识");
+        node.src = `asset:${node.assetId}`;
+      }
+      Object.values(node)
+        .filter((v) => typeof v === "object")
+        .forEach(walk);
+    };
+    walk(document);
+    return { ...design.value.content, engineVersion: fabricVersion, document };
+  }
+  async function save() {
+    if (busy.value || !ready.value) return;
+    busy.value = true;
+    error.value = "";
+
+    try {
+      const content = canonical();
+      const result = await studioRequest<{ version: number }>(
+        `/designs/${id}/document`,
+        {
+          method: "PUT",
+          body: JSON.stringify({ version: design.value!.version, content }),
+        }
+      );
+      design.value = { ...design.value!, version: result.version, content };
+      savedJSON = JSON.stringify(content);
+      dirty.value = JSON.stringify(canonical()) !== savedJSON;
+    } catch (e) {
+      error.value = (e as Error).message + "；当前画布仍保留，可先保存到本地。";
+    } finally {
+      busy.value = false;
+    }
+  }
+  function addText() {
+    if (!canvas || busy.value) return;
+    const text = new Textbox("双击编辑文字", {
+      left: 40,
+      top: 40,
+      width: Math.max(1, Math.min(400, design.value!.content.width - 50)),
+      fontSize: Math.max(20, Math.round(design.value!.content.width / 25)),
+      fontFamily: "sans-serif",
+      fill: "#202536",
+    });
+    canvas.add(text);
+    canvas.setActiveObject(text);
+  }
+  function addRect() {
+    if (!canvas || busy.value) return;
+    const rect = new Rect({
+      left: 40,
+      top: 40,
+      width: 160,
+      height: 160,
+      fill: "#6374ff",
+    });
+    canvas.add(rect);
+    canvas.setActiveObject(rect);
+  }
+  function remove() {
+    if (!canvas || busy.value) return;
+    const active = canvas
+      .getActiveObjects()
+      .filter((obj) => !(obj as EditableObject).editorLocked);
+    suppress = true;
+    canvas.discardActiveObject();
+    canvas.remove(...active);
+    suppress = false;
+    changed();
+    canvas.requestRenderAll();
+  }
+  async function addImage(file: File) {
+    if (!canvas || busy.value) return;
+    busy.value = true;
+    error.value = "";
+    try {
+      const asset = await uploadImage(file);
+      const image = await FabricImage.fromURL(await assetURL(asset.id));
+      Object.assign(image, { assetId: asset.id });
+      image.scale(
+        Math.min(
+          1,
+          design.value!.content.width / asset.width,
+          design.value!.content.height / asset.height
+        )
+      );
+      canvas.add(image);
+      canvas.setActiveObject(image);
+    } catch (e) {
+      error.value = (e as Error).message;
+    } finally {
+      busy.value = false;
+    }
+  }
+  async function addAsset(assetId: string) {
+    if (!canvas || busy.value || !ready.value) return;
+    busy.value = true;
+    error.value = "";
+    try {
+      const image = await FabricImage.fromURL(await assetURL(assetId));
+      if (disposed || !canvas) return;
+      Object.assign(image, { assetId });
+      image.scale(
+        Math.min(
+          1,
+          design.value!.content.width / image.width,
+          design.value!.content.height / image.height
+        )
+      );
+      canvas.add(image);
+      canvas.setActiveObject(image);
+      canvas.requestRenderAll();
+    } catch (e) {
+      error.value = (e as Error).message;
+    } finally {
+      busy.value = false;
+    }
+  }
+  async function applyFont(assetId: string) {
+    const object = canvas?.getActiveObject() as
+      | (Textbox & { fontAssetId?: string; editorLocked?: boolean })
+      | undefined;
+    if (!canvas || busy.value || !ready.value) return;
+    if (!(object instanceof Textbox) || object.editorLocked) {
+      error.value = "请先选中一个可编辑的文字图层";
+      return;
+    }
+    busy.value = true;
+    error.value = "";
+    try {
+      const family = assetId ? await loadDesignFont(assetId) : "Arial";
+      if (disposed) return;
+      if (assetId) object.fontAssetId = assetId;
+      else delete object.fontAssetId;
+      object.set("fontFamily", family);
+      object.initDimensions();
+      object.setCoords();
+      changed();
+      canvas.requestRenderAll();
+    } catch (e) {
+      error.value = (e as Error).message;
+    } finally {
+      busy.value = false;
+    }
+  }
+  function download(blob: Blob, name: string) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  function local() {
+    try {
+      download(
+        new Blob(
+          [
+            JSON.stringify({
+              format: "huizuo-design",
+              version: 1,
+              title: design.value!.title,
+              content: canonical(),
+            }),
+          ],
+          { type: "application/json" }
+        ),
+        `${design.value!.title}.json`
+      );
+    } catch (e) {
+      error.value = (e as Error).message;
+    }
+  }
+  function applyZoom(value: number) {
+    if (!canvas || !design.value) return;
+    scale = Math.min(4, Math.max(0.01, value / 100));
+    zoom.value = Math.round(scale * 100);
+    canvas.setDimensions({
+      width: design.value.content.width * scale,
+      height: design.value.content.height * scale,
+    });
+    canvas.setViewportTransform([scale, 0, 0, scale, 0, 0]);
+    canvas.requestRenderAll();
+  }
+  function fit() {
+    if (!design.value) return;
+    const width = host?.clientWidth || window.innerWidth - 420,
+      height = host?.clientHeight || window.innerHeight - 180;
+    applyZoom(
+      Math.min(
+        1,
+        Math.max(40, width - 96) / design.value.content.width,
+        Math.max(40, height - 96) / design.value.content.height
+      ) * 100
+    );
+  }
+  async function restore(index: number) {
+    if (!canvas || busy.value || index < 0 || index >= history.length) return;
+    busy.value = true;
+    suppress = true;
+    error.value = "";
+    try {
+      const activeId = (canvas.getActiveObject() as EditableObject | undefined)
+        ?.editorId;
+      const content = JSON.parse(history[index]) as DesignContent;
+      const doc = structuredClone(content.document);
+      await hydrate(doc);
+      if (disposed) return;
+      await canvas.loadFromJSON(doc);
+      design.value = { ...design.value!, content };
+      background.value =
+        typeof canvas.backgroundColor === "string"
+          ? canvas.backgroundColor || "#ffffff"
+          : "#ffffff";
+      fit();
+      historyIndex.value = index;
+      const active = canvas
+        .getObjects()
+        .find(
+          (obj) =>
+            (obj as EditableObject).editorId === activeId &&
+            !(obj as EditableObject).editorLocked &&
+            obj.visible
+        );
+      if (active) canvas.setActiveObject(active);
+      editing.sync();
+      dirty.value = JSON.stringify(canonical()) !== savedJSON;
+    } catch (e) {
+      error.value = (e as Error).message;
+    } finally {
+      suppress = false;
+      busy.value = false;
+    }
+  }
+  function undo() {
+    return restore(historyIndex.value - 1);
+  }
+  function redo() {
+    return restore(historyIndex.value + 1);
+  }
+  async function duplicate() {
+    const obj = canvas?.getActiveObject();
+    if (
+      !canvas ||
+      !obj ||
+      busy.value ||
+      obj.isType("ActiveSelection") ||
+      (obj as EditableObject).editorLocked
+    )
+      return;
+    busy.value = true;
+    try {
+      const copy = await obj.clone();
+      if (disposed) return;
+      Object.assign(copy, { editorId: crypto.randomUUID() });
+      copy.set({ left: obj.left + 20, top: obj.top + 20 });
+      canvas.add(copy);
+      canvas.setActiveObject(copy);
+      editing.sync();
+    } catch (e) {
+      error.value = (e as Error).message;
+    } finally {
+      busy.value = false;
+    }
+  }
+  function setBackground(value: string) {
+    if (!canvas || busy.value) return;
+    canvas.backgroundColor = value;
+    background.value = value;
+    canvas.requestRenderAll();
+    changed();
+  }
+  function resize(width: number, height: number) {
+    if (!canvas || busy.value || !design.value) return;
+    try {
+      checkSize(width, height);
+      design.value = {
+        ...design.value,
+        content: { ...design.value.content, width, height },
+      };
+      fit();
+      changed();
+    } catch (e) {
+      error.value = (e as Error).message;
+    }
+  }
+  function center() {
+    const obj = canvas?.getActiveObject();
+    if (!canvas || !obj || busy.value || (obj as EditableObject).editorLocked)
+      return;
+    obj.setPositionByOrigin(
+      new Point(
+        design.value!.content.width / 2,
+        design.value!.content.height / 2
+      ),
+      "center",
+      "center"
+    );
+    obj.setCoords();
+    canvas.requestRenderAll();
+    changed();
+  }
+  async function restoreHistory(historyId: string) {
+    if (!canvas || busy.value || !design.value) return false;
+    busy.value = true;
+    error.value = "";
+    try {
+      await studioRequest(`/designs/${id}/history/${historyId}/restore`, {
+        method: "POST",
+        body: JSON.stringify({ version: design.value.version }),
+      });
+      const data = await studioRequest<SavedDesign>(`/designs/${id}`);
+      const document = structuredClone(data.content.document);
+      await hydrate(document);
+      suppress = true;
+      await canvas.loadFromJSON(document);
+      design.value = data;
+      background.value =
+        typeof canvas.backgroundColor === "string"
+          ? canvas.backgroundColor
+          : "";
+      savedJSON = JSON.stringify(canonical());
+      history = [savedJSON];
+      historyIndex.value = 0;
+      historyCount.value = 1;
+      dirty.value = false;
+      fit();
+      editing.sync();
+      canvas.requestRenderAll();
+      return true;
+    } catch (e) {
+      error.value =
+        (e as Error).message + "；恢复后如加载失败，请刷新页面核对最新版本。";
+      return false;
+    } finally {
+      suppress = false;
+      busy.value = false;
+    }
+  }
+  async function png(format: "png" | "jpeg" = "png") {
+    if (!canvas || !ready.value || busy.value) return;
+    if (dirty.value) {
+      await save();
+      if (dirty.value) return;
+    }
+    busy.value = true;
+    error.value = "";
+    let output: StaticCanvas | undefined,
+      checkId = "",
+      exported = false;
+    const eventId = crypto.randomUUID();
+    try {
+      const check = await studioRequest<{ checkId: string }>(
+        `/designs/${id}/export-check`,
+        {
+          method: "POST",
+          body: JSON.stringify({
+            version: design.value!.version,
+            format,
+            scale: 1,
+          }),
+        }
+      );
+      checkId = check.checkId;
+      const document = canvas.toObject();
+      const content = design.value!.content;
+      output = new StaticCanvas(undefined, {
+        width: content.width,
+        height: content.height,
+        enableRetinaScaling: false,
+      });
+      await output.loadFromJSON(document);
+      if (format === "jpeg" && !output.backgroundColor)
+        output.backgroundColor = "#ffffff";
+      documentLink(
+        output.toDataURL({ format, quality: 0.95, multiplier: 1 }),
+        `${design.value!.title}.${format === "jpeg" ? "jpg" : "png"}`
+      ).click();
+      exported = true;
+      await studioRequest("/export-events", {
+        method: "POST",
+        body: JSON.stringify({ eventId, checkId, status: "succeeded" }),
+      });
+    } catch (e) {
+      error.value = exported
+        ? "图片已导出，但导出记录保存失败：" + (e as Error).message
+        : (e as Error).message;
+      if (checkId && !exported) {
+        try {
+          await studioRequest("/export-events", {
+            method: "POST",
+            body: JSON.stringify({
+              eventId,
+              checkId,
+              status: "failed",
+              errorCode: "browser_render_failed",
+            }),
+          });
+        } catch {
+          /* Preserve the render error. */
+        }
+      }
+    } finally {
+      await output?.dispose();
+      busy.value = false;
+    }
+  }
+  async function updateCover() {
+    if (!canvas || !ready.value || busy.value) return;
+    if (dirty.value) {
+      await save();
+      if (dirty.value) return;
+    }
+    busy.value = true;
+    error.value = "";
+    let output: StaticCanvas | undefined;
+    try {
+      const content = design.value!.content;
+      output = new StaticCanvas(undefined, {
+        width: content.width,
+        height: content.height,
+        enableRetinaScaling: false,
+      });
+      await output.loadFromJSON(canvas.toObject());
+      const url = output.toDataURL({
+        format: "png",
+        multiplier: Math.min(1, 800 / Math.max(content.width, content.height)),
+      });
+      const blob = await (await fetch(url)).blob();
+      const asset = await uploadImage(
+        new File([blob], "作品封面.png", { type: "image/png" })
+      );
+      const result = await studioRequest<{ version: number }>(
+        `/designs/${id}/cover`,
+        {
+          method: "POST",
+          body: JSON.stringify({
+            version: design.value!.version,
+            assetId: asset.id,
+          }),
+        }
+      );
+      design.value = {
+        ...design.value!,
+        version: result.version,
+        content: { ...content, coverAssetId: asset.id },
+      };
+      savedJSON = JSON.stringify(canonical());
+      dirty.value = false;
+    } catch (e) {
+      error.value = (e as Error).message;
+    } finally {
+      await output?.dispose();
+      busy.value = false;
+    }
+  }
+  function documentLink(href: string, name: string) {
+    const link = document.createElement("a");
+    link.href = href;
+    link.download = name;
+    return link;
+  }
+  function keyboard(event: KeyboardEvent) {
+    const target = event.target as HTMLElement;
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s") {
+      event.preventDefault();
+      void save();
+      return;
+    }
+    if (
+      target.closest('input,textarea,select,[contenteditable="true"]') ||
+      (canvas?.getActiveObject() instanceof Textbox &&
+        (canvas.getActiveObject() as Textbox).isEditing)
+    )
+      return;
+    if (event.ctrlKey || event.metaKey) {
+      const key = event.key.toLowerCase();
+      if (key === "z") {
+        event.preventDefault();
+        void (event.shiftKey ? redo() : undo());
+      } else if (key === "y") {
+        event.preventDefault();
+        void redo();
+      } else if (key === "d") {
+        event.preventDefault();
+        void duplicate();
+      }
+    } else if (event.key === "Delete" || event.key === "Backspace") {
+      event.preventDefault();
+      remove();
+    }
+  }
+  window.addEventListener("keydown", keyboard);
+  onBeforeUnmount(() => {
+    disposed = true;
+    resizeObserver?.disconnect();
+    window.removeEventListener("keydown", keyboard);
+    window.removeEventListener("beforeunload", unload);
+    if (canvas)
+      void canvas.dispose().finally(() => blobs.forEach(URL.revokeObjectURL));
+    else blobs.forEach(URL.revokeObjectURL);
+  });
+  return {
+    ...editing,
+    zoom,
+    canUndo,
+    canRedo,
+    undo,
+    redo,
+    duplicate,
+    applyZoom,
+    fit,
+    background,
+    setBackground,
+    resize,
+    center,
+    design,
+    busy,
+    error,
+    dirty,
+    ready,
+    init,
+    save,
+    addText,
+    addRect,
+    remove,
+    addImage,
+    addAsset,
+    applyFont,
+    local,
+    png,
+    restoreHistory,
+    updateCover,
+  };
+}
