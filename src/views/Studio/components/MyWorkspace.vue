@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useRouter } from "vue-router";
 import { ref } from "vue";
+import { NButton } from "naive-ui";
 import { useMyWorkspace } from "../useMyWorkspace";
 import type { WorkspaceItem, WorkspaceTab } from "../useMyWorkspace";
 import { blankContent, createDesign } from "../designDocument";
@@ -173,21 +174,25 @@ function requestUpload() {
     </form>
     <div class="my-space-header">
       <div>
-        <h1>创作空间</h1>
-        <span>每一个好想法，都值得被留下</span>
+        <h1>我的创作空间</h1>
+        <span>作品、素材和灵感，都在这里</span>
       </div>
-      <RouterLink to="/account" v-if="user">账户设置与额度</RouterLink>
-      <button class="my-upload" :disabled="working" @click="requestUpload">
-        <StudioIcon name="upload" :size="16" />{{
-          working ? "正在处理…" : "上传图片"
-        }}</button
-      ><input
-        ref="uploadInput"
-        type="file"
-        hidden
-        accept="image/png,image/jpeg,image/webp"
-        @change="selectFile"
-      />
+      <div class="workspace-main-actions">
+        <NButton type="primary" class="workspace-create" @click="emit('create')">
+          <StudioIcon name="plus" :size="18" />创建设计
+        </NButton>
+        <NButton :loading="working" :disabled="working" @click="requestUpload">
+          <StudioIcon name="upload" :size="16" />{{
+            working ? "正在处理…" : "上传图片"
+          }}</NButton
+        ><input
+          ref="uploadInput"
+          type="file"
+          hidden
+          accept="image/png,image/jpeg,image/webp"
+          @change="selectFile"
+        />
+      </div>
     </div>
     <div class="my-tabs" role="tablist" aria-label="文件分类">
       <button

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import StudioPageHeader from "./components/StudioPageHeader.vue";
 import { onMounted, ref } from "vue";
 import { studioRequest, useStudioSession } from "./useStudioSession";
 import LoginPanel from "./components/LoginPanel.vue";
@@ -119,10 +120,7 @@ onMounted(load);
 </script>
 <template>
   <main class="studio-tools">
-    <header>
-      <RouterLink class="tools-brand" to="/">绘作设计</RouterLink
-      ><RouterLink to="/my">返回我的作品</RouterLink>
-    </header>
+    <StudioPageHeader />
     <section class="account-page">
       <h1>账户设置</h1>
       <p v-if="error" role="alert" class="tool-error">{{ error }}</p>

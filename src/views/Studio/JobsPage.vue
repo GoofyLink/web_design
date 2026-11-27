@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import StudioPageHeader from "./components/StudioPageHeader.vue";
 import LoginPanel from "./components/LoginPanel.vue";
 import JobList from "./components/JobList.vue";
 import BatchExportForm from "./components/BatchExportForm.vue";
@@ -25,12 +26,8 @@ const {
 </script>
 <template>
   <main class="studio-tools">
-    <header>
-      <RouterLink class="tools-brand" to="/">绘作设计</RouterLink
-      ><RouterLink to="/my">返回我的作品</RouterLink>
-    </header>
+    <StudioPageHeader />
     <section class="tools-heading">
-      <span>MY TASKS</span>
       <h1>任务中心</h1>
       <p>查看导出进度、下载处理结果，管理你的任务记录。</p>
     </section>

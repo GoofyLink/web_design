@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
+import { NButton, NInput } from "naive-ui";
 import { useStudioSession } from "../useStudioSession";
 const emit = defineEmits<{ (e: "success"): void }>();
 const session = useStudioSession();
@@ -32,26 +33,27 @@ async function submit() {
     <p class="login-intro">登录后，收藏灵感，保存你的每一份设计。</p>
     <form :aria-busy="busy" @submit.prevent="submit">
       <label
-        >用户名<input
-          v-model="username"
+        >用户名<NInput
+          v-model:value="username"
           name="username"
           autocomplete="username"
           :disabled="busy"
           maxlength="32"
-          required
+          :input-props="{ required: true, 'aria-label': '用户名' }"
           placeholder="请输入用户名" /></label
       ><label
-        >密码<input
-          v-model="password"
+        >密码<NInput
+          v-model:value="password"
           name="password"
           type="password"
           autocomplete="current-password"
           :disabled="busy"
-          required
+          show-password-on="click"
+          :input-props="{ required: true, 'aria-label': '密码' }"
           placeholder="请输入密码" /></label
-      ><button type="submit" class="studio-primary" :disabled="busy">
+      ><NButton attr-type="submit" type="primary" block :loading="busy" :disabled="busy">
         {{ busy ? "正在登录…" : "登录" }}
-      </button>
+      </NButton>
       <p class="login-feedback" :role="feedback ? 'alert' : 'status'">
         {{ feedback || "仅限公司内部账号，不开放自行注册。" }}
       </p>

@@ -8,12 +8,16 @@
 -->
 <template>
   <el-config-provider :locale="locale.el">
-    <router-view />
+    <NConfigProvider :theme-overrides="studioTheme">
+      <router-view />
+    </NConfigProvider>
   </el-config-provider>
 </template>
 
 <script lang="ts" setup>
 import useI18n from '@/hooks/useI18n'
+import { NConfigProvider } from 'naive-ui'
+import { studioTheme } from '@/views/Studio/studioTheme'
 
 const { messages }= useI18n()
 const locale = computed(() => messages.value)

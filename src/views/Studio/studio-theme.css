@@ -1,0 +1,1061 @@
+/* Shared user-workspace theme. Scoped to Studio surfaces, excluding the legacy editor/admin. */
+#app :is(.design-studio, .studio-tools, .image-editor, .studio-dialog) {
+  --ui-ink: #202939;
+  --ui-muted: #667085;
+  --ui-line: #e4e7ec;
+  --ui-canvas: #f7f8fa;
+  --ui-accent: #365cf5;
+  --ui-soft: #edf2ff;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ui-ink);
+  -webkit-font-smoothing: antialiased;
+}
+#app :is(.design-studio, .studio-tools, .image-editor, .studio-dialog) *,
+#app
+  :is(.design-studio, .studio-tools, .image-editor, .studio-dialog)
+  *::before,
+#app
+  :is(.design-studio, .studio-tools, .image-editor, .studio-dialog)
+  *::after {
+  box-sizing: border-box;
+}
+#app
+  :is(.design-studio, .studio-tools, .image-editor, .studio-dialog)
+  :is(button, input:where(:not(.n-input__input-el)), select, textarea) {
+  font-family: inherit;
+}
+#app :is(.design-studio, .studio-tools, .image-editor, .studio-dialog) button {
+  transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s,
+    color 0.15s;
+}
+#app
+  :is(.design-studio, .studio-tools, .image-editor, .studio-dialog)
+  button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+#app
+  :is(.design-studio, .studio-tools, .image-editor, .studio-dialog)
+  :is(button, a, input:where(:not(.n-input__input-el)), textarea, select, summary):focus-visible {
+  outline: 3px solid #9fb5ff;
+  outline-offset: 3px;
+}
+#app
+  :is(.design-studio, .studio-tools, .image-editor, .studio-dialog)
+  button:active:not(:disabled) {
+  filter: brightness(0.94);
+}
+#app
+  :is(.design-studio, .studio-tools, .image-editor, .studio-dialog)
+  input:where(:not(.n-input__input-el))::placeholder {
+  color: #8c95a5;
+}
+#app
+  :is(
+    .studio-primary,
+    .tool-primary,
+    .header-login,
+    .my-upload,
+    .editor-primary
+  ) {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 10px 18px;
+  border: 1px solid var(--ui-accent);
+  border-radius: 9px;
+  background: var(--ui-accent) !important;
+  color: #fff !important;
+  font-size: 14px !important;
+  font-weight: 600;
+  box-shadow: 0 2px 3px #1b3ac812;
+}
+#app
+  :is(
+    .studio-primary,
+    .tool-primary,
+    .header-login,
+    .my-upload,
+    .editor-primary
+  ):hover:not(:disabled) {
+  background: #2648d5 !important;
+}
+#app :is(.tool-error, .live-error, .job-error, .login-feedback[role="alert"]) {
+  color: #b42318;
+}
+#app :is(.tool-error, .live-error, .job-error):not(:empty) {
+  background: #fff3f1;
+  border: 1px solid #ffd5cd;
+  padding: 12px 16px;
+  border-radius: 8px;
+}
+#app :is(.tool-error, .live-error, .job-error):empty {
+  display: none;
+}
+
+/* Workspace navigation and home. */
+#app .studio-sidebar {
+  width: 184px;
+  background: #fbfcfe;
+  border-right: 1px solid var(--ui-line);
+  padding: 26px 16px 20px;
+  align-items: stretch;
+}
+#app .brand-mark {
+  transform: none;
+  align-self: flex-start;
+  margin-left: 10px;
+  border-radius: 11px;
+}
+#app .brand-mark::after {
+  content: "设计工作台";
+  position: absolute;
+  left: 54px;
+  top: 11px;
+  color: #344054;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+#app .nav-item {
+  flex-direction: row;
+  padding: 8px 10px;
+  gap: 10px;
+  font-size: 14px !important;
+  border-radius: 9px;
+  margin-bottom: 6px;
+  text-align: left;
+}
+#app .nav-item > span {
+  width: 30px;
+  height: 30px;
+}
+#app .nav-item.active {
+  background: var(--ui-soft);
+  color: #284ed5 !important;
+}
+#app .nav-item.active > span {
+  background: none;
+  box-shadow: none;
+}
+#app .nav-item:hover {
+  background: #eef1f6;
+}
+#app .sidebar-bottom {
+  flex-direction: row;
+  justify-content: space-between;
+  margin-top: auto;
+  padding: 0 10px;
+}
+#app .studio-main {
+  background: #fff;
+}
+#app .studio-header {
+  height: 76px;
+  border-bottom: 1px solid #eff1f5;
+  margin-bottom: 26px;
+  padding: 0 36px;
+}
+#app .wordmark {
+  font-size: 20px;
+  letter-spacing: -0.5px;
+}
+#app .wordmark span {
+  color: #667085;
+  letter-spacing: 0;
+  font-size: 12px;
+}
+#app .header-actions {
+  gap: 20px;
+}
+#app .header-actions a {
+  font-size: 13px;
+  color: #475467;
+}
+#app .header-actions a:hover {
+  color: var(--ui-accent);
+}
+#app .internal-badge {
+  display: none;
+}
+#app .account-chip {
+  font-size: 13px !important;
+}
+#app .studio-content {
+  max-width: 1500px;
+  margin-inline: auto;
+}
+#app .studio-hero {
+  padding: 22px 36px 30px;
+}
+#app .hero-copy h1 {
+  font-size: 32px;
+  letter-spacing: -1px;
+  font-weight: 700;
+}
+#app .hero-copy p {
+  color: #667085;
+  font-size: 14px;
+}
+#app .title-spark {
+  display: none;
+}
+#app .studio-search {
+  border: 1px solid #d9dfeb;
+  box-shadow: 0 5px 18px #24355c08;
+  border-radius: 12px;
+}
+#app .studio-search:focus-within {
+  border-color: #7894ff;
+  box-shadow: 0 0 0 3px #365cf514;
+}
+#app .hero-tools > button {
+  border: 1px solid #e9ecf2;
+  border-radius: 12px;
+  background: #fff;
+}
+#app .hero-tools > button:hover {
+  border-color: #a9baf8;
+  box-shadow: 0 5px 16px #23335d0a;
+}
+#app .hero-tools small {
+  color: #667085;
+  font-size: 12px;
+}
+#app .live-heading h2 {
+  font-size: 23px;
+  letter-spacing: -0.5px;
+}
+#app .live-heading p {
+  color: #667085;
+}
+#app .live-template {
+  transition: box-shadow 0.15s, border-color 0.15s;
+}
+#app .live-template:hover {
+  box-shadow: 0 6px 20px #24355c12;
+  border-color: #bac8ec;
+}
+#app .live-topics button {
+  background: #f5f7fc;
+  color: #344054;
+}
+#app .live-topics span {
+  color: #667085;
+}
+
+/* My files: readable metadata, one primary toolbar and predictable card actions. */
+#app .my-workspace {
+  padding: 0 36px 48px;
+  max-width: 1600px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+}
+#app .my-space-header {
+  order: -1;
+  margin: 0 0 26px;
+  gap: 20px;
+}
+#app .my-space-header > div:first-child {
+  display: block;
+}
+#app .my-space-header h1 {
+  font-size: 28px;
+  border: none;
+  padding: 0;
+  letter-spacing: -0.6px;
+}
+#app .my-space-header > div > span {
+  display: block;
+  font-size: 13px;
+  color: #667085;
+  margin-top: 7px;
+  padding: 0;
+}
+#app .workspace-main-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+#app .workspace-create {
+  width: auto;
+  margin: 0;
+}
+#app .my-upload {
+  background: #fff !important;
+  border: 1px solid #d0d5dd;
+  color: #344054 !important;
+  box-shadow: none;
+}
+#app .my-upload:hover:not(:disabled) {
+  background: #f2f4f7 !important;
+}
+#app .my-search {
+  height: 46px;
+  border: 1px solid var(--ui-line);
+  background: #fff;
+  border-radius: 9px;
+}
+#app .my-search input {
+  font-size: 14px;
+}
+#app .my-tabs {
+  gap: 0;
+  border-bottom: 1px solid var(--ui-line);
+  margin: 22px 0 0;
+}
+#app .my-tabs button {
+  padding: 13px 22px;
+  border-radius: 0;
+  font-size: 14px;
+  color: #667085;
+  background: none;
+  border-bottom: 2px solid transparent;
+}
+#app .my-tabs button.active {
+  color: var(--ui-accent);
+  border-bottom-color: var(--ui-accent);
+  background: none;
+}
+#app .my-tabs button:hover {
+  background: #f8faff;
+}
+#app .workspace-folders {
+  padding: 14px 16px;
+  background: #f8f9fb;
+  border-radius: 10px;
+  margin: 20px 0 0;
+  font-size: 13px;
+}
+#app .workspace-folders button:hover {
+  background: #edf2ff;
+  border-color: #c6d2fa;
+}
+#app .my-files-heading {
+  margin: 24px 0 18px;
+}
+#app .my-files-heading h2 {
+  font-size: 17px;
+}
+#app .my-files-heading h2 span {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #f2f4f7;
+  color: #667085;
+}
+#app .my-filters {
+  font-size: 13px;
+  gap: 10px;
+}
+#app .my-filters button {
+  min-height: 34px;
+  padding: 6px 9px;
+}
+#app .my-file-grid {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 22px;
+}
+#app .my-file-card {
+  border: 1px solid var(--ui-line);
+  background: #fff;
+  border-radius: 12px;
+  padding: 8px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+#app .my-file-card:hover {
+  border-color: #b7c5eb;
+  box-shadow: 0 5px 18px #20365a0b;
+}
+#app .my-file-cover {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  background: #f3f5f8 !important;
+}
+#app .my-file-info {
+  padding: 0 7px;
+}
+#app .my-file-info h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 14px;
+}
+#app .my-file-info p {
+  color: #667085;
+  font-size: 12px;
+}
+#app .my-file-actions {
+  gap: 3px;
+  margin: 13px 4px 2px;
+  border-top: 1px solid #eff1f5;
+  padding-top: 8px;
+  flex-wrap: wrap;
+}
+#app .my-file-actions button {
+  font-size: 12px;
+  min-height: 32px;
+  border-radius: 6px;
+  padding: 6px 8px;
+  color: #475467;
+}
+#app .my-file-actions button:hover {
+  background: #edf2ff;
+  color: #365cf5;
+}
+#app .my-file-actions .file-danger:hover {
+  color: #b42318;
+  background: #fff1ef;
+}
+#app .file-open-label {
+  position: absolute;
+  inset: auto 12px 12px auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border-radius: 7px;
+  background: white;
+  color: #344054;
+  box-shadow: 0 2px 10px #182c5420;
+  opacity: 0;
+  font-size: 12px;
+  transition: opacity 0.15s;
+}
+#app .my-file-card:hover .file-open-label,
+#app .my-file-card:focus-within .file-open-label {
+  opacity: 1;
+}
+#app .my-file-placeholder {
+  color: #8594ae;
+  background: transparent;
+}
+#app .my-file-placeholder span {
+  font-size: 12px;
+}
+#app .my-file-grid.is-list .my-file-card {
+  border-radius: 0;
+  border-width: 0 0 1px;
+  box-shadow: none;
+}
+#app .is-list .my-file-actions {
+  border: 0;
+  padding: 0;
+}
+#app .is-list .file-open-label {
+  display: none;
+}
+#app .my-empty :is(p, small) {
+  font-size: 13px;
+  color: #667085;
+}
+
+/* Tool pages share navigation, upload behavior, input dimensions and feedback. */
+#app .studio-tools {
+  background: var(--ui-canvas);
+}
+#app .studio-page-header {
+  height: 72px;
+  padding: 0 5%;
+  border-bottom: 1px solid var(--ui-line);
+  gap: 24px;
+}
+#app .tools-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #202939 !important;
+  font-size: 20px;
+  letter-spacing: -0.5px;
+}
+#app .page-brand-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: #365cf5;
+  color: white;
+  border-radius: 10px;
+}
+#app .studio-tools .page-header-links {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+#app .studio-tools .page-header-links a {
+  padding: 8px 12px;
+  font-size: 13px;
+  border-radius: 8px;
+  color: #475467;
+}
+#app .studio-tools .page-header-links .router-link-exact-active {
+  color: #365cf5;
+  background: #edf2ff;
+}
+#app .page-header-links a:hover {
+  background: #f2f4f7;
+}
+#app .studio-tools .tool-navigation {
+  max-width: 1168px;
+  margin: 28px auto 0;
+  padding: 0 24px 18px;
+  border-bottom: 1px solid #e4e7ec;
+  gap: 8px;
+}
+#app .studio-tools .tool-navigation a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  font-size: 14px;
+}
+#app .tool-navigation .router-link-active {
+  background: #e8edff;
+  color: #365cf5;
+  font-weight: 600;
+}
+#app .tools-heading {
+  max-width: 1168px;
+  margin: 0 auto;
+  text-align: left;
+  padding: 32px 24px 24px;
+}
+#app .tools-heading h1 {
+  font-size: 30px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  letter-spacing: -0.6px;
+}
+#app .tools-heading p {
+  font-size: 14px;
+  color: #667085;
+  margin: 0;
+}
+#app .tool-workspace {
+  border-color: #e0e5ee;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px #20325804;
+}
+#app .image-tool-upload {
+  padding: 28px;
+}
+#app .tool-drop {
+  padding: 48px 24px;
+  min-height: 340px;
+  border: 1.5px dashed #c9d3e7;
+  border-radius: 10px;
+  background: #fafbfe;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 0;
+}
+#app .tool-drop.is-dragging {
+  background: #edf2ff;
+  border-color: #365cf5;
+  box-shadow: inset 0 0 0 2px #365cf5;
+}
+#app .tool-drop.has-preview {
+  padding: 24px;
+}
+#app .tool-drop h2 {
+  font-size: 20px;
+  margin: 0;
+  font-weight: 600;
+}
+#app .tool-drop p {
+  margin: 0;
+  font-size: 14px;
+  color: #667085;
+}
+#app .tool-drop img {
+  max-height: 250px;
+  border-radius: 6px;
+}
+#app .upload-symbol {
+  width: 72px;
+  height: 72px;
+  border: 1px solid #dbe3f6;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: white;
+  color: #6180df;
+  position: relative;
+  margin: 0 0 6px;
+  box-shadow: 0 5px 15px #365cf509;
+}
+#app .upload-symbol > span {
+  position: absolute;
+  bottom: -5px;
+  right: -5px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border: 3px solid #fafbfe;
+  border-radius: 50%;
+  background: #365cf5;
+  color: white;
+}
+#app .upload-choose {
+  margin-top: 8px;
+  min-width: 148px;
+}
+#app .upload-formats {
+  font-size: 12px;
+  color: #667085;
+  margin-top: 4px;
+}
+#app .upload-footer {
+  padding-top: 22px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+#app .upload-footer > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #667085;
+  font-size: 13px;
+  text-align: left;
+}
+#app .tool-file {
+  position: relative;
+  overflow: hidden;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  padding: 10px 18px;
+  background: #365cf5;
+  color: white;
+  cursor: pointer;
+}
+#app .tool-file input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  cursor: pointer;
+}
+#app .tool-file:focus-within {
+  outline: 3px solid #9fb5ff;
+  outline-offset: 3px;
+}
+#app .studio-tools input[type="file"]::file-selector-button {
+  border: 1px solid #d0d5dd;
+  border-radius: 7px;
+  background: #fff;
+  color: #344054;
+  padding: 8px 12px;
+  margin-right: 12px;
+  cursor: pointer;
+}
+#app .tools-directory {
+  max-width: 1168px;
+}
+#app .tools-directory > a {
+  padding: 24px;
+  border-radius: 12px;
+}
+#app .tools-directory > a:hover {
+  transform: none;
+  border-color: #b2c1f5;
+}
+#app .tools-directory h2 {
+  font-size: 19px;
+  margin: 20px 0 8px;
+}
+#app .tools-directory p {
+  color: #667085;
+}
+#app .tools-directory b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#app
+  .studio-tools
+  :is(
+    input:where(:not(.n-input__input-el)):not([type="file"]):not([type="range"]):not([type="checkbox"]):not(
+        [type="color"]
+      ),
+    select,
+    textarea
+  ) {
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  background: #fff;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: #344054;
+}
+#app .studio-tools input:where(:not(.n-input__input-el)):disabled {
+  background: #f2f4f7;
+  color: #667085;
+}
+#app .raster-tool {
+  padding: 28px;
+}
+#app .tool-controls {
+  padding-bottom: 20px;
+  gap: 16px;
+}
+#app .tool-controls button:hover:not(:disabled) {
+  border-color: #9db1f4;
+  background: #edf2ff;
+}
+#app .creation-nav {
+  background: #f8faff;
+}
+#app .creation-body h4 {
+  font-size: 16px;
+}
+#app .account-page {
+  max-width: 1168px;
+  margin: 32px auto;
+}
+#app .account-page h1 {
+  font-size: 30px;
+  font-weight: 700;
+}
+#app .account-summary {
+  border-radius: 12px;
+  border: 1px solid #e4e7ec;
+  background: white;
+}
+#app .account-summary span,
+#app .account-forms p {
+  color: #667085;
+}
+#app .account-forms form {
+  padding: 28px;
+  border: 1px solid #e4e7ec;
+  border-radius: 12px;
+  background: white;
+}
+#app .account-forms h2 {
+  font-size: 19px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #eef0f4;
+  margin-bottom: 20px;
+}
+#app .account-forms label {
+  font-size: 14px;
+  color: #344054;
+}
+#app .jobs-content {
+  max-width: 1168px;
+}
+#app :is(.job-card, .job-detail, .batch-export) {
+  border-color: #e4e7ec;
+  border-radius: 12px;
+  box-shadow: none;
+}
+#app :is(.job-hint, .job-empty p, .job-card small) {
+  color: #667085;
+  font-size: 13px;
+}
+
+/* Dialogs and editor use the same controls, with a denser workspace. */
+#app .studio-dialog {
+  border: 1px solid #e4e7ec;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 24px 80px #15243a30;
+}
+#app .studio-dialog::backdrop {
+  background: #10182866;
+  backdrop-filter: blur(3px);
+}
+#app .dialog-heading {
+  padding-bottom: 18px;
+  border-bottom: 1px solid #eef0f4;
+}
+#app .dialog-heading h2 {
+  font-size: 18px;
+}
+#app .dialog-heading button {
+  width: 32px;
+  height: 32px;
+  padding: 5px;
+  border-radius: 8px;
+}
+#app .dialog-heading button:hover {
+  background: #e9edf5;
+}
+#app
+  .studio-dialog
+  :is(input:where(:not(.n-input__input-el)):not([type="file"]):not([type="checkbox"]), select) {
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  padding: 11px 12px;
+  font-size: 14px;
+  background: #fff;
+  max-width: 100%;
+}
+#app .my-confirm select {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+}
+#app .login-panel {
+  max-width: 440px;
+  margin: 0 auto;
+}
+#app .login-panel label {
+  font-size: 14px;
+  color: #344054;
+}
+#app .login-brand {
+  font-size: 25px;
+}
+#app .login-intro,
+#app .login-bottom,
+#app .login-feedback {
+  color: #667085;
+  font-size: 13px;
+}
+#app .image-editor {
+  background: #eef0f4;
+}
+#app .image-editor button {
+  border-radius: 7px;
+  font-size: 13px;
+  min-height: 34px;
+}
+#app .editor-header {
+  height: 64px;
+  border-bottom: 1px solid #dde2eb;
+}
+#app .editor-brand > span {
+  background: #365cf5;
+}
+#app .editor-document strong {
+  font-weight: 600;
+}
+#app .image-editor button.active {
+  color: #365cf5;
+  background: #edf2ff;
+  border-color: #c4d1fc;
+}
+#app .editor-properties {
+  color: #344054;
+}
+#app .property-section h3 {
+  font-weight: 600;
+  color: #344054;
+}
+#app
+  .image-editor
+  :is(input:where(:not(.n-input__input-el)), textarea, select):not([type="range"]):not([type="checkbox"]):not(
+    [type="color"]
+  ):not([type="file"]) {
+  border-color: #d0d5dd;
+  border-radius: 7px;
+  color: #344054;
+}
+#app .image-editor .panel-hint {
+  color: #667085;
+  font-size: 12px;
+}
+
+@media (max-width: 1100px) {
+  #app .studio-sidebar {
+    width: 76px;
+    padding: 22px 10px;
+  }
+  #app .brand-mark {
+    margin-left: 6px;
+  }
+  #app .brand-mark::after {
+    display: none;
+  }
+  #app .nav-item {
+    flex-direction: column;
+    padding: 9px 0;
+    gap: 4px;
+    font-size: 12px !important;
+  }
+  #app .sidebar-bottom {
+    flex-direction: column;
+    padding: 0;
+  }
+  #app .wordmark span {
+    display: none;
+  }
+  #app .header-actions {
+    gap: 12px;
+  }
+}
+@media (max-width: 700px) {
+  #app .studio-sidebar {
+    width: 60px;
+    padding-inline: 6px;
+  }
+  #app .brand-mark {
+    margin: 0 3px;
+  }
+  #app .studio-header {
+    padding: 0 16px;
+    height: auto;
+    min-height: 64px;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  #app .header-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 12px 0;
+  }
+  #app .header-actions a {
+    font-size: 12px;
+  }
+  #app .my-workspace {
+    padding: 0 16px 32px;
+  }
+  #app .my-space-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  #app .my-space-header h1 {
+    font-size: 24px;
+  }
+  #app .workspace-main-actions {
+    width: 100%;
+  }
+  #app .workspace-main-actions button {
+    flex: 1;
+    padding: 9px 10px;
+    font-size: 13px !important;
+  }
+  #app .my-tabs button {
+    padding: 12px;
+    font-size: 13px;
+  }
+  #app .my-file-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  #app .my-file-card {
+    padding: 5px;
+  }
+  #app .my-file-info {
+    padding: 0 3px;
+  }
+  #app .my-file-info h3 {
+    font-size: 13px;
+  }
+  #app .my-file-actions {
+    gap: 0;
+    margin-inline: 0;
+  }
+  #app .my-file-actions button {
+    padding: 6px;
+  }
+  #app .my-file-placeholder {
+    min-height: 100px;
+  }
+  #app .file-open-label {
+    display: none;
+  }
+  #app .my-filters label {
+    font-size: 0;
+  }
+  #app .my-filters select {
+    font-size: 12px;
+  }
+  #app .workspace-folders {
+    padding: 12px;
+  }
+  #app .workspace-folders select {
+    max-width: 145px;
+  }
+  #app .studio-page-header {
+    height: auto;
+    min-height: 68px;
+    flex-wrap: wrap;
+    padding: 14px 20px;
+    gap: 12px;
+  }
+  #app .studio-tools .page-header-links {
+    gap: 2px;
+    width: 100%;
+    justify-content: space-between;
+  }
+  #app .studio-tools .page-header-links a {
+    font-size: 12px;
+    padding: 7px;
+  }
+  #app .studio-tools .tool-navigation {
+    padding-inline: 16px;
+    margin-top: 20px;
+    gap: 4px;
+  }
+  #app .studio-tools .tool-navigation a {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+  #app .tools-heading {
+    padding: 24px 20px 20px;
+  }
+  #app .tools-heading h1 {
+    font-size: 26px;
+  }
+  #app .image-tool-upload {
+    padding: 16px;
+  }
+  #app .tool-drop {
+    padding: 28px 16px;
+    min-height: 310px;
+  }
+  #app .upload-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  #app .upload-footer > span {
+    font-size: 12px;
+  }
+  #app .tool-workspace {
+    margin-inline: 16px;
+  }
+  #app .studio-dialog {
+    padding: 20px;
+  }
+  #app .studio-hero {
+    padding: 14px 16px 24px;
+  }
+  #app .hero-copy h1 {
+    font-size: 25px;
+  }
+  #app .account-forms form {
+    padding: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #app :is(.design-studio, .studio-tools, .image-editor, .studio-dialog) * {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

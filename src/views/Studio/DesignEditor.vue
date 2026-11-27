@@ -8,14 +8,16 @@ import EditorProperties from "./components/EditorProperties.vue";
 import EditorAiPanel from "./components/EditorAiPanel.vue";
 import EditorLayers from "./components/EditorLayers.vue";
 import EditorResources from "./components/EditorResources.vue";
+import EditorSelectionToolbar from "./components/EditorSelectionToolbar.vue";
 import "./editor.css";
 const route = useRoute();
 const historyOpen = ref(false);
+const resourcesOpen = ref(false);
 const canvasElement = ref<HTMLCanvasElement>(),
   stage = ref<HTMLElement>(),
   imageInput = ref<HTMLInputElement>();
 const tool = ref<"select" | "hand">("select"),
-  panel = ref<"properties" | "layers" | "ai" | "resources">(
+  panel = ref<"properties" | "layers" | "ai">(
     route.query.tool === "ai" ? "ai" : "properties"
   );
 const {
@@ -58,6 +60,19 @@ const {
   setBackground,
   resize,
   center,
+  adjustImage,
+  resetImageAdjustments,
+  selectionCount,
+  selectAll,
+  groupSelection,
+  ungroupSelection,
+  appearance,
+  preset,
+  alignCanvas,
+  rename,
+  copySelection,
+  pasteSelection,
+  hasClipboard,
 } = useDesignEditor(String(route.params.id));
 onMounted(() => {
   if (canvasElement.value) void init(canvasElement.value, stage.value);
@@ -129,6 +144,21 @@ function panMove(e: PointerEvent) {
         </button>
       </div>
       <div class="editor-file-actions">
+        <button
+          :disabled="!selected || busy"
+          title="复制选中元素 Ctrl+C"
+          @click="copySelection"
+        >
+          复制
+        </button>
+        <button
+          :disabled="!hasClipboard || busy"
+          title="粘贴元素 Ctrl+V"
+          @click="pasteSelection"
+        >
+          粘贴
+        </button>
+        <button :disabled="!ready || busy" @click="selectAll">全选元素</button>
         <button :disabled="!ready || busy" @click="historyOpen = true">
           历史版本
         </button>
@@ -154,7 +184,7 @@ function panMove(e: PointerEvent) {
     <p v-if="error" class="editor-error" role="alert">
       {{ error }}<button aria-label="关闭提示" @click="error = ''">×</button>
     </p>
-    <div class="editor-layout">
+    <div class="editor-layout" :class="{ 'with-resources': resourcesOpen }">
       <nav class="editor-toolrail" aria-label="设计工具">
         <button :class="{ active: tool === 'select' }" @click="tool = 'select'">
           <StudioIcon name="pointer" /><span>选择</span></button
@@ -162,6 +192,13 @@ function panMove(e: PointerEvent) {
           <StudioIcon name="hand" /><span>抓手</span>
         </button>
         <div class="rail-separator" />
+        <button
+          :class="{ active: resourcesOpen }"
+          @click="resourcesOpen = !resourcesOpen"
+          :aria-expanded="resourcesOpen"
+        >
+          <StudioIcon name="grid" /><span>素材</span>
+        </button>
         <button :disabled="!ready || busy" @click="imageInput?.click()">
           <StudioIcon name="image" /><span>图片</span></button
         ><button :disabled="!ready || busy" @click="addText">
@@ -182,7 +219,37 @@ function panMove(e: PointerEvent) {
           @change="imageSelected"
         />
       </nav>
+      <aside v-if="resourcesOpen" class="editor-resource-sidebar">
+        <div class="resource-sidebar-heading">
+          <strong>素材与字体</strong
+          ><button aria-label="收起素材区" @click="resourcesOpen = false">
+            ×
+          </button>
+        </div>
+        <EditorResources
+          :disabled="!ready || busy"
+          :text-selected="selected?.kind === 'text'"
+          @image="addAsset"
+          @font="applyFont"
+        />
+      </aside>
       <section class="editor-stage">
+        <EditorSelectionToolbar
+          v-if="selectionCount"
+          :selected="selected"
+          :count="selectionCount"
+          :disabled="!ready || busy"
+          @properties="panel = 'properties'"
+          @order="order"
+          @duplicate="duplicate"
+          @remove="remove"
+          @lock="
+            selected && toggle(selected.id, 'locked');
+            panel = 'layers';
+          "
+          @group="groupSelection"
+          @ungroup="ungroupSelection"
+        />
         <div
           ref="stage"
           class="stage-scroll"
@@ -228,8 +295,8 @@ function panMove(e: PointerEvent) {
       <div class="editor-right">
         <div class="editor-panel-tabs">
           <button
-            :class="{ active: panel === 'resources' }"
-            @click="panel = 'resources'"
+            :class="{ active: resourcesOpen }"
+            @click="resourcesOpen = !resourcesOpen"
           >
             素材库
           </button>
@@ -266,6 +333,11 @@ function panMove(e: PointerEvent) {
           @crop-ratio="cropRatio"
           @background="setBackground"
           @resize="resize"
+          @adjust-image="adjustImage"
+          @reset-image="resetImageAdjustments"
+          @appearance="appearance"
+          @preset="preset"
+          @align-canvas="alignCanvas"
         /><EditorLayers
           v-else-if="panel === 'layers'"
           :layers="layers"
@@ -273,19 +345,13 @@ function panMove(e: PointerEvent) {
           @select="select"
           @toggle="toggle"
           @order="order"
+          @rename="rename"
         />
         <EditorAiPanel
           v-show="panel === 'ai'"
           :design-id="String(route.params.id)"
           :disabled="!ready || busy"
           @image="addImage"
-        />
-        <EditorResources
-          v-if="panel === 'resources'"
-          :disabled="!ready || busy"
-          :text-selected="selected?.kind === 'text'"
-          @image="addAsset"
-          @font="applyFont"
         />
       </div>
     </div>

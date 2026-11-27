@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
+import { NButton, NInput } from "naive-ui";
 import StudioSidebar from "./StudioSidebar.vue";
 import StudioHero from "./StudioHero.vue";
 import LiveCatalog from "./LiveCatalog.vue";
@@ -30,7 +31,7 @@ function loggedIn() {
   void router.push("/my");
 }
 
-const active = computed(() => (route.path === "/my" ? "我的" : "创作"));
+const active = computed(() => route.path === "/my" ? "我的" : route.query.view === "discover" ? "发现" : "创作");
 const category = ref("全部分类");
 const query = ref("");
 const modal = ref("");
@@ -55,7 +56,7 @@ async function navigate(value: string) {
     await router.push("/my");
     return;
   }
-  await router.push("/");
+  await router.push(value === "发现" ? { path: "/", query: { view: "discover" } } : "/");
   if (value === "发现") gallery();
   else
     document
@@ -88,6 +89,7 @@ function close() {
       @login="user ? navigate('我的') : (modal = '登录绘作设计')"
       @create="tool('自由创作')"
       @help="modal = '使用帮助'"
+      @logout="logout"
     />
     <main class="studio-main" :class="{ 'my-main': active === '我的' }">
       <header class="studio-header">
@@ -114,12 +116,13 @@ function close() {
         @create="tool('自由创作')"
       />
       <StudioHero
-        v-else
+        v-else-if="active === '创作'"
         :category="category"
         @search="search"
         @category="chooseCategory"
         @tool="tool"
       />
+      <form v-if="active === '发现'" class="discover-search" @submit.prevent="search(query)"><NInput v-model:value="query" size="large" clearable placeholder="搜索图片模板，找到创作灵感" aria-label="搜索模板" /><NButton type="primary" attr-type="submit">搜索</NButton></form>
       <div v-if="active !== '我的'" class="studio-content">
         <LiveCatalog :category="category" :query="query" />
       </div>

@@ -1,11 +1,16 @@
 <script setup lang="ts">
 import { useTemplateCatalog } from "../useTemplateCatalog";
+import CatalogTemplateCard from "./CatalogTemplateCard.vue";
 import StudioDialog from "./StudioDialog.vue";
 import LoginPanel from "./LoginPanel.vue";
+import { NButton, NSelect, NSkeleton } from "naive-ui";
 const props = defineProps<{ category: string; query: string }>();
 const {
   topics,
-  topicsPage, topicsTotal, topicsSlot, browseTopics,
+  topicsPage,
+  topicsTotal,
+  topicsSlot,
+  browseTopics,
   items,
   detail,
   topic,
@@ -21,6 +26,8 @@ const {
   load,
   preview,
   useTemplate,
+  editTemplate,
+  cancelLogin,
   favorite,
   loggedIn,
   chooseTopic,
@@ -29,9 +36,39 @@ const safeCover = (url: string) => (url?.startsWith("/api/v1/") ? url : "");
 </script>
 <template>
   <section class="live-topics">
-    <h2>精选专题</h2><div class="live-topic-controls"><select v-model="topicsSlot" aria-label="专题位置" @change="browseTopics(true)"><option value="">全部专题</option><option value="home">首页专题</option><option value="featured">精选专区</option></select><button @click="browseTopics(true)">查看全部专题</button><button v-if="topicsPage>1" @click="topicsPage--;browseTopics()">上一页专题</button><button v-if="topicsPage*12<topicsTotal" @click="topicsPage++;browseTopics()">下一页专题</button></div>
-    <div>
+    <h2>精选专题</h2>
+    <div class="live-topic-controls">
+      <select
+        v-model="topicsSlot"
+        aria-label="专题位置"
+        @change="browseTopics(true)"
+      >
+        <option value="">全部专题</option>
+        <option value="home">首页专题</option>
+        <option value="featured">精选专区</option></select
+      ><button @click="browseTopics(true)">查看全部专题</button
+      ><button
+        v-if="topicsPage > 1"
+        @click="
+          topicsPage--;
+          browseTopics();
+        "
+      >
+        上一页专题</button
+      ><button
+        v-if="topicsPage * 12 < topicsTotal"
+        @click="
+          topicsPage++;
+          browseTopics();
+        "
+      >
+        下一页专题
+      </button>
+    </div>
+    <div class="topic-image-strip">
       <button v-for="item in topics" :key="item.id" @click="chooseTopic(item)">
+        <div class="topic-collage" v-if="item.templates?.some(t => safeCover(t.cover))"><img v-for="template in item.templates.filter(t => safeCover(t.cover)).slice(0, 3)" :key="template.id" :src="safeCover(template.cover)" alt="" loading="lazy" /></div>
+        <div v-else class="topic-collage topic-no-cover"><span>精选图片模板</span></div>
         <strong>{{ item.title }}</strong
         ><span>{{ item.description }}</span
         ><small>查看专题 →</small>
@@ -49,7 +86,7 @@ const safeCover = (url: string) => (url?.startsWith("/api/v1/") ? url : "");
         </h2>
         <p>
           {{
-            topic?.description || "使用模板开始创作，所有内容均由公司后台维护。"
+            topic?.description || "从一份喜欢的模板开始，创作属于你的图片。"
           }}
         </p>
       </div>
@@ -57,44 +94,24 @@ const safeCover = (url: string) => (url?.startsWith("/api/v1/") ? url : "");
     </div>
     <div v-if="!topic" class="live-filters">
       <label
-        >排序<select v-model="sort">
-          <option value="latest">最新上架</option>
-          <option value="popular">热门使用</option>
-        </select></label
+        >排序<NSelect v-model:value="sort" aria-label="模板排序" :options="[{label:'最新上架',value:'latest'},{label:'热门使用',value:'popular'}]" /></label
       ><label
-        >比例<select v-model="ratio">
-          <option value="">全部比例</option>
-          <option value="portrait">竖版</option>
-          <option value="landscape">横版</option>
-          <option value="square">正方形</option>
-        </select></label
+        >比例<NSelect v-model:value="ratio" aria-label="模板比例" :options="[{label:'全部比例',value:''},{label:'竖版',value:'portrait'},{label:'横版',value:'landscape'},{label:'正方形',value:'square'}]" /></label
       ><span>{{ total }} 个模板</span>
     </div>
     <p v-if="error" role="alert" class="live-error">
       {{ error }} <button :disabled="busy" @click="load">重试</button>
     </p>
-    <p v-if="busy" role="status">正在加载模板…</p>
+    <div v-if="busy" class="catalog-skeletons" role="status" aria-label="正在加载模板"><NSkeleton v-for="n in 6" :key="n" height="280px" :sharp="false" /></div>
     <div v-else-if="items.length" class="live-template-grid">
-      <button
+      <CatalogTemplateCard
         v-for="item in items"
         :key="item.id"
-        class="live-template"
+        :item="item"
         :disabled="acting"
-        @click="preview(item)"
-      >
-        <div>
-          <img
-            v-if="safeCover(item.cover)"
-            :src="safeCover(item.cover)"
-            :alt="item.title"
-            loading="lazy"
-          /><span v-else>暂无封面</span>
-        </div>
-        <strong>{{ item.title }}</strong
-        ><small v-if="item.width"
-          >{{ item.width }} × {{ item.height }} px</small
-        >
-      </button>
+        @preview="preview"
+        @edit="editTemplate"
+      />
     </div>
     <div v-else-if="!error" class="live-empty">
       <h3>这里还没有模板</h3>
@@ -124,9 +141,9 @@ const safeCover = (url: string) => (url?.startsWith("/api/v1/") ? url : "");
         <h3>{{ detail.title }}</h3>
         <p>{{ detail.width }} × {{ detail.height }} px</p>
         <p>{{ detail.tags?.join(" / ") }}</p>
-        <button class="studio-primary" :disabled="acting" @click="useTemplate">
+        <NButton type="primary" :loading="acting" :disabled="acting" @click="useTemplate">
           {{ acting ? "处理中…" : "使用此模板" }}
-        </button>
+        </NButton>
         <div class="live-favorite">
           <button :disabled="acting" @click="favorite(true)">收藏模板</button
           ><button :disabled="acting" @click="favorite(false)">取消收藏</button>
@@ -136,7 +153,7 @@ const safeCover = (url: string) => (url?.startsWith("/api/v1/") ? url : "");
       </div>
     </div></StudioDialog
   >
-  <StudioDialog v-if="login" title="登录后继续" @close="login = false"
+  <StudioDialog v-if="login" title="登录后继续" @close="cancelLogin"
     ><LoginPanel @success="loggedIn"
   /></StudioDialog>
 </template>
@@ -195,37 +212,6 @@ button {
   grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
   gap: 24px;
 }
-.live-template {
-  border: 1px solid #e9edf4;
-  border-radius: 12px;
-  padding: 0 0 16px;
-  overflow: hidden;
-  background: white;
-  text-align: left;
-  cursor: pointer;
-}
-.live-template > div {
-  height: 230px;
-  background: #f0f3f8;
-  display: grid;
-  place-items: center;
-  margin-bottom: 14px;
-}
-.live-template img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-.live-template strong,
-.live-template small {
-  display: block;
-  padding: 0 14px;
-  overflow-wrap: anywhere;
-}
-.live-template small {
-  color: #8a95a8;
-  margin-top: 8px;
-}
 .live-empty {
   padding: 70px 20px;
   text-align: center;
@@ -280,7 +266,21 @@ button {
   color: #435973;
   cursor: pointer;
 }
-.live-topic-controls {margin-bottom:16px;flex-wrap:wrap}.live-topic-controls button{min-width:0;padding:8px 14px}.live-topic-controls select{border:1px solid #e4eaf1;background:white;border-radius:8px;padding:8px;color:#63758a}
+.live-topic-controls {
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.live-topic-controls button {
+  min-width: 0;
+  padding: 8px 14px;
+}
+.live-topic-controls select {
+  border: 1px solid #e4eaf1;
+  background: white;
+  border-radius: 8px;
+  padding: 8px;
+  color: #63758a;
+}
 .live-topics span,
 .live-topics small {
   display: block;
@@ -305,9 +305,6 @@ button:disabled {
   .live-template-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
-  }
-  .live-template > div {
-    height: 180px;
   }
 }
 </style>

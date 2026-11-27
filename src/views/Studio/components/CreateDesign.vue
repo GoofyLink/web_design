@@ -14,6 +14,9 @@ const {
   error,
   presetError,
   file,
+  isPsd,
+  psdMode,
+  progress,
   choose,
   selectFile,
   submit,
@@ -125,8 +128,8 @@ const entries = [
         <p class="creation-muted">
           {{
             tab === "image"
-              ? "上传图片后，将按原图尺寸创建画布。"
-              : "选择本站导出的设计 JSON 文件，将另存为一份新作品。"
+              ? "上传图片或 PSD 后，将按文件尺寸创建画布。"
+              : "选择 PSD 或本站导出的设计 JSON，将另存为一份新作品。"
           }}
         </p>
         <label class="creation-upload"
@@ -135,27 +138,36 @@ const entries = [
             :size="40" /><strong>{{ file?.name || "点击选择文件" }}</strong
           ><span>{{
             tab === "image"
-              ? "PNG / JPG / WebP · 最大 20 MB"
-              : "设计 JSON · 最大 5 MB"
+              ? "PNG / JPG / WebP 最大 20 MB · PSD 最大 50 MB"
+              : "PSD 最大 50 MB · 设计 JSON 最大 5 MB"
           }}</span
           ><input
             :key="tab"
             type="file"
             :accept="
-              tab === 'image' ? 'image/png,image/jpeg,image/webp' : '.json'
+              tab === 'image' ? 'image/png,image/jpeg,image/webp,.psd' : '.json,.psd'
             "
             :disabled="busy"
             @change="selectFile"
         /></label>
-        <p v-if="tab === 'local'" class="creation-muted">
-          暂不支持 PSD。文件中引用的图片和字体需仍在当前账号可访问的素材库中。
+        <div v-if="isPsd" class="psd-import-options">
+          <label>PSD 导入方式
+            <select v-model="psdMode" :disabled="busy" aria-label="PSD 导入方式">
+              <option value="layers">保留图层，可分别编辑</option>
+              <option value="composite">合成图片，保留整体外观</option>
+            </select>
+          </label>
+          <p class="creation-muted">支持 RGB、8 位 PSD，最多 100 个图层。文字、形状和智能对象按图片图层导入；分组展开，保留名称、位置、透明度和显隐。复杂蒙版、效果或混合模式请选择合成图片。</p>
+        </div>
+        <p v-else-if="tab === 'local'" class="creation-muted">
+          JSON 文件引用的图片和字体需仍在当前账号可访问的素材库中。
         </p>
         <button
           class="studio-primary"
           :disabled="busy || !file"
           @click="submit"
         >
-          {{ busy ? "正在创建…" : tab === "image" ? "导入并创建" : "打开设计" }}
+          {{ busy ? (progress || "正在创建…") : tab === "image" ? "导入并创建" : "打开设计" }}
         </button></template
       >
       <p v-if="error" class="creation-error" role="alert">
@@ -168,6 +180,9 @@ const entries = [
   </div>
 </template>
 <style scoped>
+.psd-import-options { margin: 16px 0; }
+.psd-import-options label { display: grid; gap: 8px; }
+.psd-import-options select { padding: 10px; border: 1px solid #dce2ed; border-radius: 8px; background: #fff; }
 .creation-layout {
   display: grid;
   grid-template-columns: 200px minmax(0, 1fr);

@@ -37,7 +37,7 @@ export function blankContent(width: number, height: number): DesignContent {
     document: { version: "6.7.1", background: "#ffffff", objects: [] },
   };
 }
-export async function uploadImage(file: File) {
+export async function uploadImage(file: File, signal?: AbortSignal) {
   if (
     !["image/png", "image/jpeg", "image/webp"].includes(file.type) ||
     file.size > 20 * 1024 * 1024
@@ -54,6 +54,7 @@ export async function uploadImage(file: File) {
   const asset = await studioRequest<{ id: string }>("/assets", {
     method: "POST",
     body,
+    signal,
   });
   return { id: asset.id, width, height };
 }
@@ -94,7 +95,7 @@ export async function readLocalDesign(
   file: File
 ): Promise<{ title: string; content: DesignContent }> {
   if (!file.name.toLowerCase().endsWith(".json") || file.size > 5 * 1024 * 1024)
-    throw new Error("请选择本站导出的设计 JSON 文件，最大 5 MB；暂不支持 PSD");
+    throw new Error("请选择本站导出的设计 JSON 文件，最大 5 MB");
   let data;
   try {
     data = JSON.parse(await file.text());

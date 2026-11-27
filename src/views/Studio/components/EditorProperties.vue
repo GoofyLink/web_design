@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { reactive, ref, watch } from "vue";
 import type { SelectionInfo } from "../useCanvasEditing";
+import EditorImageAdjustments from "./EditorImageAdjustments.vue";
+import EditorAppearance from "./EditorAppearance.vue";
 const props = defineProps<{
   initialTool?: string;
   selected?: SelectionInfo;
@@ -20,6 +22,11 @@ const emit = defineEmits<{
   cropRatio: [ratio: number];
   background: [value: string];
   resize: [width: number, height: number];
+  adjustImage: [field: "brightness" | "contrast" | "saturation", value: number];
+  resetImage: [];
+  appearance: [field: string, value: string | number | boolean];
+  alignCanvas: [direction: string];
+  preset: [name: string];
 }>();
 const ratio = ref(true),
   cropOpen = ref(props.initialTool === "crop");
@@ -68,6 +75,20 @@ function number(field: string, e: Event) {
     </div>
     <fieldset :disabled="disabled">
       <template v-if="selected">
+        <EditorImageAdjustments
+          v-if="selected.kind === 'image'"
+          :selected="selected"
+          :disabled="disabled"
+          @adjust="(field, value) => emit('adjustImage', field, value)"
+          @reset="emit('resetImage')"
+          @preset="emit('preset', $event)"
+        />
+        <EditorAppearance
+          :selected="selected"
+          :disabled="disabled"
+          @change="(field, value) => emit('appearance', field, value)"
+          @align="emit('alignCanvas', $event)"
+        />
         <section class="property-section">
           <h3>
             位置与尺寸
@@ -215,6 +236,44 @@ function number(field: string, e: Event) {
           </div>
           <div class="property-buttons">
             <button
+              :aria-pressed="selected.italic"
+              :class="{ active: selected.italic }"
+              @click="emit('update', 'italic', !selected.italic, false)"
+            >
+              斜体
+            </button>
+            <button
+              :aria-pressed="selected.underline"
+              :class="{ active: selected.underline }"
+              @click="emit('update', 'underline', !selected.underline, false)"
+            >
+              下划线
+            </button>
+          </div>
+          <div class="property-grid">
+            <label
+              >行距 / 倍<input
+                aria-label="文字行距"
+                type="number"
+                min="0.5"
+                max="5"
+                step="0.1"
+                :value="selected.lineHeight"
+                @change="number('lineHeight', $event)"
+            /></label>
+            <label
+              >字距 / ‰em<input
+                aria-label="文字字距"
+                type="number"
+                min="-200"
+                max="2000"
+                step="10"
+                :value="selected.charSpacing"
+                @change="number('charSpacing', $event)"
+            /></label>
+          </div>
+          <div class="property-buttons">
+            <button
               v-for="(label, key) in {
                 left: '左对齐',
                 center: '居中',
@@ -265,6 +324,20 @@ function number(field: string, e: Event) {
         <p class="panel-hint">
           点击画布中的图片或文字，即可编辑。锁定或隐藏的元素可在图层中恢复。
         </p>
+        <details class="panel-hint">
+          <summary>常用快捷键</summary>
+          <p>
+            Ctrl+C / V：复制与粘贴当前元素（仅当前编辑器内，多个元素请先编组）
+          </p>
+          <p>
+            Ctrl+D：创建副本<br />方向键：移动 1 px；Shift + 方向键：移动 10
+            px<br />Ctrl+G / Ctrl+Shift+G：组合 / 解组<br />Ctrl+Z /
+            Ctrl+Shift+Z：撤销 / 重做<br />Delete：删除；Esc：取消选择<br />Ctrl+S：保存作品
+          </p>
+          <p>
+            Mac 使用 Command 替代 Ctrl。编辑文字或输入数值时保留原生输入快捷键。
+          </p>
+        </details>
       </section>
       <section class="property-section">
         <h3>画布设置</h3>
@@ -300,9 +373,11 @@ function number(field: string, e: Event) {
             @change="
               emit('background', ($event.target as HTMLInputElement).value)
             " /></label
-        ><button class="full-button" @click="emit('background', '')">
-          设为透明背景
-        </button>
+        >
+        <div class="property-buttons">
+          <button @click="emit('background', '')">设为透明背景</button>
+          <button @click="emit('background', '#ffffff')">设为白色背景</button>
+        </div>
       </section>
     </fieldset>
   </aside>

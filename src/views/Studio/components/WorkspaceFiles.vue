@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { WorkspaceItem, WorkspaceTab } from "../useMyWorkspace";
 import StudioIcon from "./StudioIcon.vue";
+import { useAutoAnimate } from "@formkit/auto-animate/vue";
+const [fileGrid] = useAutoAnimate({ duration: 180 });
 defineProps<{
   items: WorkspaceItem[];
   tab: WorkspaceTab;
@@ -19,13 +21,19 @@ const date = (value?: string) =>
   value ? new Date(value).toLocaleDateString("zh-CN") : "已收藏";
 </script>
 <template>
-  <div class="my-file-grid" :class="{ 'is-list': list }">
+  <div ref="fileGrid" class="my-file-grid" :class="{ 'is-list': list }">
     <article v-for="item in items" :key="item.id" class="my-file-card">
       <button
         class="my-file-cover"
+        :disabled="busy"
         :aria-label="`预览 ${item.title || item.name}`"
         @click="$emit('preview', item)"
       >
+        <span class="file-open-label"
+          ><StudioIcon name="image" :size="16" />{{
+            tab === "作品" ? "继续编辑" : "查看详情"
+          }}</span
+        >
         <img v-if="item.thumbnail" :src="item.thumbnail" alt="" />
         <div v-else class="my-file-placeholder">
           <StudioIcon name="image" :size="38" /><span>{{
@@ -71,7 +79,11 @@ const date = (value?: string) =>
           @click="$emit('action', item, 'restore')"
         >
           恢复</button
-        ><button :disabled="busy" @click="$emit('action', item, 'delete')">
+        ><button
+          class="file-danger"
+          :disabled="busy"
+          @click="$emit('action', item, 'delete')"
+        >
           {{
             tab === "收藏" ? "取消收藏" : tab === "回收站" ? "永久删除" : "删除"
           }}

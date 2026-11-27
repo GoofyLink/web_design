@@ -1,11 +1,21 @@
 <script setup lang="ts">
 import StudioIcon from "./StudioIcon.vue";
+import { NAvatar, NButton, NDivider, NPopover } from "naive-ui";
+import { ref } from "vue";
+import { useRouter } from "vue-router";
+const accountOpen = ref(false);
+const router = useRouter();
+function accountPage(path: string) {
+  accountOpen.value = false;
+  void router.push(path);
+}
 defineProps<{ active: string; username?: string }>();
 defineEmits<{
   (e: "navigate", value: string): void;
   (e: "login"): void;
   (e: "create"): void;
   (e: "help"): void;
+  (e: "logout"): void;
 }>();
 </script>
 <template>
@@ -36,9 +46,19 @@ defineEmits<{
     <div class="sidebar-bottom">
       <button class="help-button" aria-label="使用帮助" @click="$emit('help')">
         <StudioIcon name="help" :size="20" /></button
-      ><button class="rail-login" @click="$emit('login')">
-        {{ username ? username.slice(0, 2) : "登录" }}
-      </button>
+      ><NPopover v-if="username" v-model:show="accountOpen" trigger="click" placement="right-end" :width="264" class="studio-account-popover">
+        <template #trigger><NButton text class="rail-account" aria-label="打开账户菜单"><NAvatar round :size="36" color="#e4f2eb" text-color="#38735b">{{ username.slice(0, 1) }}</NAvatar></NButton></template>
+        <div class="studio-account-menu">
+          <div class="account-menu-heading"><NAvatar round :size="44" color="#e4f2eb" text-color="#38735b">{{ username.slice(0, 1) }}</NAvatar><div><strong>{{ username }}</strong><small>公司内部账号</small></div></div>
+          <NDivider />
+          <NButton quaternary block @click="accountPage('/my')">我的作品</NButton>
+          <NButton quaternary block @click="accountPage('/account')">账户设置与额度</NButton>
+          <NButton quaternary block @click="accountPage('/jobs')">任务中心</NButton>
+          <NButton quaternary block @click="accountOpen = false; $emit('help')">使用帮助</NButton>
+          <NDivider />
+          <NButton quaternary block type="error" @click="accountOpen = false; $emit('logout')">退出登录</NButton>
+        </div>
+      </NPopover><NButton v-else size="small" class="rail-login" @click="$emit('login')">登录</NButton>
     </div>
   </aside>
 </template>

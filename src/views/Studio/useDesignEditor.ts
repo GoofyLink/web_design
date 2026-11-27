@@ -7,6 +7,8 @@ import {
   Textbox,
   StaticCanvas,
   Point,
+  Group,
+  ActiveSelection,
   version as fabricVersion,
 } from "fabric";
 import { studioRequest } from "./useStudioSession";
@@ -25,6 +27,7 @@ FabricObject.customProperties = [
     "fontAssetId",
     "editorId",
     "editorLocked",
+    "editorName",
   ]),
 ];
 export function useDesignEditor(id: string) {
@@ -34,6 +37,8 @@ export function useDesignEditor(id: string) {
     dirty = shallowRef(false),
     ready = shallowRef(false);
   let canvas: Canvas | undefined;
+  let clipboard: FabricObject | undefined;
+  const hasClipboard = shallowRef(false);
   let disposed = false;
   let scale = 1;
   const zoom = shallowRef(100),
@@ -433,7 +438,7 @@ export function useDesignEditor(id: string) {
     try {
       const copy = await obj.clone();
       if (disposed) return;
-      Object.assign(copy, { editorId: crypto.randomUUID() });
+      freshIds(copy);
       copy.set({ left: obj.left + 20, top: obj.top + 20 });
       canvas.add(copy);
       canvas.setActiveObject(copy);
@@ -444,11 +449,132 @@ export function useDesignEditor(id: string) {
       busy.value = false;
     }
   }
+  function freshIds(object: FabricObject) {
+    (object as EditableObject).editorId = crypto.randomUUID();
+    if (object instanceof Group) object.getObjects().forEach(freshIds);
+  }
+  async function copySelection() {
+    const obj = canvas?.getActiveObject();
+    if (
+      !obj ||
+      busy.value ||
+      obj.isType("ActiveSelection") ||
+      (obj as EditableObject).editorLocked
+    )
+      return;
+    busy.value = true;
+    try {
+      clipboard = await obj.clone();
+      hasClipboard.value = true;
+    } catch (e) {
+      error.value = (e as Error).message;
+    } finally {
+      busy.value = false;
+    }
+  }
+  async function pasteSelection() {
+    if (!canvas || !clipboard || busy.value || !ready.value) return;
+    busy.value = true;
+    try {
+      const copy = await clipboard.clone();
+      if (disposed) return;
+      freshIds(copy);
+      copy.set({ left: clipboard.left + 20, top: clipboard.top + 20 });
+      clipboard.set({ left: copy.left, top: copy.top });
+      canvas.add(copy);
+      canvas.setActiveObject(copy);
+      canvas.requestRenderAll();
+      editing.sync();
+    } catch (e) {
+      error.value = (e as Error).message;
+    } finally {
+      busy.value = false;
+    }
+  }
+  function nudge(dx: number, dy: number) {
+    const obj = canvas?.getActiveObject();
+    if (
+      !canvas ||
+      !obj ||
+      busy.value ||
+      !ready.value ||
+      (obj as EditableObject).editorLocked
+    )
+      return;
+    if (
+      canvas.getActiveObjects().some((o) => (o as EditableObject).editorLocked)
+    )
+      return;
+    obj.set({ left: obj.left + dx, top: obj.top + dy });
+    obj.setCoords();
+    canvas.requestRenderAll();
+    changed();
+  }
   function setBackground(value: string) {
     if (!canvas || busy.value) return;
     canvas.backgroundColor = value;
     background.value = value;
     canvas.requestRenderAll();
+    changed();
+  }
+  function selectAll() {
+    if (!canvas || busy.value || !ready.value) return;
+    const objects = canvas
+      .getObjects()
+      .filter((obj) => obj.visible && !(obj as EditableObject).editorLocked);
+    canvas.discardActiveObject();
+    if (objects.length === 1) canvas.setActiveObject(objects[0]);
+    else if (objects.length > 1)
+      canvas.setActiveObject(new ActiveSelection(objects, { canvas }));
+    canvas.requestRenderAll();
+    editing.sync();
+  }
+  function groupSelection() {
+    if (!canvas || busy.value || !ready.value) return;
+    const objects = canvas.getActiveObjects();
+    if (
+      objects.length < 2 ||
+      objects.some((obj) => (obj as EditableObject).editorLocked)
+    )
+      return;
+    const ordered = canvas.getObjects().filter((obj) => objects.includes(obj));
+    const index = canvas.getObjects().indexOf(ordered[0]);
+    suppress = true;
+    try {
+      canvas.discardActiveObject();
+      canvas.remove(...ordered);
+      const group = new Group(ordered);
+      canvas.insertAt(index, group);
+      canvas.setActiveObject(group);
+      canvas.requestRenderAll();
+    } finally {
+      suppress = false;
+    }
+    changed();
+  }
+  function ungroupSelection() {
+    const group = canvas?.getActiveObject();
+    if (
+      !canvas ||
+      busy.value ||
+      !ready.value ||
+      !(group instanceof Group) ||
+      group instanceof ActiveSelection ||
+      (group as EditableObject).editorLocked
+    )
+      return;
+    const index = canvas.getObjects().indexOf(group);
+    suppress = true;
+    try {
+      canvas.discardActiveObject();
+      const objects = group.removeAll();
+      canvas.remove(group);
+      canvas.insertAt(index, ...objects);
+      canvas.setActiveObject(new ActiveSelection(objects, { canvas }));
+      canvas.requestRenderAll();
+    } finally {
+      suppress = false;
+    }
     changed();
   }
   function resize(width: number, height: number) {
@@ -665,7 +791,42 @@ export function useDesignEditor(id: string) {
       } else if (key === "d") {
         event.preventDefault();
         void duplicate();
+      } else if (key === "a") {
+        event.preventDefault();
+        selectAll();
+      } else if (key === "g") {
+        event.preventDefault();
+        if (event.shiftKey) ungroupSelection();
+        else groupSelection();
+      } else if (
+        key === "c" &&
+        canvas?.getActiveObject() &&
+        !canvas.getActiveObject()?.isType("ActiveSelection")
+      ) {
+        event.preventDefault();
+        void copySelection();
+      } else if (key === "v" && hasClipboard.value) {
+        event.preventDefault();
+        void pasteSelection();
       }
+    } else if (
+      ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key) &&
+      canvas?.getActiveObject()
+    ) {
+      event.preventDefault();
+      const step = event.shiftKey ? 10 : 1;
+      nudge(
+        event.key === "ArrowLeft"
+          ? -step
+          : event.key === "ArrowRight"
+          ? step
+          : 0,
+        event.key === "ArrowUp" ? -step : event.key === "ArrowDown" ? step : 0
+      );
+    } else if (event.key === "Escape") {
+      canvas?.discardActiveObject();
+      canvas?.requestRenderAll();
+      editing.sync();
     } else if (event.key === "Delete" || event.key === "Backspace") {
       event.preventDefault();
       remove();
@@ -683,6 +844,9 @@ export function useDesignEditor(id: string) {
   });
   return {
     ...editing,
+    copySelection,
+    pasteSelection,
+    hasClipboard,
     zoom,
     canUndo,
     canRedo,
@@ -695,6 +859,9 @@ export function useDesignEditor(id: string) {
     setBackground,
     resize,
     center,
+    selectAll,
+    groupSelection,
+    ungroupSelection,
     design,
     busy,
     error,

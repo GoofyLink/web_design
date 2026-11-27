@@ -40,12 +40,41 @@ export function useTemplateCatalog(props: { category: string; query: string }) {
   let generation = 0,
     pending: (() => Promise<void>) | undefined;
   const keys = new Map<string, string>();
-  const topicsPage = shallowRef(1), topicsTotal = shallowRef(0), topicsSlot = shallowRef("");
+  let topicGeneration = 0;
+  async function hydrateTopics(values: CatalogTopic[]) {
+    const current = ++topicGeneration;
+    topics.value = values;
+    const cards = await Promise.all(values.map(async (item) => {
+      try {
+        const result = await studioRequest<CatalogTopic>("/topics/" + item.id);
+        return { ...item, templates: result.templates || [] };
+      } catch { return item; }
+    }));
+    if (current === topicGeneration) topics.value = cards;
+  }
+  const topicsPage = shallowRef(1),
+    topicsTotal = shallowRef(0),
+    topicsSlot = shallowRef("");
   async function browseTopics(reset = false) {
-    if(reset) topicsPage.value=1;
-    error.value="";
-    try {const result=await studioRequest<{items:CatalogTopic[];total:number}>("/topics?"+new URLSearchParams({page:String(topicsPage.value),pageSize:"12",slot:topicsSlot.value}));topics.value=result.items;topicsTotal.value=result.total;}
-    catch(e){error.value=(e as Error).message;}
+    if (reset) topicsPage.value = 1;
+    error.value = "";
+    try {
+      const result = await studioRequest<{
+        items: CatalogTopic[];
+        total: number;
+      }>(
+        "/topics?" +
+          new URLSearchParams({
+            page: String(topicsPage.value),
+            pageSize: "12",
+            slot: topicsSlot.value,
+          })
+      );
+      void hydrateTopics(result.items);
+      topicsTotal.value = result.total;
+    } catch (e) {
+      error.value = (e as Error).message;
+    }
   }
   async function load() {
     const current = ++generation;
@@ -88,6 +117,7 @@ export function useTemplateCatalog(props: { category: string; query: string }) {
     }
   }
   async function preview(item: PublicTemplate) {
+    if (acting.value) return;
     error.value = "";
     notice.value = "";
     acting.value = true;
@@ -102,17 +132,30 @@ export function useTemplateCatalog(props: { category: string; query: string }) {
     }
   }
   async function authorized(action: () => Promise<void>) {
-    await session.init();
-    if (!session.user.value) {
-      pending = action;
-      login.value = true;
-      return;
+    if (acting.value) return;
+    acting.value = true;
+    error.value = "";
+    try {
+      await session.init();
+      if (!session.user.value) {
+        pending = action;
+        login.value = true;
+        return;
+      }
+      await action();
+    } catch (e) {
+      error.value = (e as Error).message;
+    } finally {
+      acting.value = false;
     }
-    await action();
   }
   async function useTemplate() {
     const item = detail.value;
-    if (!item || acting.value) return;
+    if (item) await editTemplate(item);
+  }
+  async function editTemplate(item: PublicTemplate) {
+    if (acting.value) return;
+    notice.value = "";
     await authorized(async () => {
       acting.value = true;
       error.value = "";
@@ -160,7 +203,11 @@ export function useTemplateCatalog(props: { category: string; query: string }) {
     login.value = false;
     const action = pending;
     pending = undefined;
-    if (action) await action();
+    if (action) await authorized(action);
+  }
+  function cancelLogin() {
+    login.value = false;
+    pending = undefined;
   }
   function chooseTopic(value?: CatalogTopic) {
     topic.value = value;
@@ -184,7 +231,7 @@ export function useTemplateCatalog(props: { category: string; query: string }) {
         topics: { items: CatalogTopic[] };
       }>("/home");
       categories.value = home.categories;
-      topics.value = home.topics.items;
+      void hydrateTopics(home.topics.items);
       await load();
     } catch (e) {
       error.value = (e as Error).message;
@@ -192,7 +239,10 @@ export function useTemplateCatalog(props: { category: string; query: string }) {
     }
   });
   return {
-    topicsPage, topicsTotal, topicsSlot, browseTopics,
+    topicsPage,
+    topicsTotal,
+    topicsSlot,
+    browseTopics,
     categories,
     topics,
     items,
@@ -210,6 +260,8 @@ export function useTemplateCatalog(props: { category: string; query: string }) {
     load,
     preview,
     useTemplate,
+    editTemplate,
+    cancelLogin,
     favorite,
     loggedIn,
     chooseTopic,

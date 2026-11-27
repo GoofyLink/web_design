@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted } from "vue";
+import { NButton } from "naive-ui";
 import { studioRequest } from "../useStudioSession";
 const categories = ref(["全部分类"]);
 onMounted(async () => {
@@ -69,7 +70,7 @@ const tools = [
         @click="emit('tool', '图片编辑')"
       >
         <StudioIcon name="image" :size="21" /></button
-      ><button class="search-submit">搜索</button>
+      ><NButton class="search-submit" type="primary" attr-type="submit" size="large">搜索</NButton>
     </form>
     <div class="hero-categories">
       <button

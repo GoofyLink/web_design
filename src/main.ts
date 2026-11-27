@@ -11,6 +11,8 @@ import "@/assets/style/global.scss"
 import "@/assets/style/font.scss"
 import "@/assets/style/element-plus.scss"
 import "@/assets/style/tailwindcss.scss"
+import "@/views/Studio/studio-theme.css"
+import "@/views/Studio/studio-reference.css"
 
 import SvgIcon from "@/icons"
 import Icon from "@/plugins/icon"

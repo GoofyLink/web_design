@@ -5,7 +5,12 @@ const emit = defineEmits<{
   select: [id: string];
   toggle: [id: string, key: "visible" | "locked"];
   order: [direction: "up" | "down" | "top" | "bottom"];
+  rename: [id: string, name: string];
 }>();
+function rename(id: string, name: string) {
+  const value = window.prompt("图层名称（最多 80 字）", name);
+  if (value !== null) emit("rename", id, value);
+}
 </script>
 <template>
   <section class="editor-layers">
@@ -53,6 +58,13 @@ const emit = defineEmits<{
             layer.kind === "image" ? "▧" : layer.kind === "textbox" ? "T" : "□"
           }}</span
           >{{ layer.name }}</button
+        ><button
+          :disabled="disabled"
+          :aria-label="'重命名' + layer.name"
+          title="重命名图层"
+          @click="rename(layer.id, layer.name)"
+        >
+          改名</button
         ><button
           :disabled="disabled"
           :aria-label="(layer.visible ? '隐藏' : '显示') + layer.name"

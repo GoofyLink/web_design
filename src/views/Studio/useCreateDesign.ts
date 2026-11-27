@@ -1,5 +1,6 @@
-import { computed, onMounted, ref, shallowRef } from "vue";
-import { useRouter } from "vue-router";
+import { computed, onMounted, onBeforeUnmount, ref, shallowRef } from "vue";
+import { useRouter, useRoute } from "vue-router";
+import type { PsdImportMode } from './psdImportTypes';
 import { studioRequest, useStudioSession } from "./useStudioSession";
 import {
   blankContent,
@@ -18,7 +19,7 @@ export interface CanvasPreset {
 export function useCreateDesign() {
   const session = useStudioSession(),
     router = useRouter();
-  const tab = shallowRef<"blank" | "image" | "local">("blank"),
+  const tab = shallowRef<"blank" | "image" | "local">(useRoute().query.import === 'psd' ? 'local' : 'blank'),
     query = shallowRef("");
   const width = ref(1080),
     height = ref(1440),
@@ -29,6 +30,11 @@ export function useCreateDesign() {
     error = shallowRef(""),
     presetError = shallowRef("");
   const file = shallowRef<File>();
+  const psdMode = shallowRef<PsdImportMode>('layers');
+  const progress = shallowRef('');
+  const isPsd = computed(() => file.value?.name.toLowerCase().endsWith('.psd') || false);
+  const controller = new AbortController();
+  onBeforeUnmount(() => controller.abort());
   const filtered = computed(() =>
     items.value.filter((p) =>
       `${p.name} ${p.category} ${p.width} ${p.height}`.includes(
@@ -59,10 +65,12 @@ export function useCreateDesign() {
     height.value = p.height;
     title.value = p.name;
     error.value = "";
+    progress.value = '';
   }
   function selectFile(event: Event) {
     file.value = (event.target as HTMLInputElement).files?.[0];
     error.value = "";
+    pending = undefined;
   }
   // Preserve the exact payload/key across an uncertain network result to avoid duplicate designs.
   let pending:
@@ -88,6 +96,7 @@ export function useCreateDesign() {
         file.value?.name,
         file.value?.size,
         file.value?.lastModified,
+        psdMode.value,
       ]);
       if (!pending || pending.signature !== signature) {
         let content,
@@ -96,7 +105,12 @@ export function useCreateDesign() {
           content = blankContent(Number(width.value), Number(height.value));
         else {
           if (!file.value) throw new Error("请先选择文件");
-          if (tab.value === "image") {
+          if (isPsd.value) {
+            const { importPsd } = await import('./importPsd');
+            const local = await importPsd(file.value, psdMode.value, message => { progress.value = message; }, controller.signal);
+            content = local.content;
+            name = local.title;
+          } else if (tab.value === "image") {
             content = await imageContent(file.value);
             name = file.value.name.replace(/\.[^.]+$/, "").slice(0, 100);
           } else {
@@ -107,16 +121,19 @@ export function useCreateDesign() {
         }
         pending = { signature, key: crypto.randomUUID(), title: name, content };
       }
+      if (controller.signal.aborted) return;
+      progress.value = '正在创建作品…';
       const result = await createDesign(
         pending.title,
         pending.content,
         pending.key
       );
-      await router.push(`/design/${result.id}`);
+      if (!controller.signal.aborted) await router.push(`/design/${result.id}`);
     } catch (e) {
       error.value = (e as Error).message;
     } finally {
       busy.value = false;
+      progress.value = '';
     }
   }
   return {
@@ -131,6 +148,9 @@ export function useCreateDesign() {
     error,
     presetError,
     file,
+    isPsd,
+    psdMode,
+    progress,
     choose,
     selectFile,
     submit,

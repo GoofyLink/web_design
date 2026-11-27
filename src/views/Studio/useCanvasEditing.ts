@@ -1,8 +1,16 @@
 import { shallowRef } from "vue";
-import { Canvas, FabricImage, FabricObject, Textbox } from "fabric";
+import {
+  Canvas,
+  FabricImage,
+  FabricObject,
+  Textbox,
+  Shadow,
+  filters,
+} from "fabric";
 export type EditableObject = FabricObject & {
   editorId?: string;
   editorLocked?: boolean;
+  editorName?: string;
 };
 export interface LayerInfo {
   id: string;
@@ -27,6 +35,10 @@ export interface SelectionInfo {
   fontSize: number;
   fill: string;
   bold: boolean;
+  italic: boolean;
+  underline: boolean;
+  lineHeight: number;
+  charSpacing: number;
   align: string;
   cropX: number;
   cropY: number;
@@ -34,6 +46,16 @@ export interface SelectionInfo {
   cropHeight: number;
   originalWidth: number;
   originalHeight: number;
+  brightness: number;
+  contrast: number;
+  saturation: number;
+  stroke: string;
+  strokeWidth: number;
+  shadowEnabled: boolean;
+  shadowColor: string;
+  shadowBlur: number;
+  shadowX: number;
+  shadowY: number;
 }
 export function useCanvasEditing(
   getCanvas: () => Canvas | undefined,
@@ -42,6 +64,7 @@ export function useCanvasEditing(
   report: (message: string) => void
 ) {
   const selected = shallowRef<SelectionInfo>();
+  const selectionCount = shallowRef(0);
   const layers = shallowRef<LayerInfo[]>([]);
   const current = () =>
     getCanvas()?.getActiveObject() as EditableObject | undefined;
@@ -53,6 +76,7 @@ export function useCanvasEditing(
     const canvas = getCanvas();
     if (!canvas) return;
     const active = current();
+    selectionCount.value = canvas.getActiveObjects().length;
     layers.value = canvas
       .getObjects()
       .map((raw, index) => {
@@ -60,13 +84,14 @@ export function useCanvasEditing(
         return {
           id: identify(obj),
           name:
-            obj instanceof Textbox
+            obj.editorName ||
+            (obj instanceof Textbox
               ? obj.text.slice(0, 18) || "文字"
               : obj instanceof FabricImage
               ? `图片 ${index + 1}`
               : obj.type === "rect"
               ? `矩形 ${index + 1}`
-              : `图层 ${index + 1}`,
+              : `图层 ${index + 1}`),
           kind: obj.type,
           visible: obj.visible,
           locked: !!(obj as EditableObject).editorLocked,
@@ -83,7 +108,13 @@ export function useCanvasEditing(
     const element = image?.getElement() as HTMLImageElement | undefined;
     selected.value = {
       id: identify(active),
-      kind: image ? "image" : text ? "text" : "shape",
+      kind: image
+        ? "image"
+        : text
+        ? "text"
+        : active.isType("Group")
+        ? "group"
+        : "shape",
       x: Math.round(active.left),
       y: Math.round(active.top),
       width: Math.round(active.width * Math.abs(active.scaleX)),
@@ -96,6 +127,10 @@ export function useCanvasEditing(
       fontSize: text?.fontSize || 32,
       fill: typeof active.fill === "string" ? active.fill : "#202536",
       bold: text?.fontWeight === "bold" || text?.fontWeight === 700,
+      italic: text?.fontStyle === "italic",
+      underline: text?.underline || false,
+      lineHeight: text?.lineHeight || 1.16,
+      charSpacing: text?.charSpacing || 0,
       align: text?.textAlign || "left",
       cropX: image?.cropX || 0,
       cropY: image?.cropY || 0,
@@ -103,6 +138,40 @@ export function useCanvasEditing(
       cropHeight: image?.height || 0,
       originalWidth: element?.naturalWidth || element?.width || 0,
       originalHeight: element?.naturalHeight || element?.height || 0,
+      brightness: Math.round(
+        Number(
+          (
+            image?.filters.find((f) => f.type === "Brightness") as
+              | InstanceType<typeof filters.Brightness>
+              | undefined
+          )?.brightness || 0
+        ) * 100
+      ),
+      contrast: Math.round(
+        Number(
+          (
+            image?.filters.find((f) => f.type === "Contrast") as
+              | InstanceType<typeof filters.Contrast>
+              | undefined
+          )?.contrast || 0
+        ) * 100
+      ),
+      saturation: Math.round(
+        Number(
+          (
+            image?.filters.find((f) => f.type === "Saturation") as
+              | InstanceType<typeof filters.Saturation>
+              | undefined
+          )?.saturation || 0
+        ) * 100
+      ),
+      stroke: typeof active.stroke === "string" ? active.stroke : "#202536",
+      strokeWidth: active.stroke ? active.strokeWidth : 0,
+      shadowEnabled: !!active.shadow,
+      shadowColor: active.shadow?.color || "#000000",
+      shadowBlur: active.shadow?.blur || 0,
+      shadowX: active.shadow?.offsetX || 0,
+      shadowY: active.shadow?.offsetY || 0,
     };
   }
   function mutate(fn: (obj: EditableObject, canvas: Canvas) => void) {
@@ -134,9 +203,17 @@ export function useCanvasEditing(
     mutate((obj) => {
       const n = Number(value);
       if (
-        ["x", "y", "width", "height", "angle", "opacity", "fontSize"].includes(
-          field
-        ) &&
+        [
+          "x",
+          "y",
+          "width",
+          "height",
+          "angle",
+          "opacity",
+          "fontSize",
+          "lineHeight",
+          "charSpacing",
+        ].includes(field) &&
         !Number.isFinite(n)
       )
         throw Error("请输入有效数值");
@@ -168,7 +245,17 @@ export function useCanvasEditing(
           obj.set("fontSize", n);
         } else if (field === "bold")
           obj.set("fontWeight", value ? "bold" : "normal");
-        else if (field === "align") obj.set("textAlign", String(value));
+        else if (field === "italic")
+          obj.set("fontStyle", value ? "italic" : "normal");
+        else if (field === "underline") obj.set("underline", Boolean(value));
+        else if (field === "lineHeight") {
+          if (n < 0.5 || n > 5) throw Error("行距须为 0.5–5 倍");
+          obj.set("lineHeight", n);
+        } else if (field === "charSpacing") {
+          if (n < -200 || n > 2000)
+            throw Error("字距须为 -200–2000（千分之一 em）");
+          obj.set("charSpacing", n);
+        } else if (field === "align") obj.set("textAlign", String(value));
       }
     });
   }
@@ -180,8 +267,140 @@ export function useCanvasEditing(
       )
     );
   }
+  function adjustImage(
+    field: "brightness" | "contrast" | "saturation",
+    value: number
+  ) {
+    mutate((obj) => {
+      if (!(obj instanceof FabricImage)) return;
+      if (!Number.isFinite(value) || value < -100 || value > 100)
+        throw Error("调整值须为 -100–100");
+      const Filter =
+        field === "brightness"
+          ? filters.Brightness
+          : field === "contrast"
+          ? filters.Contrast
+          : filters.Saturation;
+      obj.filters = obj.filters.filter((item) => item.type !== Filter.type);
+      if (value !== 0) obj.filters.push(new Filter({ [field]: value / 100 }));
+      obj.applyFilters();
+    });
+  }
+  function resetImageAdjustments() {
+    mutate((obj) => {
+      if (!(obj instanceof FabricImage)) return;
+      obj.filters = obj.filters.filter(
+        (item) => !["Brightness", "Contrast", "Saturation"].includes(item.type)
+      );
+      obj.applyFilters();
+    });
+  }
   function rotate() {
     mutate((obj) => obj.rotate((obj.angle + 90) % 360));
+  }
+  function appearance(field: string, value: string | number | boolean) {
+    mutate((obj) => {
+      if (field === "stroke" || field === "shadowColor") {
+        if (!/^#[0-9a-f]{6}$/i.test(String(value)))
+          throw Error("请选择有效颜色");
+      } else if (field !== "shadowEnabled") {
+        const n = Number(value);
+        const min = field === "shadowX" || field === "shadowY" ? -200 : 0;
+        if (!Number.isFinite(n) || n < min || n > 200)
+          throw Error("效果参数超出范围");
+      }
+      if (field === "stroke") obj.set("stroke", String(value));
+      else if (field === "strokeWidth")
+        obj.set({
+          strokeWidth: Number(value),
+          stroke: obj.stroke || "#202536",
+          strokeUniform: true,
+        });
+      else {
+        const old = obj.shadow;
+        const shadow = new Shadow({
+          color: old?.color || "#000000",
+          blur: old?.blur ?? 12,
+          offsetX: old?.offsetX ?? 4,
+          offsetY: old?.offsetY ?? 4,
+        });
+        if (field === "shadowColor") shadow.color = String(value);
+        if (field === "shadowBlur") shadow.blur = Number(value);
+        if (field === "shadowX") shadow.offsetX = Number(value);
+        if (field === "shadowY") shadow.offsetY = Number(value);
+        obj.set("shadow", field === "shadowEnabled" && !value ? null : shadow);
+      }
+    });
+  }
+  function preset(name: string) {
+    const presets: Record<string, [number, number, number]> = {
+      original: [0, 0, 0],
+      mono: [0, 10, -100],
+      bright: [10, 8, 10],
+      soft: [8, -15, -15],
+      vivid: [0, 15, 25],
+    };
+    const values = presets[name];
+    if (!values) return;
+    mutate((obj) => {
+      if (!(obj instanceof FabricImage)) return;
+      obj.filters = obj.filters.filter(
+        (f) => !["Brightness", "Contrast", "Saturation"].includes(f.type)
+      );
+      if (values[0])
+        obj.filters.push(
+          new filters.Brightness({ brightness: values[0] / 100 })
+        );
+      if (values[1])
+        obj.filters.push(new filters.Contrast({ contrast: values[1] / 100 }));
+      if (values[2])
+        obj.filters.push(
+          new filters.Saturation({ saturation: values[2] / 100 })
+        );
+      obj.applyFilters();
+    });
+  }
+  function alignCanvas(direction: string) {
+    mutate((obj, c) => {
+      const bounds = obj.getBoundingRect(),
+        v = c.viewportTransform;
+      const w = c.width / v[0],
+        h = c.height / v[3];
+      const dx =
+        direction === "left"
+          ? -bounds.left
+          : direction === "centerX"
+          ? w / 2 - bounds.left - bounds.width / 2
+          : direction === "right"
+          ? w - bounds.left - bounds.width
+          : 0;
+      const dy =
+        direction === "top"
+          ? -bounds.top
+          : direction === "centerY"
+          ? h / 2 - bounds.top - bounds.height / 2
+          : direction === "bottom"
+          ? h - bounds.top - bounds.height
+          : 0;
+      obj.set({ left: obj.left + dx, top: obj.top + dy });
+    });
+  }
+  function rename(id: string, name: string) {
+    const c = getCanvas(),
+      obj = c
+        ?.getObjects()
+        .find((o) => (o as EditableObject).editorId === id) as
+        | EditableObject
+        | undefined;
+    if (!obj || blocked()) return;
+    const text = name.trim();
+    if (!text || text.length > 80) {
+      report("图层名称须为 1–80 个字符");
+      return;
+    }
+    obj.editorName = text;
+    sync();
+    changed();
   }
   function order(direction: "up" | "down" | "top" | "bottom") {
     mutate((obj, c) => {
@@ -262,6 +481,7 @@ export function useCanvasEditing(
   }
   return {
     selected,
+    selectionCount,
     layers,
     sync,
     update,
@@ -272,5 +492,11 @@ export function useCanvasEditing(
     cropRatio,
     select,
     toggle,
+    adjustImage,
+    resetImageAdjustments,
+    appearance,
+    preset,
+    alignCanvas,
+    rename,
   };
 }
