@@ -1,8 +1,14 @@
-import { classRegistry, Rect, Point, GroupProps, Object as FabricObject } from 'fabric'
-import * as fabric from "fabric";
-import { Group } from "./Group"
+import {
+  classRegistry,
+  Rect,
+  Point,
+  GroupProps,
+  Object as FabricObject,
+} from 'fabric';
+import * as fabric from 'fabric';
+import { Group } from './Group';
 import { ObjectProps } from 'fabric/src/shapes/Object/types/ObjectProps';
-import { icons } from "./Icons";
+import { icons } from './Icons';
 
 export const mockData: any = {
   columns: [
@@ -23,33 +29,33 @@ export const mockData: any = {
     { height: 23 },
   ],
   cells: [
-    [{ colspan: 6, text: "1" }],
+    [{ colspan: 6, text: '1' }],
     [
-      { text: "2" },
-      { text: "3" },
-      { colspan: 2, text: "4" },
-      { text: "5" },
-      { text: "6" },
+      { text: '2' },
+      { text: '3' },
+      { colspan: 2, text: '4' },
+      { text: '5' },
+      { text: '6' },
     ],
     [
-      { rowspan: 3, text: "7" },
-      { text: "A" },
-      { text: "B" },
-      { text: "C" },
-      { text: "D" },
-      { text: "E" },
+      { rowspan: 3, text: '7' },
+      { text: 'A' },
+      { text: 'B' },
+      { text: 'C' },
+      { text: 'D' },
+      { text: 'E' },
     ],
-    [{ text: "F" }, { text: "G" }, { text: "H" }, { text: "I" }, { text: "K" }],
-    [{ text: "L" }, { text: "M" }, { text: "N" }, { text: "O" }, { text: "P" }],
+    [{ text: 'F' }, { text: 'G' }, { text: 'H' }, { text: 'I' }, { text: 'K' }],
+    [{ text: 'L' }, { text: 'M' }, { text: 'N' }, { text: 'O' }, { text: 'P' }],
     [
-      { rowspan: 2, text: "8" },
-      { text: "Q" },
-      { text: "R" },
-      { text: "S" },
-      { text: "T" },
-      { text: "U" },
+      { rowspan: 2, text: '8' },
+      { text: 'Q' },
+      { text: 'R' },
+      { text: 'S' },
+      { text: 'T' },
+      { text: 'U' },
     ],
-    [{ text: "V" }, { text: "W" }, { text: "X" }, { text: "Y" }, { text: "Z" }],
+    [{ text: 'V' }, { text: 'W' }, { text: 'X' }, { text: 'Y' }, { text: 'Z' }],
   ],
 };
 
@@ -58,15 +64,15 @@ const defaultProperties: [] = {
   lockMovementX: true,
   lockMovementY: true,
   subTargetCheck: true,
-  hoverCursor: "default",
+  hoverCursor: 'default',
   lockScalingFlip: true,
   transparentCorners: false,
-  originX: "left",
-  originY: "top",
-  stroke: "#000000",
+  originX: 'left',
+  originY: 'top',
+  stroke: '#000000',
   strokeWidth: 2,
-  cornerColor: "#000000",
-  fill: "#00000022",
+  cornerColor: '#000000',
+  fill: '#00000022',
   cornerSize: 8,
   lockRotation: true,
   strokeUniform: true,
@@ -74,31 +80,28 @@ const defaultProperties: [] = {
   /**
    * custom FabricJS properties
    */
-  fillHover: "#ffffff33",
-  fillText: "#000000",
+  fillHover: '#ffffff33',
+  fillText: '#000000',
   cellPadding: 3,
   fontSize: 20,
-  fillActive: "#ffffff66",
-  fillHeader: "#00000066",
+  fillActive: '#ffffff66',
+  fillHeader: '#00000066',
   minRowHeight: 5,
   minColumnWidth: 5,
   resizerSize: 6,
   top: 100,
   left: 100,
   width: 100,
-  height: 100
+  height: 100,
 };
 
-
-const tableOwnProperties = ["columns", "rows", "cells", "fontSize"];
-
+const tableOwnProperties = ['columns', 'rows', 'cells', 'fontSize'];
 
 export class Table extends Group {
-  fillText = "#000000";
-  fillActive = "#fff";
-  fillHover = "#ffffff33";
-  fillHeader = "#00000066";
-
+  fillText = '#000000';
+  fillActive = '#fff';
+  fillHover = '#ffffff33';
+  fillHeader = '#00000066';
 
   /**
    * Rows And Columns Properties
@@ -119,15 +122,15 @@ export class Table extends Group {
   /**
    * columns data
    */
-  columns?: TableColumnOptions[]=[];
+  columns?: TableColumnOptions[] = [];
   /**
    * rows data
    */
-  rows?: TableRowOptions[]=[];
+  rows?: TableRowOptions[] = [];
   /**
    * cells data
    */
-  cells?: TableCellOptions[][]=[];
+  cells?: TableCellOptions[][] = [];
   /**
    * array of selected cells
    */
@@ -171,7 +174,7 @@ export class Table extends Group {
   private _textMap: Map<Text, TableCell> = new Map();
 
   constructor(objects: FabricObject[] = [], options: Partial<GroupProps> = {}) {
-    super([], {...defaultProperties as any })
+    super([], { ...(defaultProperties as any) });
 
     this.__setcolumns(mockData.columns);
     this.__setrows(mockData.rows);
@@ -235,7 +238,7 @@ export class Table extends Group {
         -this._cacheCanvas.width,
         -this._cacheCanvas.height,
         this._cacheCanvas.width * 2,
-        this._cacheCanvas.height * 2
+        this._cacheCanvas.height * 2,
       );
       this.dirty = true;
       this.canvas.renderAll();
@@ -248,7 +251,7 @@ export class Table extends Group {
       mousemove: (e: fabric.IEvent) => {
         if (this.canvas!.getActiveObject() === this && e?.subTargets) {
           const subtarget = e.subTargets[0];
-          if (subtarget?.type === "rect") {
+          if (subtarget?.type === 'rect') {
             this.hoverCell(this._cellsMap!.get(subtarget)!);
           } else {
             this._unhoverCell();
@@ -272,7 +275,7 @@ export class Table extends Group {
       mousedown: (e: fabric.IEvent) => {
         if (this.canvas!.getActiveObject() === this && e?.subTargets) {
           const subtarget = e.subTargets[0] as fabric.Rect;
-          if (subtarget?.type === "rect") {
+          if (subtarget?.type === 'rect') {
             this.selectionBegin(this._cellsMap!.get(subtarget)!);
           }
         }
@@ -284,7 +287,7 @@ export class Table extends Group {
           e?.subTargets
         ) {
           const subtarget = e.subTargets[0] as fabric.Rect;
-          if (subtarget?.type === "rect" && this._selectionData.begin) {
+          if (subtarget?.type === 'rect' && this._selectionData.begin) {
             this._selectionProcess(this._cellsMap!.get(subtarget)!);
           }
         }
@@ -295,8 +298,8 @@ export class Table extends Group {
   // Set columns for the table
   setColumns(value: TableColumnOptions[]) {
     this.__setcolumns(value);
-    this.fire("modified");
-    this.canvas?.fire("object:modified", { target: this });
+    this.fire('modified');
+    this.canvas?.fire('object:modified', { target: this });
     this.canvas?.renderAll();
   }
 
@@ -317,8 +320,8 @@ export class Table extends Group {
     this._cols[i].header = header;
     this._refillCells();
     this._updateColumns();
-    this.fire("modified");
-    this.canvas?.fire("object:modified", { target: this });
+    this.fire('modified');
+    this.canvas?.fire('object:modified', { target: this });
     this.canvas?.renderAll();
   }
 
@@ -327,16 +330,16 @@ export class Table extends Group {
     this._rows[i].header = header;
     this._refillCells();
     this._updateRows();
-    this.fire("modified");
-    this.canvas?.fire("object:modified", { target: this });
+    this.fire('modified');
+    this.canvas?.fire('object:modified', { target: this });
     this.canvas?.renderAll();
   }
 
   // Set rows for the table
   setRows(value: TableRowOptions[]) {
     this.__setrows(value);
-    this.fire("modified");
-    this.canvas?.fire("object:modified", { target: this });
+    this.fire('modified');
+    this.canvas?.fire('object:modified', { target: this });
     this.canvas?.renderAll();
   }
 
@@ -344,8 +347,8 @@ export class Table extends Group {
   setCellText(col: number, row: number, text: string) {
     this._setCellText(col, row, text);
     this.cells = this.getCells();
-    this.fire("modified");
-    this.canvas?.fire("object:modified", { target: this });
+    this.fire('modified');
+    this.canvas?.fire('object:modified', { target: this });
     this.canvas?.renderAll();
   }
 
@@ -373,8 +376,8 @@ export class Table extends Group {
     this._updateRows();
     this._updateTableHeight();
     this._updateCellsGeometry();
-    this.fire("modified");
-    this.canvas?.fire("object:modified", { target: this });
+    this.fire('modified');
+    this.canvas?.fire('object:modified', { target: this });
     this.canvas?.renderAll();
   }
 
@@ -384,8 +387,8 @@ export class Table extends Group {
     this._updateRows();
     this._updateTableHeight();
     this._updateCellsGeometry();
-    this.fire("modified");
-    this.canvas?.fire("object:modified", { target: this });
+    this.fire('modified');
+    this.canvas?.fire('object:modified', { target: this });
     this.canvas?.renderAll();
   }
 
@@ -414,7 +417,7 @@ export class Table extends Group {
         this._cells[y][x] = cell;
       }
     }
-    this._setCellText(bounds.x, bounds.y, text.join(" "));
+    this._setCellText(bounds.x, bounds.y, text.join(' '));
     this.selection = [cell];
     this._updateCellsGeometry();
     const event: fabric.MergedEvent = {
@@ -422,9 +425,9 @@ export class Table extends Group {
       merged,
       cell,
     };
-    this.fire("cells:merge", event);
-    this.fire("modified");
-    this.canvas?.fire("object:modified", { target: this });
+    this.fire('cells:merge', event);
+    this.fire('modified');
+    this.canvas?.fire('object:modified', { target: this });
     this.canvas?.renderAll();
   }
 
@@ -451,11 +454,11 @@ export class Table extends Group {
     }
     this.selectRange(
       { x: bounds.x, y: bounds.y },
-      { x: bounds.x2, y: bounds.y2 }
+      { x: bounds.x2, y: bounds.y2 },
     );
     this._updateCellsGeometry();
-    this.fire("modified");
-    this.canvas?.fire("object:modified", { target: this });
+    this.fire('modified');
+    this.canvas?.fire('object:modified', { target: this });
     this.canvas?.renderAll();
   }
 
@@ -467,25 +470,25 @@ export class Table extends Group {
     const c = this.selection[0];
     const xmin = this.selection.reduce(
       (min, p) => (p.c.index < min ? p.c.index : min),
-      c.c.index
+      c.c.index,
     );
     const xmax = this.selection.reduce(
       (max, p) =>
         p.c.index + (p.colspan || 1) - 1 > max
           ? p.c.index + (p.colspan || 1) - 1
           : max,
-      c.c.index + (c.colspan || 1) - 1
+      c.c.index + (c.colspan || 1) - 1,
     );
     const ymin = this.selection.reduce(
       (min, p) => (p.r.index < min ? p.r.index : min),
-      c.r.index
+      c.r.index,
     );
     const ymax = this.selection.reduce(
       (max, p) =>
         p.r.index + (p.rowspan || 1) - 1 > max
           ? p.r.index + (p.rowspan || 1) - 1
           : max,
-      c.r.index + (c.rowspan || 1) - 1
+      c.r.index + (c.rowspan || 1) - 1,
     );
     return {
       x: xmin,
@@ -549,8 +552,8 @@ export class Table extends Group {
     this._updateColumns();
     this._updateTableWidth();
     this._updateCellsGeometry();
-    this.fire("modified");
-    this.canvas?.fire("object:modified", { target: this });
+    this.fire('modified');
+    this.canvas?.fire('object:modified', { target: this });
     this.canvas?.renderAll();
   }
 
@@ -560,15 +563,15 @@ export class Table extends Group {
     this._updateColumns();
     this._updateTableWidth();
     this._updateCellsGeometry();
-    this.fire("modified");
-    this.canvas?.fire("object:modified", { target: this });
+    this.fire('modified');
+    this.canvas?.fire('object:modified', { target: this });
     this.canvas?.renderAll();
   }
 
   // Select a range of cells
   selectRange(
     rangeBegin: { x: number; y: number },
-    rangeEnd: { x: number; y: number }
+    rangeEnd: { x: number; y: number },
   ) {
     const bounds = {
       x1: Math.min(rangeBegin.x, rangeEnd.x),
@@ -596,8 +599,8 @@ export class Table extends Group {
   setCells(cells: TableCellOptions[][]) {
     this.__setcells(cells);
     this._updateCellsGeometry();
-    this.fire("modified");
-    this.canvas?.fire("object:modified", { target: this });
+    this.fire('modified');
+    this.canvas?.fire('object:modified', { target: this });
     this.canvas?.renderAll();
   }
 
@@ -612,7 +615,7 @@ export class Table extends Group {
   // Insert a column at a specific position
   insertColumn(
     position = -1,
-    width = this._cols[this._cols.length - 1].width || 1
+    width = this._cols[this._cols.length - 1].width || 1,
   ): void {
     if (position === -1) {
       const bounds = this.getSelectionBounds();
@@ -656,15 +659,15 @@ export class Table extends Group {
     this._updateColumns();
     this._updateTableWidth();
     this._updateCellsGeometry();
-    this.fire("modified");
-    this.canvas?.fire("object:modified", { target: this });
+    this.fire('modified');
+    this.canvas?.fire('object:modified', { target: this });
     this.canvas?.renderAll();
   }
 
   // Insert a row at a specific position
   insertRow(
     position = -1,
-    height = this._rows[this._rows.length - 1].height || 1
+    height = this._rows[this._rows.length - 1].height || 1,
   ): void {
     if (position === -1) {
       const bounds = this.getSelectionBounds();
@@ -708,15 +711,13 @@ export class Table extends Group {
     this._updateRows();
     this._updateTableHeight();
     this._updateCellsGeometry();
-    this.fire("modified");
-    this.canvas?.fire("object:modified", { target: this });
+    this.fire('modified');
+    this.canvas?.fire('object:modified', { target: this });
     this.canvas?.renderAll();
   }
 
   // Get cells data with additional properties
-  getCells(
-    options: TableCellDataOptions = {}
-  ): TableCellOutput[][] {
+  getCells(options: TableCellDataOptions = {}): TableCellOutput[][] {
     const processed: TableCell[] = [];
     const cells: TableCellOutput[][] = [];
 
@@ -746,7 +747,7 @@ export class Table extends Group {
   override toDatalessObject(propertiesToInclude: string[]) {
     return fabric.Object.prototype.toDatalessObject.call(
       this,
-      propertiesToInclude
+      propertiesToInclude,
     );
   }
 
@@ -787,11 +788,11 @@ export class Table extends Group {
             x + this._cols[bounds.x].left,
             y + this._rows[bounds.y].top,
             this._cols[bounds.x2].left -
-            this._cols[bounds.x].left +
-            this._cols[bounds.x2].width,
+              this._cols[bounds.x].left +
+              this._cols[bounds.x2].width,
             this._rows[bounds.y2].top -
-            this._rows[bounds.y].top +
-            this._rows[bounds.y2].height
+              this._rows[bounds.y].top +
+              this._rows[bounds.y2].height,
           );
         }
       }
@@ -814,7 +815,7 @@ export class Table extends Group {
   // Checks if the current selection is unmergeable (i.e., any cell in the selection has colspan or rowspan greater than 1)
   isSelectionUnmergeble(): boolean {
     return !!this.selection.find(
-      (c) => (c.colspan || 1) > 1 || (c.rowspan || 1) > 1
+      (c) => (c.colspan || 1) > 1 || (c.rowspan || 1) > 1,
     );
   }
 
@@ -833,7 +834,7 @@ export class Table extends Group {
     if (this.selection.length === 1) return true;
     //do not allow insert column if more than 1 column is selected
     return !this.selection.find(
-      (cell) => cell.c.index !== this.selection[0].c.index
+      (cell) => cell.c.index !== this.selection[0].c.index,
     );
   }
 
@@ -843,7 +844,7 @@ export class Table extends Group {
     if (this.selection.length === 1) return true;
     //do not allow insert row if more than 1 row is selected
     return !this.selection.find(
-      (cell) => cell.r.index !== this.selection[0].r.index
+      (cell) => cell.r.index !== this.selection[0].r.index,
     );
   }
 
@@ -911,7 +912,7 @@ export class Table extends Group {
     this.clearSelection();
     if (!this._cols) this._cols = [];
     for (let x = value.length; x < this._cols.length; x++) {
-      delete this.controls["col" + x];
+      delete this.controls['col' + x];
     }
     this._cols.length = value.length;
     for (let x = 0; x < value.length; x++) {
@@ -929,7 +930,7 @@ export class Table extends Group {
     this.clearSelection();
     if (!this._rows) this._rows = [];
     for (let y = value.length; y < this._rows.length; y++) {
-      delete this.controls["row" + y];
+      delete this.controls['row' + y];
     }
     this._rows.length = value.length;
     for (let y = 0; y < value.length; y++) {
@@ -1005,7 +1006,7 @@ export class Table extends Group {
     left: number,
     top: number,
     styleOverride: ObjectProps,
-    fabricObject: fabric.Object
+    fabricObject: fabric.Object,
   ) {
     const size = 15; //this.cornerSize;
     ctx.save();
@@ -1021,7 +1022,7 @@ export class Table extends Group {
     left: number,
     top: number,
     styleOverride: ObjectProps,
-    fabricObject: fabric.Object
+    fabricObject: fabric.Object,
   ) {
     const size = 25; //this.cornerSize;
     ctx.save();
@@ -1037,8 +1038,8 @@ export class Table extends Group {
     left: number,
     top: number,
     styleOverride: fabric.IObjectOptions,
-    fabricObject: fabric.Object
-  ) { }
+    fabricObject: fabric.Object,
+  ) {}
 
   // Retrieves the controls for the table
   private _getControls() {
@@ -1078,7 +1079,7 @@ export class Table extends Group {
         y: -0.5,
         offsetX: -13,
         offsetY: -13,
-        cursorStyle: "grab",
+        cursorStyle: 'grab',
         mouseDownHandler: () => {
           this._unlockMovement();
           return true;
@@ -1088,15 +1089,15 @@ export class Table extends Group {
           return true;
         },
         actionHandler: dragHandler, //change to this
-        actionName: "drag",
+        actionName: 'drag',
         render: this._renderGrabControl.bind(this),
       }),
       addColumn: new fabric.Control({
         x: 0.5,
         y: 0,
         offsetX: 15,
-        cursorStyle: "pointer",
-        actionName: "addColumn",
+        cursorStyle: 'pointer',
+        actionName: 'addColumn',
         mouseDownHandler: () => {
           this.insertColumn();
           return false;
@@ -1107,8 +1108,8 @@ export class Table extends Group {
         x: 0,
         y: 0.5,
         offsetY: 15,
-        cursorStyle: "pointer",
-        actionName: "addRow",
+        cursorStyle: 'pointer',
+        actionName: 'addRow',
         mouseDownHandler: () => {
           this.insertRow();
           return false;
@@ -1155,7 +1156,7 @@ export class Table extends Group {
     this._selectionData = { begin: cell, end: cell };
     this.selectCell({ x: cell.c.index, y: cell.r.index });
 
-    this.fireSelectionEvent("begin");
+    this.fireSelectionEvent('begin');
   }
 
   private fireSelectionEvent(postfix: string) {
@@ -1165,12 +1166,12 @@ export class Table extends Group {
       begin: this._selectionData.begin,
       end: this._selectionData.end,
     };
-    let eventname = "selection";
+    let eventname = 'selection';
     if (postfix) {
-      eventname += ":" + postfix;
+      eventname += ':' + postfix;
     }
     this.fire(eventname, data);
-    this.canvas?.fire("object:" + eventname, { target: this, ...data });
+    this.canvas?.fire('object:' + eventname, { target: this, ...data });
   }
 
   // Processes the selection of cells
@@ -1184,15 +1185,15 @@ export class Table extends Group {
         x: this._selectionData.begin.c.index,
         y: this._selectionData.begin.r.index,
       },
-      { x: cell.c.index, y: cell.r.index }
+      { x: cell.c.index, y: cell.r.index },
     );
 
-    this.fireSelectionEvent("change");
+    this.fireSelectionEvent('change');
   }
 
   // Finishes the selection process
   private selectionFinish() {
-    this.fireSelectionEvent("end");
+    this.fireSelectionEvent('end');
     if (!this._selectionData) {
       return;
     }
@@ -1313,7 +1314,7 @@ export class Table extends Group {
 
     for (let i = 0; i < this._rows.length; i++) {
       const row = this._rows[i];
-      const control = this.controls["row" + i];
+      const control = this.controls['row' + i];
       if (control) {
         control.y = -1.5 + (row.top + row.height) / this.height!;
         control.sizeX = w;
@@ -1324,7 +1325,7 @@ export class Table extends Group {
 
     for (let i = 0; i < this._cols.length; i++) {
       const col = this._cols[i];
-      const control = this.controls["col" + i];
+      const control = this.controls['col' + i];
       if (control) {
         control.x = -1.5 + (col.left + col.width) / this.width!;
         control.sizeY = h;
@@ -1337,7 +1338,7 @@ export class Table extends Group {
   // Gets the data for a cell based on provided options
   private _getCellData(
     cell: fabric.TableCell,
-    options: fabric.TableCellDataOptions = {}
+    options: fabric.TableCellDataOptions = {},
   ) {
     const c = cell.c;
     const r = cell.r;
@@ -1383,9 +1384,9 @@ export class Table extends Group {
         cell.t = new fabric.Text(text, {
           hasControls: false,
           fontSize: this.fontSize,
-          fontFamily: "Arial",
-          originX: "left",
-          originY: "top",
+          fontFamily: 'Arial',
+          originX: 'left',
+          originY: 'top',
           left: 0,
           top: 0,
           padding: this.cellPadding,
@@ -1405,11 +1406,7 @@ export class Table extends Group {
   }
 
   // Creates a cell at a specific position
-  private _createCell(
-    x: number,
-    y: number,
-    cell: TableCellOptions = {}
-  ) {
+  private _createCell(x: number, y: number, cell: TableCellOptions = {}) {
     const w = cell?.colspan || 1,
       h = cell?.rowspan || 1;
 
@@ -1467,8 +1464,8 @@ export class Table extends Group {
       strokeUniform: this.strokeUniform,
       lockMovementX: true,
       lockMovementY: true,
-      originX: "left",
-      originY: "top",
+      originX: 'left',
+      originY: 'top',
       left: this.left,
       top: this.top,
       width: 1,
@@ -1532,7 +1529,7 @@ export class Table extends Group {
     transform: fabric.Transform,
     x: number,
     y: number,
-    options: any = {}
+    options: any = {},
   ) {
     if (!this.canvas || !this._resizingYData) {
       return false;
@@ -1544,7 +1541,7 @@ export class Table extends Group {
       transform.originX,
       transform.originY,
       x,
-      y
+      y,
     );
     newPoint.y += this.scaleY! * this.height! * zoom;
     const oldHeight = row.height;
@@ -1554,7 +1551,7 @@ export class Table extends Group {
     this._updateTableHeight();
     this._updateCellsGeometry();
     if (oldHeight !== row.height) {
-      this.fire("row");
+      this.fire('row');
       return true;
     }
     return false;
@@ -1566,7 +1563,7 @@ export class Table extends Group {
     transform: fabric.Transform,
     x: number,
     y: number,
-    options: any = {}
+    options: any = {},
   ) {
     if (!this.canvas || !this._resizingXData) {
       return false;
@@ -1578,7 +1575,7 @@ export class Table extends Group {
       transform.originX,
       transform.originY,
       x,
-      y
+      y,
     );
     newPoint.x += this.scaleX! * this.width! * zoom;
     const oldWidth = column.width;
@@ -1589,7 +1586,7 @@ export class Table extends Group {
     this._updateTableWidth();
     this._updateCellsGeometry();
     if (oldWidth !== column.width) {
-      this.fire("column");
+      this.fire('column');
       return true;
     }
     return false;
@@ -1602,8 +1599,8 @@ export class Table extends Group {
     }
     const column = this._resizingXData.col;
     if (this._resizingXData.initial !== column.width) {
-      this.fire("modified");
-      this.canvas.fire("object:modified", { target: this, column });
+      this.fire('modified');
+      this.canvas.fire('object:modified', { target: this, column });
     }
     delete this._resizingXData;
   }
@@ -1615,8 +1612,8 @@ export class Table extends Group {
     }
     const row = this._resizingYData.row;
     if (this._resizingYData.initial !== row.height) {
-      this.fire("modified");
-      this.canvas.fire("object:modified", { target: this, row });
+      this.fire('modified');
+      this.canvas.fire('object:modified', { target: this, row });
     }
     delete this._resizingYData;
   }
@@ -1636,12 +1633,12 @@ export class Table extends Group {
       const row = this._rows[rowindex];
       top += row.height;
 
-      if (!this.controls["row" + rowindex]) {
-        this.controls["row" + rowindex] = new fabric.Control({
+      if (!this.controls['row' + rowindex]) {
+        this.controls['row' + rowindex] = new fabric.Control({
           render: this._renderInvisible,
           x: -1,
           sizeY: this.resizerSize,
-          cursorStyle: "ns-resize",
+          cursorStyle: 'ns-resize',
           actionHandler: this.rowResizing.bind(this),
           mouseDownHandler: () => {
             this.rowResizingBegin();
@@ -1651,7 +1648,7 @@ export class Table extends Group {
             this.rowResizingFinish();
             return true;
           },
-          actionName: "row",
+          actionName: 'row',
         });
       }
     }
@@ -1662,12 +1659,12 @@ export class Table extends Group {
       const column = this._cols[columnindex];
       left += column.width;
 
-      if (!this.controls["col" + columnindex]) {
-        this.controls["col" + columnindex] = new fabric.Control({
+      if (!this.controls['col' + columnindex]) {
+        this.controls['col' + columnindex] = new fabric.Control({
           render: this._renderInvisible,
           y: -1,
           sizeX: this.resizerSize,
-          cursorStyle: "ew-resize",
+          cursorStyle: 'ew-resize',
           actionHandler: this.columnResizing.bind(this),
           mouseDownHandler: () => {
             this.columnResizingBegin();
@@ -1677,7 +1674,7 @@ export class Table extends Group {
             this.columnResizingFinish();
             return true;
           },
-          actionName: "column",
+          actionName: 'column',
         });
       }
     }
@@ -1748,8 +1745,8 @@ export class Table extends Group {
   private _updateTableWidth(): void {
     if (this._cols && this._cells) {
       this.set(
-        "width",
-        this._cols.reduce((p, c) => p + c.width, 0)
+        'width',
+        this._cols.reduce((p, c) => p + c.width, 0),
       );
     }
   }
@@ -1758,8 +1755,8 @@ export class Table extends Group {
   private _updateTableHeight(): void {
     if (this._rows && this._cells) {
       this.set(
-        "height",
-        this._rows.reduce((p, c) => p + c.height, 0)
+        'height',
+        this._rows.reduce((p, c) => p + c.height, 0),
       );
     }
   }
@@ -1787,7 +1784,7 @@ export class Table extends Group {
   // Deletes a column at the specified position
   private _deleteColumn(position = this._cols.length - 1): void {
     const column = this._cols[position];
-    delete this.controls["col" + (this._cols.length - 1)];
+    delete this.controls['col' + (this._cols.length - 1)];
 
     const processed: fabric.TableCell[] = [];
     for (let y = 0; y < this._rows.length; y++) {
@@ -1824,7 +1821,7 @@ export class Table extends Group {
   // Deletes a row at the specified position
   private _deleteRow(position = this._rows.length - 1): void {
     const row = this._rows[position];
-    delete this.controls["row" + (this._cols.length - 1)];
+    delete this.controls['row' + (this._cols.length - 1)];
     const processed: fabric.TableCell[] = [];
     for (let x = 0; x < this._cols.length; x++) {
       const mid = this._cells[position][x];
@@ -1892,19 +1889,12 @@ export class Table extends Group {
     this.selection.length = 0;
   }
 
-
-
   // getDefaultProperties=()=>{
-  //   return 
+  //   return
   // }
-
-
-
-
 }
 
-classRegistry.setClass(Table)
-
+classRegistry.setClass(Table);
 
 /**
  * Data Related to Table Cell
@@ -2123,5 +2113,3 @@ export interface MergedEvent {
   merged: TableCell[];
   cell: TableCell;
 }
-
-

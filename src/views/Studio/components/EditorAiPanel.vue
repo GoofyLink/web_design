@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { computed, onMounted, shallowRef } from "vue";
-import { readAiDraft, writeAiDraft } from "../aiDraft";
-import { studioRequest } from "../useStudioSession";
-import "../ai.css";
+import { computed, onMounted, shallowRef } from 'vue';
+import { readAiDraft, writeAiDraft } from '../aiDraft';
+import { studioRequest } from '../useStudioSession';
+import '../ai.css';
 const props = defineProps<{ designId: string; disabled: boolean }>();
 const emit = defineEmits<{ image: [file: File] }>();
 const draft = readAiDraft(props.designId);
@@ -10,25 +10,25 @@ const prompt = shallowRef(draft.prompt),
   saved = shallowRef(draft.prompt),
   providerId = shallowRef(draft.providerId),
   referenceName = shallowRef(draft.referenceName),
-  notice = shallowRef(""),
-  error = shallowRef(""),
+  notice = shallowRef(''),
+  error = shallowRef(''),
   loading = shallowRef(false);
 const providers = shallowRef<
   { id: string; name: string; model: string; kind: string }[]
 >([]);
 const selectedProvider = computed(() =>
-  providers.value.find((p) => p.id === providerId.value)
+  providers.value.find((p) => p.id === providerId.value),
 );
 async function load() {
   loading.value = true;
-  error.value = "";
+  error.value = '';
   try {
     const data = await studioRequest<{ providers: typeof providers.value }>(
-      "/job-capabilities"
+      '/job-capabilities',
     );
-    providers.value = data.providers.filter((p) => p.kind === "image");
+    providers.value = data.providers.filter((p) => p.kind === 'image');
     if (!providers.value.some((p) => p.id === providerId.value))
-      providerId.value = providers.value[0]?.id || "";
+      providerId.value = providers.value[0]?.id || '';
   } catch (e) {
     error.value = (e as Error).message;
   } finally {
@@ -43,16 +43,16 @@ function save() {
       referenceName: referenceName.value,
     });
     saved.value = prompt.value;
-    notice.value = "描述已暂存在当前浏览器标签页，未发送给 AI 服务。";
+    notice.value = '描述已暂存在当前浏览器标签页，未发送给 AI 服务。';
   } catch {
-    error.value = "浏览器暂存失败，请复制描述后重试";
+    error.value = '浏览器暂存失败，请复制描述后重试';
   }
 }
 function imageSelected(e: Event) {
   const input = e.target as HTMLInputElement,
     file = input.files?.[0];
-  input.value = "";
-  if (file) emit("image", file);
+  input.value = '';
+  if (file) emit('image', file);
 }
 onMounted(load);
 </script>
@@ -79,17 +79,17 @@ onMounted(load);
       </div>
       <div class="ai-setup-status">
         <strong>{{
-          providers.length ? "已读取后台配置" : "暂无可用图片服务"
+          providers.length ? '已读取后台配置' : '暂无可用图片服务'
         }}</strong>
         <p>
           {{
             providers.length
-              ? "已配置服务不会自动开始生成。"
-              : "请管理员在后台「AI 服务配置」中填写地址、模型及密钥。"
+              ? '已配置服务不会自动开始生成。'
+              : '请管理员在后台「AI 服务配置」中填写地址、模型及密钥。'
           }}
         </p>
         <button :disabled="loading" @click="load">
-          {{ loading ? "正在读取…" : "刷新配置" }}
+          {{ loading ? '正在读取…' : '刷新配置' }}
         </button>
       </div>
     </div>

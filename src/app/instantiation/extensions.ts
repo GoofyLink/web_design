@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { SyncDescriptor } from './descriptors'
-import { BrandedService, ServiceIdentifier } from './instantiation'
+import { SyncDescriptor } from './descriptors';
+import { BrandedService, ServiceIdentifier } from './instantiation';
 
-const _registry: [ServiceIdentifier<any>, SyncDescriptor<any>][] = []
+const _registry: [ServiceIdentifier<any>, SyncDescriptor<any>][] = [];
 
 export const enum InstantiationType {
   /**
@@ -26,11 +26,11 @@ export function registerSingleton<T, Services extends BrandedService[]>(
   id: ServiceIdentifier<T>,
   ctor: new (...services: Services) => T,
   supportsDelayedInstantiation: InstantiationType,
-): void
+): void;
 export function registerSingleton<T, Services extends BrandedService[]>(
   id: ServiceIdentifier<T>,
   descriptor: SyncDescriptor<any>,
-): void
+): void;
 export function registerSingleton<T, Services extends BrandedService[]>(
   id: ServiceIdentifier<T>,
   ctorOrDescriptor: { new (...services: Services): T } | SyncDescriptor<any>,
@@ -41,12 +41,15 @@ export function registerSingleton<T, Services extends BrandedService[]>(
       ctorOrDescriptor as new (...args: any[]) => T,
       [],
       Boolean(supportsDelayedInstantiation),
-    )
+    );
   }
 
-  _registry.push([id, ctorOrDescriptor])
+  _registry.push([id, ctorOrDescriptor]);
 }
 
-export function getSingletonServiceDescriptors(): [ServiceIdentifier<any>, SyncDescriptor<any>][] {
-  return _registry
+export function getSingletonServiceDescriptors(): [
+  ServiceIdentifier<any>,
+  SyncDescriptor<any>,
+][] {
+  return _registry;
 }

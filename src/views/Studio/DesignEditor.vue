@@ -1,24 +1,24 @@
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
-import { onBeforeRouteLeave, useRoute } from "vue-router";
-import { useDesignEditor } from "./useDesignEditor";
-import DesignHistory from "./components/DesignHistory.vue";
-import StudioIcon from "./components/StudioIcon.vue";
-import EditorProperties from "./components/EditorProperties.vue";
-import EditorAiPanel from "./components/EditorAiPanel.vue";
-import EditorLayers from "./components/EditorLayers.vue";
-import EditorResources from "./components/EditorResources.vue";
-import EditorSelectionToolbar from "./components/EditorSelectionToolbar.vue";
-import "./editor.css";
+import { onMounted, ref } from 'vue';
+import { onBeforeRouteLeave, useRoute } from 'vue-router';
+import { useDesignEditor } from './useDesignEditor';
+import DesignHistory from './components/DesignHistory.vue';
+import StudioIcon from './components/StudioIcon.vue';
+import EditorProperties from './components/EditorProperties.vue';
+import EditorAiPanel from './components/EditorAiPanel.vue';
+import EditorLayers from './components/EditorLayers.vue';
+import EditorResources from './components/EditorResources.vue';
+import EditorSelectionToolbar from './components/EditorSelectionToolbar.vue';
+import './editor.css';
 const route = useRoute();
 const historyOpen = ref(false);
 const resourcesOpen = ref(false);
 const canvasElement = ref<HTMLCanvasElement>(),
   stage = ref<HTMLElement>(),
   imageInput = ref<HTMLInputElement>();
-const tool = ref<"select" | "hand">("select"),
-  panel = ref<"properties" | "layers" | "ai">(
-    route.query.tool === "ai" ? "ai" : "properties"
+const tool = ref<'select' | 'hand'>('select'),
+  panel = ref<'properties' | 'layers' | 'ai'>(
+    route.query.tool === 'ai' ? 'ai' : 'properties',
   );
 const {
   design,
@@ -78,26 +78,26 @@ onMounted(() => {
   if (canvasElement.value) void init(canvasElement.value, stage.value);
 });
 onBeforeRouteLeave(
-  () => !dirty.value || window.confirm("还有未保存的修改，确定离开？")
+  () => !dirty.value || window.confirm('还有未保存的修改，确定离开？'),
 );
 function imageSelected(e: Event) {
   const input = e.target as HTMLInputElement;
   const file = input.files?.[0];
   if (file) void addImage(file);
-  input.value = "";
+  input.value = '';
 }
 function dropped(e: DragEvent) {
   if (busy.value || !ready.value) return;
   const files = e.dataTransfer?.files;
   if (files?.length !== 1) {
-    error.value = "请一次拖入一张图片";
+    error.value = '请一次拖入一张图片';
     return;
   }
   void addImage(files[0]);
 }
 let drag: { x: number; y: number; left: number; top: number } | undefined;
 function panStart(e: PointerEvent) {
-  if (tool.value !== "hand" || !stage.value || busy.value || e.button !== 0)
+  if (tool.value !== 'hand' || !stage.value || busy.value || e.button !== 0)
     return;
   drag = {
     x: e.clientX,
@@ -121,9 +121,9 @@ function panMove(e: PointerEvent) {
         ><span>绘</span>绘作设计</RouterLink
       >
       <div class="editor-document">
-        <strong>{{ design?.title || "正在打开作品" }}</strong
+        <strong>{{ design?.title || '正在打开作品' }}</strong
         ><span :class="{ unsaved: dirty }">{{
-          dirty ? "未保存" : ready ? "已保存到我的作品" : "加载中"
+          dirty ? '未保存' : ready ? '已保存到我的作品' : '加载中'
         }}</span>
       </div>
       <div class="history-actions">
@@ -177,7 +177,7 @@ function panMove(e: PointerEvent) {
           </div>
         </details>
         <button class="editor-primary" :disabled="!ready || busy" @click="save">
-          {{ busy ? "处理中…" : "保存作品" }}
+          {{ busy ? '处理中…' : '保存作品' }}
         </button>
       </div>
     </header>
@@ -264,14 +264,14 @@ function panMove(e: PointerEvent) {
           <div class="stage-board"><canvas ref="canvasElement" /></div>
         </div>
         <div v-if="!ready" class="stage-loading">
-          <strong>{{ busy ? "正在打开设计…" : "无法打开设计" }}</strong
+          <strong>{{ busy ? '正在打开设计…' : '无法打开设计' }}</strong
           ><RouterLink v-if="!busy" to="/my">返回我的作品</RouterLink>
         </div>
         <div class="stage-footer">
           <span>{{
             design
               ? `${design.content.width} × ${design.content.height} px`
-              : ""
+              : ''
           }}</span
           ><span class="stage-hint">拖入图片 · 双击修改文字</span>
           <div class="zoom-control">

@@ -6,13 +6,19 @@
  * @LastEditTime: 2024-04-14 10:25:55
 -->
 <template>
-   <div>
+  <div>
     <el-row>
       <el-col :span="18">
-        <el-button size="large" class="full-btn">{{ $t('style.specialEffects') }}</el-button>
+        <el-button size="large" class="full-btn">{{
+          $t('style.specialEffects')
+        }}</el-button>
       </el-col>
       <el-col :span="6">
-        <el-button size="large" class="full-btn btn-right" @click="changeElementEffect">
+        <el-button
+          size="large"
+          class="full-btn btn-right"
+          @click="changeElementEffect"
+        >
           <IconTransferData />
         </el-button>
       </el-col>
@@ -21,16 +27,15 @@
 </template>
 
 <script lang="ts" setup>
-import { storeToRefs } from 'pinia'
-import { useMainStore } from '@/store'
-import { RightStates } from "@/types/elements";
+import { storeToRefs } from 'pinia';
+import { useMainStore } from '@/store';
+import { RightStates } from '@/types/elements';
 
-const { rightState } = storeToRefs(useMainStore())
+const { rightState } = storeToRefs(useMainStore());
 
 const changeElementEffect = () => {
-  rightState.value = RightStates.ELEMENT_EFFECT
-}
-
+  rightState.value = RightStates.ELEMENT_EFFECT;
+};
 </script>
 
 <style lang="scss" scoped>

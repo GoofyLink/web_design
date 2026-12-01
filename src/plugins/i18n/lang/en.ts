@@ -6,7 +6,7 @@
  * @FilePath: \github\yft-design\src\plugins\i18n\lang\en.ts
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  */
-import el_en from 'element-plus/dist/locale/en.mjs'
+import el_en from 'element-plus/dist/locale/en.mjs';
 export default {
   el: el_en.el,
   message: {
@@ -107,14 +107,17 @@ export default {
 
     searchTools: 'Search tools',
     barCode: 'Bar code',
-    fabricTable:"Table",
-    barCodeTips: 'Quickly generate one-dimensional codes, supporting 4 types of coding',
+    fabricTable: 'Table',
+    barCodeTips:
+      'Quickly generate one-dimensional codes, supporting 4 types of coding',
     QRCode: 'QR code',
     QRCodeTips: 'Quickly generate QR codes, supporting 13 styles',
     AICutoutImage: 'Cut img',
-    AICutoutImageTips: 'Utilizing AI technology to achieve intelligent recognition',
+    AICutoutImageTips:
+      'Utilizing AI technology to achieve intelligent recognition',
     ColorFillImage: 'Image fill color',
-    ColorFillImageTips: 'Image color filling, commonly used to change background color',
+    ColorFillImageTips:
+      'Image color filling, commonly used to change background color',
 
     searchLayer: 'Search For Layer',
     beginnerGuide: "Beginner's Guide",
@@ -150,14 +153,14 @@ export default {
     UserGuide: 'UserGuide',
     Shortcuts: 'Shortcuts',
     Suggestions: 'Suggestions',
-    OnlineSupport: 'OnlineSupport'
+    OnlineSupport: 'OnlineSupport',
   },
   default: {
     textValue: 'Double Click Edit Text',
     cancel: 'Cancel',
     ok: 'OK',
     cleanUp: 'Clean Up',
-    direction: 'Direction'
+    direction: 'Direction',
   },
   style: {
     canvas: 'Canvas',
@@ -315,27 +318,27 @@ export default {
     decreaseIndent: 'Decrease Indent',
   },
   waterMark: {
-    text: "Canvas Mark",
-    modalTitle: "WaterMark Setting",
+    text: 'Canvas Mark',
+    modalTitle: 'WaterMark Setting',
     setting: {
-      name: "Name",
-      size: "Size",
-      angle: "Angle",
+      name: 'Name',
+      size: 'Size',
+      angle: 'Angle',
       position: {
-        label: "Position",
-        lt: "Left Top",
-        rt: "Right Top",
-        lb: "Left Bottom",
-        rb: "Right Bottom",
-        full: "Full"
-      }
-    }
+        label: 'Position',
+        lt: 'Left Top',
+        rt: 'Right Top',
+        lb: 'Left Bottom',
+        rb: 'Right Bottom',
+        full: 'Full',
+      },
+    },
   },
   gpt: {
     openGPTTitle: 'Open ChatGPT-4',
     openGPTIntro: 'Contact me to Open ChatGPT-4',
-    
+
     gptTitle: 'Experience GPT',
-    gptIntro: 'Experience GPT'
-  }
+    gptIntro: 'Experience GPT',
+  },
 };

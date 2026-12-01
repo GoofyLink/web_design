@@ -1,15 +1,15 @@
 <script setup lang="ts">
-import type { LayerInfo } from "../useCanvasEditing";
+import type { LayerInfo } from '../useCanvasEditing';
 defineProps<{ layers: LayerInfo[]; disabled: boolean }>();
 const emit = defineEmits<{
   select: [id: string];
-  toggle: [id: string, key: "visible" | "locked"];
-  order: [direction: "up" | "down" | "top" | "bottom"];
+  toggle: [id: string, key: 'visible' | 'locked'];
+  order: [direction: 'up' | 'down' | 'top' | 'bottom'];
   rename: [id: string, name: string];
 }>();
 function rename(id: string, name: string) {
-  const value = window.prompt("图层名称（最多 80 字）", name);
-  if (value !== null) emit("rename", id, value);
+  const value = window.prompt('图层名称（最多 80 字）', name);
+  if (value !== null) emit('rename', id, value);
 }
 </script>
 <template>
@@ -55,7 +55,7 @@ function rename(id: string, name: string) {
           @click="emit('select', layer.id)"
         >
           <span>{{
-            layer.kind === "image" ? "▧" : layer.kind === "textbox" ? "T" : "□"
+            layer.kind === 'image' ? '▧' : layer.kind === 'textbox' ? 'T' : '□'
           }}</span
           >{{ layer.name }}</button
         ><button
@@ -71,13 +71,13 @@ function rename(id: string, name: string) {
           :title="layer.visible ? '隐藏' : '显示'"
           @click="emit('toggle', layer.id, 'visible')"
         >
-          {{ layer.visible ? "显示" : "隐藏" }}</button
+          {{ layer.visible ? '显示' : '隐藏' }}</button
         ><button
           :disabled="disabled"
           :aria-label="(layer.locked ? '解锁' : '锁定') + layer.name"
           @click="emit('toggle', layer.id, 'locked')"
         >
-          {{ layer.locked ? "解锁" : "锁定" }}
+          {{ layer.locked ? '解锁' : '锁定' }}
         </button>
       </li>
     </ol>

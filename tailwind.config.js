@@ -13,6 +13,4 @@ module.exports = {
     extend: {},
   },
   plugins: [],
-
-}
-
+};

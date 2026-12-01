@@ -8,7 +8,7 @@
     :close-on-click-modal="false"
   >
     <el-row class="model-row">
-      <el-col :span="2" class="model-tip">{{ t("message.model") }}</el-col>
+      <el-col :span="2" class="model-tip">{{ t('message.model') }}</el-col>
       <el-col :span="4">
         <el-select v-model="mattingModel">
           <el-option
@@ -36,18 +36,20 @@
         <UploadFilled />
       </el-icon>
       <div class="el-upload__text">
-        {{ t("message.dragAndDropFiles")
-        }}<em>{{ t("message.selectFileUpload") }}</em>
+        {{ t('message.dragAndDropFiles')
+        }}<em>{{ t('message.selectFileUpload') }}</em>
       </div>
       <template #tip>
-        <div class="el-upload__tip">{{ t("message.imageLimit2MTips") }}</div>
+        <div class="el-upload__tip">{{ t('message.imageLimit2MTips') }}</div>
       </template>
     </el-upload>
     <div class="content">
       <div
         v-show="state.originImage"
         v-loading="!state.resultImage"
-        :style="{ width: state.offsetWidth ? state.offsetWidth + 'px' : '100%' }"
+        :style="{
+          width: state.offsetWidth ? state.offsetWidth + 'px' : '100%',
+        }"
         class="scan-effect transparent-background"
       >
         <img
@@ -75,16 +77,16 @@
           v-show="state.originImage && state.toolModel"
           type="danger"
           @click="clear"
-          >{{ t("message.clear") }}</el-button
+          >{{ t('message.clear') }}</el-button
         >
         <el-button v-show="state.resultImage" type="primary" @click="edit">{{
-          t("message.edit")
+          t('message.edit')
         }}</el-button>
         <el-button
           v-show="state.resultImage && state.toolModel"
           type="success"
           @click="download"
-          >{{ t("message.download") }}</el-button
+          >{{ t('message.download') }}</el-button
         >
         <el-button
           v-show="state.resultImage && !state.toolModel"
@@ -93,8 +95,8 @@
         >
           {{
             state.loading
-              ? t("message.uploading")
-              : t("message.completeImageCutout")
+              ? t('message.uploading')
+              : t('message.completeImageCutout')
           }}
         </el-button>
         <el-button
@@ -111,27 +113,26 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, ref, watch, reactive } from "vue";
-import { UploadFilled } from "@element-plus/icons-vue";
-import { getImageDataURL, getImageText, getImageSize } from "@/utils/image";
-import { downloadLinkFile } from "@/utils/download";
+import { computed, ref, watch, reactive } from 'vue';
+import { UploadFilled } from '@element-plus/icons-vue';
+import { getImageDataURL, getImageText, getImageSize } from '@/utils/image';
+import { downloadLinkFile } from '@/utils/download';
 import {
   ElMessage,
   genFileId,
   UploadInstance,
   UploadProps,
   UploadRawFile,
-} from "element-plus";
-import { uploadImage, uploadURL } from "@/api/matting";
-import { useTemplatesStore } from "@/store";
-import { MattingModel } from "@/configs/images";
-import { Image } from "fabric";
-import useCanvasScale from "@/hooks/useCanvasScale";
-import useHandleCreate from "@/hooks/useHandleCreate";
-import useHandleTemplate from "@/hooks/useHandleTemplate";
-import useCanvas from "@/views/Canvas/useCanvas";
-import useI18n from "@/hooks/useI18n";
-
+} from 'element-plus';
+import { uploadImage, uploadURL } from '@/api/matting';
+import { useTemplatesStore } from '@/store';
+import { MattingModel } from '@/configs/images';
+import { Image } from 'fabric';
+import useCanvasScale from '@/hooks/useCanvasScale';
+import useHandleCreate from '@/hooks/useHandleCreate';
+import useHandleTemplate from '@/hooks/useHandleTemplate';
+import useCanvas from '@/views/Canvas/useCanvas';
+import useI18n from '@/hooks/useI18n';
 
 const { t } = useI18n();
 const templatesStore = useTemplatesStore();
@@ -156,15 +157,15 @@ interface TImageMattingState {
 
 const state = reactive<TImageMattingState>({
   dialogVisible: false,
-  fileAccept: ".jpg,.jpeg,.png,.webp",
+  fileAccept: '.jpg,.jpeg,.png,.webp',
   show: false,
-  filename: "",
-  originImage: "",
-  resultImage: "",
+  filename: '',
+  originImage: '',
+  resultImage: '',
   offsetWidth: 0,
   percent: 0,
   progress: 0,
-  progressText: "",
+  progressText: '',
   toolModel: true,
   loading: false,
 });
@@ -179,17 +180,16 @@ const props = defineProps({
   },
   imageId: {
     type: String,
-    required: false
+    required: false,
   },
   image: {
     type: String,
-    required: false
+    required: false,
   },
-  
 });
 
 const emit = defineEmits<{
-  (event: "close"): void;
+  (event: 'close'): void;
 }>();
 
 watch(
@@ -198,19 +198,19 @@ watch(
     state.dialogVisible = val;
     if (val) {
       uploadRef.value?.clearFiles();
-      updateElement(props.image)
+      updateElement(props.image);
     }
-  }
+  },
 );
 
 const closeUpload = () => {
-  emit("close");
+  emit('close');
 };
 
 const uploadHandle = async (option: any) => {
   state.filename = option.file.name;
-  const fileSuffix = state.filename.split(".").pop();
-  if (!state.fileAccept.split(",").includes(`.${fileSuffix}`)) return;
+  const fileSuffix = state.filename.split('.').pop();
+  if (!state.fileAccept.split(',').includes(`.${fileSuffix}`)) return;
   state.originImage = await getImageDataURL(option.file);
   const res = await uploadImage(option.file, fileSuffix);
   const mattingData = res.data;
@@ -223,7 +223,7 @@ const uploadHandle = async (option: any) => {
 };
 
 const updateElement = async (image?: string) => {
-  if (!image) return
+  if (!image) return;
   state.originImage = image;
   const res = await uploadURL(image);
   const mattingData = res.data;
@@ -233,18 +233,18 @@ const updateElement = async (image?: string) => {
     // state.offsetWidth = mattingData.size.width
     requestAnimationFrame(run);
   }
-}
+};
 
 const replaceImage = async () => {
-  const [ canvas ] = useCanvas()
-  const activeObject = canvas.getActiveObject() as Image
-  if (!activeObject) return
-  await activeObject.setSrc(state.resultImage)
-  canvas.renderAll()
-  emit('close')
-}
+  const [canvas] = useCanvas();
+  const activeObject = canvas.getActiveObject() as Image;
+  if (!activeObject) return;
+  await activeObject.setSrc(state.resultImage);
+  canvas.renderAll();
+  emit('close');
+};
 
-const handleExceed: UploadProps["onExceed"] = (files: File[]) => {
+const handleExceed: UploadProps['onExceed'] = (files: File[]) => {
   uploadRef.value!.clearFiles();
   const file = files[0] as UploadRawFile;
   file.uid = genFileId();
@@ -253,8 +253,8 @@ const handleExceed: UploadProps["onExceed"] = (files: File[]) => {
 
 const clear = () => {
   URL.revokeObjectURL(state.originImage);
-  state.originImage = "";
-  state.resultImage = "";
+  state.originImage = '';
+  state.resultImage = '';
   state.percent = 0;
   state.offsetWidth = 0;
 };
@@ -271,12 +271,13 @@ const download = () => {
   if (!state.resultImage) return;
   downloadLinkFile(
     state.resultImage,
-    `yft-design-${Date.now()}-matting-${state.filename}`
+    `yft-design-${Date.now()}-matting-${state.filename}`,
   );
 };
 
 const mousemove = (e: MouseEvent) => {
-  !isRuning.value && (state.percent = (e.offsetX / (e.target as any).width) * 100);
+  !isRuning.value &&
+    (state.percent = (e.offsetX / (e.target as any).width) * 100);
 };
 </script>
 

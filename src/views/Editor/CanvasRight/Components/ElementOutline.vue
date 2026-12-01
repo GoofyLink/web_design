@@ -2,7 +2,7 @@
   <div class="element-outline">
     <div class="row">
       <div style="flex: 2">
-        <b>{{ $t("style.enableBorder") }}：</b>
+        <b>{{ $t('style.enableBorder') }}：</b>
       </div>
       <div class="switch-wrapper" style="flex: 3">
         <el-switch v-model="openOutline" @change="toggleOutline"></el-switch>
@@ -10,7 +10,7 @@
     </div>
     <template v-if="openOutline">
       <div class="row">
-        <div style="flex: 2">{{ $t("style.borderStyle") }}：</div>
+        <div style="flex: 2">{{ $t('style.borderStyle') }}：</div>
         <el-select
           style="flex: 3"
           v-model="outlineStyle"
@@ -21,7 +21,7 @@
         </el-select>
       </div>
       <div class="row">
-        <div style="flex: 2">{{ $t("style.borderColor") }}：</div>
+        <div style="flex: 2">{{ $t('style.borderColor') }}：</div>
         <el-popover trigger="click" width="265">
           <template #reference>
             <ColorButton :color="handleElement.stroke" style="flex: 3" />
@@ -33,7 +33,7 @@
         </el-popover>
       </div>
       <div class="row">
-        <div style="flex: 2">{{ $t("style.borderThickness") }}：</div>
+        <div style="flex: 2">{{ $t('style.borderThickness') }}：</div>
         <el-input-number
           style="flex: 3"
           v-model="handleElement.strokeWidth"
@@ -45,11 +45,11 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, computed } from "vue";
-import { storeToRefs } from "pinia";
-import { useMainStore } from "@/store";
-import { CanvasElement } from "@/types/canvas";
-import useCanvas from "@/views/Canvas/useCanvas";
+import { ref, computed } from 'vue';
+import { storeToRefs } from 'pinia';
+import { useMainStore } from '@/store';
+import { CanvasElement } from '@/types/canvas';
+import useCanvas from '@/views/Canvas/useCanvas';
 
 const [canvas] = useCanvas();
 const { canvasObject } = storeToRefs(useMainStore());
@@ -64,10 +64,10 @@ const openOutline = ref(hasOutline.value);
 const toggleOutline = () => {
   if (!handleElement.value) return;
   if (openOutline.value) {
-    handleElement.value.stroke = "#555";
+    handleElement.value.stroke = '#555';
     handleElement.value.strokeWidth = 1;
   } else {
-    handleElement.value.stroke = "";
+    handleElement.value.stroke = '';
   }
   canvas.renderAll();
 };

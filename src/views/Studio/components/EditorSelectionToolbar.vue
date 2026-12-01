@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { NButton } from "naive-ui";
-import type { SelectionInfo } from "../useCanvasEditing";
+import { NButton } from 'naive-ui';
+import type { SelectionInfo } from '../useCanvasEditing';
 defineProps<{ selected?: SelectionInfo; count: number; disabled: boolean }>();
 const emit = defineEmits<{
   duplicate: [];
@@ -9,7 +9,7 @@ const emit = defineEmits<{
   properties: [];
   group: [];
   ungroup: [];
-  order: [direction: "up" | "down" | "top" | "bottom"];
+  order: [direction: 'up' | 'down' | 'top' | 'bottom'];
 }>();
 </script>
 
@@ -30,11 +30,11 @@ const emit = defineEmits<{
         >取消组合</NButton
       >
       <NButton size="small" :disabled="disabled" @click="emit('properties')">{{
-        selected.kind === "text"
-          ? "编辑文字"
-          : selected.kind === "image"
-          ? "编辑图片"
-          : "编辑元素"
+        selected.kind === 'text'
+          ? '编辑文字'
+          : selected.kind === 'image'
+          ? '编辑图片'
+          : '编辑元素'
       }}</NButton>
       <span class="toolbar-divider" />
       <NButton

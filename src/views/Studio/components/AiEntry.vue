@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { useAiEntry } from "../useAiEntry";
-import StudioDialog from "./StudioDialog.vue";
-import LoginPanel from "./LoginPanel.vue";
-import "../ai.css";
+import { useAiEntry } from '../useAiEntry';
+import StudioDialog from './StudioDialog.vue';
+import LoginPanel from './LoginPanel.vue';
+import '../ai.css';
 const {
   prompt,
   preview,
@@ -16,9 +16,9 @@ const {
   loggedIn,
 } = useAiEntry();
 const ideas = [
-  "一张蓝白配色的科技宣传海报，留出标题位置",
-  "简洁的产品展示图，柔和自然光与浅色背景",
-  "公司活动邀请海报，清晰排版与明亮配色",
+  '一张蓝白配色的科技宣传海报，留出标题位置',
+  '简洁的产品展示图，柔和自然光与浅色背景',
+  '公司活动邀请海报，清晰排版与明亮配色',
 ];
 </script>
 <template>
@@ -28,7 +28,7 @@ const ideas = [
         <div class="ai-reference">
           <img v-if="preview" :src="preview" alt="参考图片" /><label
             :title="file?.name || '导入参考图片'"
-            ><span>{{ file ? "更换" : "＋" }}</span
+            ><span>{{ file ? '更换' : '＋' }}</span
             ><input
               :disabled="busy"
               aria-label="导入 AI 参考图片"
@@ -59,7 +59,7 @@ const ideas = [
           >✧ 图片创作
           <small>参考图可选 · PNG / JPG / WebP，20 MB 以内</small></span
         ><button type="submit" :disabled="busy || !prompt.trim()">
-          {{ busy ? "正在打开…" : "进入 AI 编辑页" }}
+          {{ busy ? '正在打开…' : '进入 AI 编辑页' }}
           <span aria-hidden="true">↑</span>
         </button>
       </footer>

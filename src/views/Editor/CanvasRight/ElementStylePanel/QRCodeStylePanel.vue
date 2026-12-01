@@ -1,30 +1,59 @@
 <template>
   <div class="image-style-panel">
-    <ElementPosition/>
+    <ElementPosition />
     <el-divider style="margin: 12px 0" />
     <div class="title">码样式：</div>
-    <el-carousel type="card" :height="QRSize + 'px'" :initial-index="initialIndex" :autoplay="false" trigger="click" indicator-position="none" ref="carousel">
-      <el-carousel-item v-for="item in QRCodeStyleLibs" :key="item.index" :name="item.name">
+    <el-carousel
+      type="card"
+      :height="QRSize + 'px'"
+      :initial-index="initialIndex"
+      :autoplay="false"
+      trigger="click"
+      indicator-position="none"
+      ref="carousel"
+    >
+      <el-carousel-item
+        v-for="item in QRCodeStyleLibs"
+        :key="item.index"
+        :name="item.name"
+      >
         <div justify="center" @click="generateQRCode(item.name as QRCodeType)">
-          <img v-if="item.name !== 'C2'" :src="`data:image/svg+xml;base64,` + getC2QRcode(item.name)" :alt="item.name">
+          <img
+            v-if="item.name !== 'C2'"
+            :src="`data:image/svg+xml;base64,` + getC2QRcode(item.name)"
+            :alt="item.name"
+          />
         </div>
       </el-carousel-item>
     </el-carousel>
     <div class="title">码内容：</div>
     <div class="row">
-      <el-input v-model="handleElement.codeContent" @change="updateCodeContent"></el-input>
+      <el-input
+        v-model="handleElement.codeContent"
+        @change="updateCodeContent"
+      ></el-input>
     </div>
     <el-divider style="margin: 12px 0" />
     <div class="title">码边距：</div>
     <div class="row">
-      <el-radio-group class="full-ratio" v-model="handleElement.codeOption.codeSpace" @change="updateCodeSpace">
+      <el-radio-group
+        class="full-ratio"
+        v-model="handleElement.codeOption.codeSpace"
+        @change="updateCodeSpace"
+      >
         <el-radio-button :value="true" :label="true">无边距</el-radio-button>
-        <el-radio-button :value="false" :label="false">标准边距</el-radio-button>
+        <el-radio-button :value="false" :label="false"
+          >标准边距</el-radio-button
+        >
       </el-radio-group>
     </div>
     <div class="title">容错率：</div>
     <div class="row">
-      <el-radio-group class="full-ratio" v-model="handleElement.codeOption.codeError" @change="updateCodeError">
+      <el-radio-group
+        class="full-ratio"
+        v-model="handleElement.codeOption.codeError"
+        @change="updateCodeError"
+      >
         <el-radio-button label="0">7%</el-radio-button>
         <el-radio-button label="1">15%</el-radio-button>
         <el-radio-button label="2">25%</el-radio-button>
@@ -40,11 +69,11 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, ref } from 'vue'
-import { storeToRefs } from 'pinia'
-import { useMainStore, useTemplatesStore } from '@/store'
-import { QRCodeStyleLibs } from '@/configs/codeStyles'
-import { 
+import { computed, ref } from 'vue';
+import { storeToRefs } from 'pinia';
+import { useMainStore, useTemplatesStore } from '@/store';
+import { QRCodeStyleLibs } from '@/configs/codeStyles';
+import {
   encodeData,
   renderer25D,
   rendererRect,
@@ -58,58 +87,60 @@ import {
   rendererLine2,
   rendererFuncA,
   rendererFuncB,
-  CodeOption
-} from 'beautify-qrcode'
-import { QRCodeElement, QRCodeType } from '@/types/canvas'
-import useCanvas from '@/views/Canvas/useCanvas'
-import ElementPosition from '../Components/ElementPosition.vue'
-import ElementOutline from '../Components/ElementOutline.vue'
-import ElementShadow from '../Components/ElementShadow.vue'
-const carousel = ref<HTMLFormElement>()
-const QRSize = ref(118)
-const mainStore = useMainStore()
-const templatesStore = useTemplatesStore()
-const [ canvas ] = useCanvas()
-const { canvasObject } = storeToRefs(mainStore)
+  CodeOption,
+} from 'beautify-qrcode';
+import { QRCodeElement, QRCodeType } from '@/types/canvas';
+import useCanvas from '@/views/Canvas/useCanvas';
+import ElementPosition from '../Components/ElementPosition.vue';
+import ElementOutline from '../Components/ElementOutline.vue';
+import ElementShadow from '../Components/ElementShadow.vue';
+const carousel = ref<HTMLFormElement>();
+const QRSize = ref(118);
+const mainStore = useMainStore();
+const templatesStore = useTemplatesStore();
+const [canvas] = useCanvas();
+const { canvasObject } = storeToRefs(mainStore);
 
 const generateQRCodeMap = {
-  'A1': rendererRect,
-  'A2': rendererRound,
-  'A3': rendererRandRound,
-  'SP1': rendererDSJ,
-  'SP2': rendererRandRect,
-  'SP3': rendererCircle,
-  'B1': renderer25D,
-  'C1': rendererImage,
-  'A_a1': rendererLine,
-  'A_a2': rendererLine2,
-  'A_b1': rendererFuncA,
-  'A_b2': rendererFuncB,
-}
+  A1: rendererRect,
+  A2: rendererRound,
+  A3: rendererRandRound,
+  SP1: rendererDSJ,
+  SP2: rendererRandRect,
+  SP3: rendererCircle,
+  B1: renderer25D,
+  C1: rendererImage,
+  A_a1: rendererLine,
+  A_a2: rendererLine2,
+  A_b1: rendererFuncA,
+  A_b2: rendererFuncB,
+};
 
-const handleElement = computed(() => canvasObject.value as QRCodeElement)
-const hasShadow = computed(() => handleElement.value.shadow ? true : false)
+const handleElement = computed(() => canvasObject.value as QRCodeElement);
+const hasShadow = computed(() => (handleElement.value.shadow ? true : false));
 const initialIndex = computed(() => {
-  if (!handleElement.value) return 0
-  const codeItem = QRCodeStyleLibs.filter(item => item.name === handleElement.value.codeOption.codeStyle)[0]
-  if (codeItem) return codeItem.index
-  return 0
-})
+  if (!handleElement.value) return 0;
+  const codeItem = QRCodeStyleLibs.filter(
+    (item) => item.name === handleElement.value.codeOption.codeStyle,
+  )[0];
+  if (codeItem) return codeItem.index;
+  return 0;
+});
 
 // 输入二位码内容
 const updateCodeContent = () => {
-  generateQRCode()
-}
+  generateQRCode();
+};
 
 // 修改码边距
 const updateCodeSpace = () => {
-  generateQRCode()
-}
+  generateQRCode();
+};
 
 // 修改容错率
 const updateCodeError = () => {
-  generateQRCode()
-}
+  generateQRCode();
+};
 
 // 获取qrcode
 const getEncodeData = (width = QRSize.value, height = QRSize.value) => {
@@ -118,26 +149,28 @@ const getEncodeData = (width = QRSize.value, height = QRSize.value) => {
     width,
     height,
     correctLevel: Number(handleElement.value.codeOption.codeError),
-    isSpace: handleElement.value.codeOption.codeSpace
-  }
-  return encodeData(codeOption)
-}
+    isSpace: handleElement.value.codeOption.codeSpace,
+  };
+  return encodeData(codeOption);
+};
 
 const getC2QRcode = (name: string) => {
-  return btoa(generateQRCodeMap[name as QRCodeType](getEncodeData()))
-}
+  return btoa(generateQRCodeMap[name as QRCodeType](getEncodeData()));
+};
 
 const generateQRCode = async (style?: QRCodeType) => {
-  const encodeData = getEncodeData()
-  if (style) handleElement.value.codeOption.codeStyle = style
-  if (!encodeData) return
-  const codeStyle = handleElement.value.codeOption.codeStyle as QRCodeType
-  const src = `data:image/svg+xml;base64,` + btoa(generateQRCodeMap[codeStyle](encodeData))
-  const qrcodeElement = canvasObject.value as QRCodeElement
-  await qrcodeElement.setSrc(src)
-  templatesStore.modifedElement(qrcodeElement, { src })
-  canvas.renderAll()
-}
+  const encodeData = getEncodeData();
+  if (style) handleElement.value.codeOption.codeStyle = style;
+  if (!encodeData) return;
+  const codeStyle = handleElement.value.codeOption.codeStyle as QRCodeType;
+  const src =
+    `data:image/svg+xml;base64,` +
+    btoa(generateQRCodeMap[codeStyle](encodeData));
+  const qrcodeElement = canvasObject.value as QRCodeElement;
+  await qrcodeElement.setSrc(src);
+  templatesStore.modifedElement(qrcodeElement, { src });
+  canvas.renderAll();
+};
 </script>
 
 <style lang="scss" scoped>
@@ -214,7 +247,7 @@ const generateQRCode = async (style?: QRCodeType) => {
     outline: 0;
   }
   .el-radio-button__inner {
-    width: 100%
+    width: 100%;
   }
 }
 </style>
@@ -228,7 +261,7 @@ const generateQRCode = async (style?: QRCodeType) => {
   display: inline-flex;
   outline: 0;
   flex: 1;
-  width: 25%
+  width: 25%;
 }
 .el-carousel__item {
   border-radius: 10px;

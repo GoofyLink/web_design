@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { onMounted, shallowRef } from "vue";
-import { studioRequest } from "../useStudioSession";
+import { onMounted, shallowRef } from 'vue';
+import { studioRequest } from '../useStudioSession';
 defineProps<{ disabled: boolean; textSelected: boolean }>();
 const emit = defineEmits<{ image: [id: string]; font: [id: string] }>();
 interface Asset {
@@ -8,27 +8,27 @@ interface Asset {
   name: string;
   kind: string;
 }
-const kind = shallowRef("image"),
-  keyword = shallowRef(""),
+const kind = shallowRef('image'),
+  keyword = shallowRef(''),
   page = shallowRef(1),
   total = shallowRef(0);
 const items = shallowRef<Asset[]>([]),
   loading = shallowRef(false),
-  error = shallowRef("");
+  error = shallowRef('');
 let sequence = 0;
 async function load() {
   const current = ++sequence;
   loading.value = true;
-  error.value = "";
+  error.value = '';
   try {
     const path =
-      kind.value === "font" ? "/fonts" : "/assets?scope=public&kind=image";
+      kind.value === 'font' ? '/fonts' : '/assets?scope=public&kind=image';
     const data = await studioRequest<{ items: Asset[]; total: number }>(
       path +
-        (path.includes("?") ? "&" : "?") +
+        (path.includes('?') ? '&' : '?') +
         `page=${page.value}&pageSize=12&keyword=${encodeURIComponent(
-          keyword.value
-        )}`
+          keyword.value,
+        )}`,
     );
     if (current !== sequence) return;
     items.value = data.items;
@@ -66,8 +66,8 @@ onMounted(load);
       ><p>
         {{
           textSelected
-            ? "点击字体应用到选中文字"
-            : "先在画布中选中文字，再选择字体"
+            ? '点击字体应用到选中文字'
+            : '先在画布中选中文字，再选择字体'
         }}
       </p>
       <button :disabled="disabled || !textSelected" @click="emit('font', '')">

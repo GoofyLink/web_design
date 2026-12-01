@@ -1,7 +1,7 @@
 <template>
   <div class="canvas-design-panel">
     <div class="mb-10">
-      <b>{{ t("style.canvasSize") }}</b>
+      <b>{{ t('style.canvasSize') }}</b>
     </div>
     <div class="mb-10">
       <el-row class="size-row">
@@ -12,7 +12,7 @@
             @change="changeTemplateWidth"
             oninput="value=value.replace(/[^\d.]/g,'')"
           >
-            <template #prepend>{{ t("style.w") }}</template>
+            <template #prepend>{{ t('style.w') }}</template>
           </el-input>
         </el-col>
         <el-col :span="2" class="fixed-ratio">
@@ -40,7 +40,7 @@
             @change="changeTemplateHeight"
             oninput="value=value.replace(/[^\d.]/g,'')"
           >
-            <template #prepend>{{ t("style.h") }}</template>
+            <template #prepend>{{ t('style.h') }}</template>
           </el-input>
         </el-col>
       </el-row>
@@ -151,10 +151,12 @@
     <el-divider style="margin: 12px 0" />
 
     <div class="title">
-      <b>{{ t("style.canvasFill") }}</b>
+      <b>{{ t('style.canvasFill') }}</b>
     </div>
     <div class="row">
-      <el-button class="full-row" @click="changeAllBackgroud">{{ t("style.applyCanvasToAll") }}</el-button>
+      <el-button class="full-row" @click="changeAllBackgroud">{{
+        t('style.applyCanvasToAll')
+      }}</el-button>
     </div>
     <Backgrounds />
 
@@ -165,12 +167,18 @@
     <el-divider style="margin: 12px 0" />
 
     <div class="title">
-      <b>{{ t("style.canvasMask") }}</b>
+      <b>{{ t('style.canvasMask') }}</b>
     </div>
     <el-row>
-      <el-col :span="7" class="slider-name">{{ t("style.opacity") }}：</el-col>
+      <el-col :span="7" class="slider-name">{{ t('style.opacity') }}：</el-col>
       <el-col :span="13">
-        <el-slider :min="0.1" :max="1" :step="0.01" v-model="opacity" @change="changeMaskOpacity"></el-slider>
+        <el-slider
+          :min="0.1"
+          :max="1"
+          :step="0.01"
+          v-model="opacity"
+          @change="changeMaskOpacity"
+        ></el-slider>
       </el-col>
       <el-col :span="4" class="slider-num">{{ opacity }}</el-col>
     </el-row>
@@ -178,29 +186,29 @@
 </template>
 
 <script lang="ts" setup>
-import { Rect } from "fabric";
-import { storeToRefs } from "pinia";
-import { ElMessage } from "element-plus";
-import { ref, watch, onMounted, computed } from "vue";
-import { mm2px, px2mm } from "@/utils/image";
-import useI18n from "@/hooks/useI18n";
-import { useFabricStore, useMainStore, useTemplatesStore } from "@/store";
+import { Rect } from 'fabric';
+import { storeToRefs } from 'pinia';
+import { ElMessage } from 'element-plus';
+import { ref, watch, onMounted, computed } from 'vue';
+import { mm2px, px2mm } from '@/utils/image';
+import useI18n from '@/hooks/useI18n';
+import { useFabricStore, useMainStore, useTemplatesStore } from '@/store';
 import {
   WorkSpaceClipType,
   WorkSpaceDrawType,
   WorkSpaceMaskType,
-} from "@/configs/canvas";
+} from '@/configs/canvas';
 import {
   DesignUnitMode,
   DesignSizeMode,
   MinSize,
   MaxSize,
-} from "@/configs/background";
-import useCanvas from "@/views/Canvas/useCanvas";
-import Backgrounds from "../Backgrounds/index.vue";
-import Watermark from "./Watermark/index.vue";
-import useHistorySnapshot from "@/hooks/useHistorySnapshot";
-import useCanvasScale from '@/hooks/useCanvasScale'
+} from '@/configs/background';
+import useCanvas from '@/views/Canvas/useCanvas';
+import Backgrounds from '../Backgrounds/index.vue';
+import Watermark from './Watermark/index.vue';
+import useHistorySnapshot from '@/hooks/useHistorySnapshot';
+import useCanvasScale from '@/hooks/useCanvasScale';
 
 const { t } = useI18n();
 
@@ -211,7 +219,7 @@ const { addHistorySnapshot } = useHistorySnapshot();
 const { sizeMode, unitMode } = storeToRefs(mainStore);
 const { currentTemplate } = storeToRefs(templatesStore);
 const { clip, safe, zoom, opacity } = storeToRefs(fabricStore);
-const { setCanvasSize, resetCanvas } = useCanvasScale()
+const { setCanvasSize, resetCanvas } = useCanvasScale();
 
 const templateWidth = computed(() => {
   // const [ canvas ] = useCanvas()
@@ -238,7 +246,7 @@ const isFixed = ref(false);
 const isRound = ref(false);
 
 // 网格 预定义 参数
-const RECENT_GRIDS = "RECENT_GRIDS";
+const RECENT_GRIDS = 'RECENT_GRIDS';
 const gridColorRecent = ref<[string[]]>([[]]);
 
 // 获取画布尺寸
@@ -263,15 +271,15 @@ const changeTemplateWidth = () => {
   let { width, height } = getCanvasSize();
   if (width / zoom.value < mm2px(MinSize)) {
     ElMessage({
-      message: t("style.minimumSizeLimit") + MinSize,
-      type: "warning",
+      message: t('style.minimumSizeLimit') + MinSize,
+      type: 'warning',
     });
     width = mm2px(MinSize) * zoom.value;
   }
   if (width / zoom.value > mm2px(MaxSize)) {
     ElMessage({
-      message: t("style.maximumSizeLimit") + MaxSize,
-      type: "warning",
+      message: t('style.maximumSizeLimit') + MaxSize,
+      type: 'warning',
     });
     width = mm2px(MaxSize) * zoom.value;
   }
@@ -295,15 +303,15 @@ const changeTemplateHeight = () => {
   let { width, height } = getCanvasSize();
   if (height / zoom.value < mm2px(MinSize)) {
     ElMessage({
-      message: t("style.minimumSizeLimit") + MinSize,
-      type: "warning",
+      message: t('style.minimumSizeLimit') + MinSize,
+      type: 'warning',
     });
     height = mm2px(MinSize) * zoom.value;
   }
   if (height / zoom.value > mm2px(MaxSize)) {
     ElMessage({
-      message: t("style.maximumSizeLimit") + MaxSize,
-      type: "warning",
+      message: t('style.maximumSizeLimit') + MaxSize,
+      type: 'warning',
     });
     height = mm2px(MaxSize) * zoom.value;
   }
@@ -339,7 +347,7 @@ const changeWorkRound = (roundStatus: boolean) => {
   const workSpaceclip = canvas
     .getObjects()
     .filter(
-      (item) => WorkSpaceClipType === item.id && item.isType("Rect")
+      (item) => WorkSpaceClipType === item.id && item.isType('Rect'),
     )[0] as Rect;
   let rx = 0,
     ry = 0;
@@ -372,10 +380,10 @@ const changeAllBackgroud = () => {
   templatesStore.templates.forEach((item) => {
     item.workSpace = currentTemplate.value.workSpace;
     const currentWorkSpace = currentTemplate.value.objects.filter(
-      (ele) => ele.id === WorkSpaceDrawType
+      (ele) => ele.id === WorkSpaceDrawType,
     )[0];
     item.objects = item.objects.map((ele) =>
-      ele.id === WorkSpaceDrawType ? currentWorkSpace : ele
+      ele.id === WorkSpaceDrawType ? currentWorkSpace : ele,
     ) as any;
   });
 };
@@ -393,7 +401,7 @@ watch(
     const recentGridCache = JSON.stringify(gridColorRecent.value);
     localStorage.setItem(RECENT_GRIDS, recentGridCache);
   },
-  { deep: true }
+  { deep: true },
 );
 
 const changeMaskOpacity = () => {
@@ -402,7 +410,7 @@ const changeMaskOpacity = () => {
     .getObjects()
     .filter((ele) => ele.id === WorkSpaceMaskType)[0];
   if (!workMask) return;
-  workMask.set("opacity", opacity.value);
+  workMask.set('opacity', opacity.value);
   canvas.renderAll();
 };
 </script>

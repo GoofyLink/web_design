@@ -1,21 +1,21 @@
 <script setup lang="ts">
-import StudioPageHeader from "./components/StudioPageHeader.vue";
-import { onMounted, ref } from "vue";
-import { studioRequest, useStudioSession } from "./useStudioSession";
-import LoginPanel from "./components/LoginPanel.vue";
-import AccountAvatar from "./components/AccountAvatar.vue";
-import { uploadImage } from "./designDocument";
-import "./tools.css";
+import StudioPageHeader from './components/StudioPageHeader.vue';
+import { onMounted, ref } from 'vue';
+import { studioRequest, useStudioSession } from './useStudioSession';
+import LoginPanel from './components/LoginPanel.vue';
+import AccountAvatar from './components/AccountAvatar.vue';
+import { uploadImage } from './designDocument';
+import './tools.css';
 const session = useStudioSession(),
   { user } = session;
-const nickname = ref(""),
-  avatar = ref(""),
-  oldPassword = ref(""),
-  newPassword = ref(""),
-  confirmation = ref(""),
+const nickname = ref(''),
+  avatar = ref(''),
+  oldPassword = ref(''),
+  newPassword = ref(''),
+  confirmation = ref(''),
   busy = ref(false),
-  error = ref(""),
-  notice = ref("");
+  error = ref(''),
+  notice = ref('');
 const storage = ref<{ usedBytes: number; limitBytes: number }>(),
   quota = ref<{
     availableUnits: number;
@@ -24,44 +24,44 @@ const storage = ref<{ usedBytes: number; limitBytes: number }>(),
     limitUnits: number;
   }>();
 async function load() {
-  error.value = "";
+  error.value = '';
   try {
     await session.init();
     if (!user.value) return;
     const me = await session.reloadProfile();
     nickname.value = me.nickname;
-    avatar.value = me.avatar || "";
+    avatar.value = me.avatar || '';
     const results = await Promise.allSettled([
-      studioRequest<{ usedBytes: number; limitBytes: number }>("/storage"),
+      studioRequest<{ usedBytes: number; limitBytes: number }>('/storage'),
       studioRequest<{
         availableUnits: number;
         consumedUnits: number;
         reservedUnits: number;
         limitUnits: number;
-      }>("/task-quota"),
+      }>('/task-quota'),
     ]);
-    if (results[0].status === "fulfilled") storage.value = results[0].value;
-    if (results[1].status === "fulfilled") quota.value = results[1].value;
-    const failed = results.find((r) => r.status === "rejected");
-    if (failed?.status === "rejected") throw failed.reason;
+    if (results[0].status === 'fulfilled') storage.value = results[0].value;
+    if (results[1].status === 'fulfilled') quota.value = results[1].value;
+    const failed = results.find((r) => r.status === 'rejected');
+    if (failed?.status === 'rejected') throw failed.reason;
   } catch (e) {
     error.value = (e as Error).message;
   }
 }
 async function profile() {
   busy.value = true;
-  error.value = "";
-  notice.value = "";
+  error.value = '';
+  notice.value = '';
   try {
-    await studioRequest("/me", {
-      method: "PATCH",
+    await studioRequest('/me', {
+      method: 'PATCH',
       body: JSON.stringify({
         nickname: nickname.value.trim(),
         avatar: avatar.value,
       }),
     });
     await session.reloadProfile();
-    notice.value = "个人资料已保存";
+    notice.value = '个人资料已保存';
   } catch (e) {
     error.value = (e as Error).message;
   } finally {
@@ -71,13 +71,13 @@ async function profile() {
 async function chooseAvatar(e: Event) {
   const input = e.target as HTMLInputElement,
     file = input.files?.[0];
-  input.value = "";
+  input.value = '';
   if (!file) return;
   busy.value = true;
   try {
     const asset = await uploadImage(file);
-    avatar.value = "/api/v1/assets/" + asset.id + "/content";
-    notice.value = "头像已上传，点击保存资料后生效";
+    avatar.value = '/api/v1/assets/' + asset.id + '/content';
+    notice.value = '头像已上传，点击保存资料后生效';
   } catch (e) {
     error.value = (e as Error).message;
   } finally {
@@ -85,31 +85,31 @@ async function chooseAvatar(e: Event) {
   }
 }
 async function password() {
-  error.value = "";
-  notice.value = "";
+  error.value = '';
+  notice.value = '';
   const length = new TextEncoder().encode(newPassword.value).length;
   if (length < 8 || length > 72) {
-    error.value = "密码须为8–72 UTF-8字节";
+    error.value = '密码须为8–72 UTF-8字节';
     return;
   }
   if (newPassword.value !== confirmation.value) {
-    error.value = "两次密码不一致";
+    error.value = '两次密码不一致';
     return;
   }
   busy.value = true;
   try {
-    await studioRequest("/me/password", {
-      method: "PUT",
+    await studioRequest('/me/password', {
+      method: 'PUT',
       body: JSON.stringify({
         oldPassword: oldPassword.value,
         newPassword: newPassword.value,
       }),
     });
-    oldPassword.value = "";
-    newPassword.value = "";
-    confirmation.value = "";
+    oldPassword.value = '';
+    newPassword.value = '';
+    confirmation.value = '';
     session.clearSession();
-    notice.value = "密码已修改，请使用新密码重新登录";
+    notice.value = '密码已修改，请使用新密码重新登录';
   } catch (e) {
     error.value = (e as Error).message;
   } finally {
@@ -134,7 +134,7 @@ onMounted(load);
                 ? `${(storage.usedBytes / 1048576).toFixed(1)} / ${(
                     storage.limitBytes / 1048576
                   ).toFixed(0)} MB`
-                : "暂未读取"
+                : '暂未读取'
             }}</strong
             ><progress
               v-if="storage"
@@ -147,7 +147,7 @@ onMounted(load);
             ><strong>{{
               quota
                 ? `${quota.availableUnits} 可用 / ${quota.limitUnits} 总额`
-                : "暂未读取"
+                : '暂未读取'
             }}</strong
             ><small v-if="quota"
               >已用 {{ quota.consumedUnits }} · 预留
@@ -173,7 +173,7 @@ onMounted(load);
                 accept="image/png,image/jpeg,image/webp"
                 @change="chooseAvatar"
             /></label>
-            <p>{{ avatar ? "已设置平台头像" : "未设置头像" }}</p>
+            <p>{{ avatar ? '已设置平台头像' : '未设置头像' }}</p>
             <button
               type="button"
               :disabled="busy || !avatar"

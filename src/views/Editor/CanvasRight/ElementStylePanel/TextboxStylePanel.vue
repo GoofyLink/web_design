@@ -1,35 +1,59 @@
 <template>
   <div class="text-style-panel">
-    <ElementPosition/>
+    <ElementPosition />
     <el-divider style="margin: 12px 0" />
     <el-row>
       <el-col :span="12">
-        <el-select v-model="elementFontFamily" placement="left" @change="handleElementFontFamily">
-          <el-option-group v-for="group in fontOptionGroups" :key="group.label" :label="group.label">
-            <el-option v-for="item in group.options" :key="item" :value="item.value" :label="item.label" :style="{fontFamily: item.value}"></el-option>
+        <el-select
+          v-model="elementFontFamily"
+          placement="left"
+          @change="handleElementFontFamily"
+        >
+          <el-option-group
+            v-for="group in fontOptionGroups"
+            :key="group.label"
+            :label="group.label"
+          >
+            <el-option
+              v-for="item in group.options"
+              :key="item"
+              :value="item.value"
+              :label="item.label"
+              :style="{ fontFamily: item.value }"
+            ></el-option>
           </el-option-group>
         </el-select>
       </el-col>
       <el-col :span="12">
-        <el-select 
-          v-model="handleElement.fontSize" 
-          filterable 
-          allow-create 
-          default-first-option 
-          :filterMethod="handleElementInputSize" 
-          placement="left" 
+        <el-select
+          v-model="handleElement.fontSize"
+          filterable
+          allow-create
+          default-first-option
+          :filterMethod="handleElementInputSize"
+          placement="left"
           @change="handleElementFontSize"
         >
-          <el-option v-for="item in FontSizeLibs" :key="item" :label="item" :value="item"></el-option>
+          <el-option
+            v-for="item in FontSizeLibs"
+            :key="item"
+            :label="item"
+            :value="item"
+          ></el-option>
         </el-select>
       </el-col>
-    </el-row> 
-    
+    </el-row>
+
     <el-row class="mt-10">
       <el-col :span="6">
-        <el-tooltip placement="top" content="文字颜色" :hide-after="0" >
+        <el-tooltip placement="top" content="文字颜色" :hide-after="0">
           <div @click.stop class="tooltip-popover">
-            <el-popover trigger="click" placement="bottom" :width="265" @click.stop>
+            <el-popover
+              trigger="click"
+              placement="bottom"
+              :width="265"
+              @click.stop
+            >
               <template #reference>
                 <el-button class="font-color">
                   <TextColorButton :color="handleElement.color">
@@ -37,7 +61,10 @@
                   </TextColorButton>
                 </el-button>
               </template>
-              <ColorPicker :modelValue="handleElement.color" @update:modelValue="(color: string) => updateFontColor(color)"/>
+              <ColorPicker
+                :modelValue="handleElement.color"
+                @update:modelValue="(color: string) => updateFontColor(color)"
+              />
             </el-popover>
           </div>
         </el-tooltip>
@@ -53,7 +80,10 @@
                   </TextColorButton>
                 </el-button>
               </template>
-              <ColorPicker :modelValue="elementBackgrounColor" @update:modelValue="(color: string) => updateBackgroundColor(color)"/>
+              <ColorPicker
+                :modelValue="elementBackgrounColor"
+                @update:modelValue="(color: string) => updateBackgroundColor(color)"
+              />
             </el-popover>
           </div>
         </el-tooltip>
@@ -78,22 +108,34 @@
     <el-row class="mt-10">
       <div class="full-checkbox">
         <el-tooltip placement="top" content="加粗" :hide-after="0">
-          <el-checkbox-button :value="hasFontWeight" @change="handleElementBlod()">
+          <el-checkbox-button
+            :value="hasFontWeight"
+            @change="handleElementBlod()"
+          >
             <IconTextBold />
           </el-checkbox-button>
         </el-tooltip>
         <el-tooltip placement="top" content="斜体" :hide-after="0">
-          <el-checkbox-button v-model="hasFontStyle" @change="handleElementItalic()">
+          <el-checkbox-button
+            v-model="hasFontStyle"
+            @change="handleElementItalic()"
+          >
             <IconTextItalic />
           </el-checkbox-button>
         </el-tooltip>
         <el-tooltip placement="top" content="下划线" :hide-after="0">
-          <el-checkbox-button v-model="hasUnderline" @change="handleElementUnderline()">
+          <el-checkbox-button
+            v-model="hasUnderline"
+            @change="handleElementUnderline()"
+          >
             <IconTextUnderline />
           </el-checkbox-button>
         </el-tooltip>
         <el-tooltip placement="top" content="删除线" :hide-after="0">
-          <el-checkbox-button v-model="hasLinethrough" @change="handleElementLinethrough()">
+          <el-checkbox-button
+            v-model="hasLinethrough"
+            @change="handleElementLinethrough()"
+          >
             <IconStrikethrough />
           </el-checkbox-button>
         </el-tooltip>
@@ -103,12 +145,18 @@
     <el-row class="mt-10">
       <el-button-group class="full-group">
         <el-tooltip placement="top" content="横向" :hide-after="0">
-          <el-button @click="handleElementArrange(false)" :type="elementGrapheme ? 'primary': ''">
+          <el-button
+            @click="handleElementArrange(false)"
+            :type="elementGrapheme ? 'primary' : ''"
+          >
             <IconTextRotationNone />
           </el-button>
         </el-tooltip>
         <el-tooltip placement="top" content="纵向" :hide-after="0">
-          <el-button @click="handleElementArrange(true)" :type="!elementGrapheme ? 'primary': ''">
+          <el-button
+            @click="handleElementArrange(true)"
+            :type="!elementGrapheme ? 'primary' : ''"
+          >
             <IconTextRotationDown />
           </el-button>
         </el-tooltip>
@@ -127,7 +175,11 @@
 
     <el-row class="mt-10">
       <el-col :span="24">
-        <el-radio-group class="full-ratio" v-model="textAlign" @change="handleTextAlign">
+        <el-radio-group
+          class="full-ratio"
+          v-model="textAlign"
+          @change="handleTextAlign"
+        >
           <el-tooltip placement="top" content="左对齐" :hide-after="0">
             <el-radio-button value="justify-left">
               <IconAlignTextLeft />
@@ -162,17 +214,37 @@
       </el-col>
       <el-col :span="12">
         <el-tooltip placement="top" content="变形" :hide-after="0">
-          <el-button class="full-button" :type="handleElement.type.toLowerCase() === ElementNames.ARCTEXT ? 'primary' : ''" @click="handleElementDeformation">
+          <el-button
+            class="full-button"
+            :type="
+              handleElement.type.toLowerCase() === ElementNames.ARCTEXT
+                ? 'primary'
+                : ''
+            "
+            @click="handleElementDeformation"
+          >
             <i class="handler-item iconfont icon-text-path" />
           </el-button>
         </el-tooltip>
       </el-col>
     </el-row>
 
-    <el-row class="mt-10" v-show="handleElement.type.toLowerCase() === ElementNames.ARCTEXT">
+    <el-row
+      class="mt-10"
+      v-show="handleElement.type.toLowerCase() === ElementNames.ARCTEXT"
+    >
       <el-col :span="4" class="flex-align">
-        <el-radio-group class="full-ratio" v-model="(handleElement as ArcText).showCurvature" @change="changeArcTextStatus">
-          <el-tooltip placement="top" content="隐藏弧度" :hide-after="0" v-if="(handleElement as ArcText).showCurvature">
+        <el-radio-group
+          class="full-ratio"
+          v-model="(handleElement as ArcText).showCurvature"
+          @change="changeArcTextStatus"
+        >
+          <el-tooltip
+            placement="top"
+            content="隐藏弧度"
+            :hide-after="0"
+            v-if="(handleElement as ArcText).showCurvature"
+          >
             <el-radio-button :value="false">
               <IconPreviewClose />
             </el-radio-button>
@@ -186,11 +258,24 @@
       </el-col>
       <el-col :span="1"></el-col>
       <el-col :span="12" class="flex-align">
-        <el-slider :min="66" :max="1000" :step="1" v-model="(handleElement as ArcText).radius" @change="changeArcTextRadius" size="small"></el-slider>
+        <el-slider
+          :min="66"
+          :max="1000"
+          :step="1"
+          v-model="(handleElement as ArcText).radius"
+          @change="changeArcTextRadius"
+          size="small"
+        ></el-slider>
       </el-col>
       <el-col :span="1"></el-col>
       <el-col :span="6" class="flex-align">
-        <el-input :min="1" :max="10" v-model="(handleElement as ArcText).radius" controls-position="right" size="default"/>
+        <el-input
+          :min="1"
+          :max="10"
+          v-model="(handleElement as ArcText).radius"
+          controls-position="right"
+          size="default"
+        />
       </el-col>
     </el-row>
 
@@ -199,14 +284,34 @@
     <el-divider style="margin: 12px 0" />
 
     <div class="row">
-      <div style="flex: 2;">行距：</div>
-      <el-select style="flex: 3" suffix-icon="IconRowHeight" v-model="handleElement.lineHeight" @change="changeLineHeight">
-        <el-option v-for="item in LineHeightLibs" :key="item" :value="item" :label="item"></el-option>
+      <div style="flex: 2">行距：</div>
+      <el-select
+        style="flex: 3"
+        suffix-icon="IconRowHeight"
+        v-model="handleElement.lineHeight"
+        @change="changeLineHeight"
+      >
+        <el-option
+          v-for="item in LineHeightLibs"
+          :key="item"
+          :value="item"
+          :label="item"
+        ></el-option>
       </el-select>
-      <div style="flex: 1;"></div>
-      <div style="flex: 2;">字距：</div>
-      <el-select style="flex: 3" suffix-icon="IconFullwidth" v-model="handleElement.charSpacing" @change="changeCharSpacing">
-        <el-option v-for="item in CharSpaceLibs" :key="item" :value="item" :label="item"></el-option>
+      <div style="flex: 1"></div>
+      <div style="flex: 2">字距：</div>
+      <el-select
+        style="flex: 3"
+        suffix-icon="IconFullwidth"
+        v-model="handleElement.charSpacing"
+        @change="changeCharSpacing"
+      >
+        <el-option
+          v-for="item in CharSpaceLibs"
+          :key="item"
+          :value="item"
+          :label="item"
+        ></el-option>
       </el-select>
     </div>
 
@@ -224,309 +329,341 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, ref, onMounted } from 'vue'
-import { useMainStore, useTemplatesStore } from '@/store'
-import { storeToRefs } from 'pinia'
-import { ElMessage } from 'element-plus'
-import { FabricObject, IText, Textbox } from 'fabric'
-import { FontSizeLibs, LineHeightLibs, CharSpaceLibs } from '@/configs/texts'
-import { WEB_FONTS } from '@/configs/fonts'
-import { propertiesToInclude } from '@/configs/canvas'
-import { TextboxElement } from '@/types/canvas'
-import { ElementNames, FontGroupOption } from '@/types/elements'
-import { loadFont } from '@/utils/fonts'
-import { nanoid } from 'nanoid'
-import { ArcText } from '@/extension/object/ArcText'
-import { CurvedText } from '@/extension/object/CurvedText'
-import { VerticalText } from '@/extension/object/VerticalText'
-import * as opentype from "opentype.js"
-import ElementPosition from '../Components/ElementPosition.vue'
-import ElementStroke from '../Components/ElementStroke.vue'
-import ElementShadow from '../Components/ElementShadow.vue'
-import ElementOpacity from '../Components/ElementOpacity.vue'
-import ElementPatterns from '../Components/ElementPatterns.vue'
-import ElementEffects from '../Components/ElementEffects.vue'
-import ElementFill from '../Backgrounds/ElementFill.vue'
-import useHandleCreate from "@/hooks/useHandleCreate"
-import useCanvas from '@/views/Canvas/useCanvas'
+import { computed, ref, onMounted } from 'vue';
+import { useMainStore, useTemplatesStore } from '@/store';
+import { storeToRefs } from 'pinia';
+import { ElMessage } from 'element-plus';
+import { FabricObject, IText, Textbox } from 'fabric';
+import { FontSizeLibs, LineHeightLibs, CharSpaceLibs } from '@/configs/texts';
+import { WEB_FONTS } from '@/configs/fonts';
+import { propertiesToInclude } from '@/configs/canvas';
+import { TextboxElement } from '@/types/canvas';
+import { ElementNames, FontGroupOption } from '@/types/elements';
+import { loadFont } from '@/utils/fonts';
+import { nanoid } from 'nanoid';
+import { ArcText } from '@/extension/object/ArcText';
+import { CurvedText } from '@/extension/object/CurvedText';
+import { VerticalText } from '@/extension/object/VerticalText';
+import * as opentype from 'opentype.js';
+import ElementPosition from '../Components/ElementPosition.vue';
+import ElementStroke from '../Components/ElementStroke.vue';
+import ElementShadow from '../Components/ElementShadow.vue';
+import ElementOpacity from '../Components/ElementOpacity.vue';
+import ElementPatterns from '../Components/ElementPatterns.vue';
+import ElementEffects from '../Components/ElementEffects.vue';
+import ElementFill from '../Backgrounds/ElementFill.vue';
+import useHandleCreate from '@/hooks/useHandleCreate';
+import useCanvas from '@/views/Canvas/useCanvas';
 
-
-
-const mainStore = useMainStore()
-const templatesStore = useTemplatesStore()
-const { canvasObject, systemFonts, onlineFonts } = storeToRefs(mainStore)
-const { createPathElement } = useHandleCreate()
-const [ canvas ] = useCanvas()
-const handleElement = computed(() => canvasObject.value as Textbox | ArcText)
-const elementGrapheme = computed(() => handleElement.value.type.toLowerCase() !== ElementNames.VERTICALTEXT)
+const mainStore = useMainStore();
+const templatesStore = useTemplatesStore();
+const { canvasObject, systemFonts, onlineFonts } = storeToRefs(mainStore);
+const { createPathElement } = useHandleCreate();
+const [canvas] = useCanvas();
+const handleElement = computed(() => canvasObject.value as Textbox | ArcText);
+const elementGrapheme = computed(
+  () => handleElement.value.type.toLowerCase() !== ElementNames.VERTICALTEXT,
+);
 const elementBackgrounColor = computed(() => {
   if (handleElement.value.type.toLowerCase() === ElementNames.ARCTEXT) {
-    return handleElement.value.textBackgroundColor
+    return handleElement.value.textBackgroundColor;
   }
-  return handleElement.value.backgroundColor
-})
-const hasFontFamily = computed(() => handleElement.value.fontFamily)
-const hasFontWeight = computed(() => handleElement.value.fontWeight !== 'normal')
-const hasFontStyle = computed(() => handleElement.value.fontStyle !== 'normal')
-const hasUnderline = computed(() => handleElement.value.underline)
-const hasLinethrough = computed(() => handleElement.value.linethrough)
-const textAlign = computed(() => handleElement.value.textAlign)
-const hasStroke = computed(() => handleElement.value.stroke ? true : false)
-const hasShadow = computed(() => handleElement.value.shadow ? true : false)
-const hasPatterns = computed(() => (handleElement.value as TextboxElement).fillType === 1 ? true : false)
-const elementFontFamily = ref<string>(hasFontFamily.value)
+  return handleElement.value.backgroundColor;
+});
+const hasFontFamily = computed(() => handleElement.value.fontFamily);
+const hasFontWeight = computed(
+  () => handleElement.value.fontWeight !== 'normal',
+);
+const hasFontStyle = computed(() => handleElement.value.fontStyle !== 'normal');
+const hasUnderline = computed(() => handleElement.value.underline);
+const hasLinethrough = computed(() => handleElement.value.linethrough);
+const textAlign = computed(() => handleElement.value.textAlign);
+const hasStroke = computed(() => (handleElement.value.stroke ? true : false));
+const hasShadow = computed(() => (handleElement.value.shadow ? true : false));
+const hasPatterns = computed(() =>
+  (handleElement.value as TextboxElement).fillType === 1 ? true : false,
+);
+const elementFontFamily = ref<string>(hasFontFamily.value);
 const fontOptionGroups = ref<FontGroupOption[]>([
   {
     label: '系统字体',
-    options: systemFonts.value
+    options: systemFonts.value,
   },
   {
     label: '在线字体',
-    options: onlineFonts.value
-  }
-])
+    options: onlineFonts.value,
+  },
+]);
 
 // 修改字体族
 const handleElementFontFamily = (fontFamily: string) => {
   if (handleElement.value.isEditing) {
-    handleElement.value.setSelectionStyles({fontFamily})
+    handleElement.value.setSelectionStyles({ fontFamily });
+  } else {
+    templatesStore.modifedElement(handleElement.value, { fontFamily });
   }
-  else {
-    templatesStore.modifedElement(handleElement.value, {fontFamily})
-  }
-  canvas.renderAll()
-}
+  canvas.renderAll();
+};
 
 // 修改输入字体大小
 const handleElementInputSize = (val: string) => {
-  val = val.replace(/[^\d]/g, '')
+  val = val.replace(/[^\d]/g, '');
   if (val) {
-    templatesStore.modifedElement(handleElement.value, {fontSize: val})
+    templatesStore.modifedElement(handleElement.value, { fontSize: val });
   }
-}
+};
 
 // 修改字体大小
 const handleElementFontSize = (fontSize: string) => {
-  fontSize = fontSize.replace(/[^\d]/g, '')
-  if (!fontSize) return
+  fontSize = fontSize.replace(/[^\d]/g, '');
+  if (!fontSize) return;
   if (handleElement.value.isEditing) {
-    handleElement.value.setSelectionStyles({fontSize})
+    handleElement.value.setSelectionStyles({ fontSize });
+  } else {
+    templatesStore.modifedElement(handleElement.value, { fontSize });
   }
-  else {
-    templatesStore.modifedElement(handleElement.value, {fontSize})
-  }
-  canvas.renderAll()
-}
+  canvas.renderAll();
+};
 
 // 修改字体颜色
 const updateFontColor = (fill: string) => {
-  
   if (handleElement.value.isEditing) {
-    handleElement.value.setSelectionStyles({fill})
+    handleElement.value.setSelectionStyles({ fill });
+  } else {
+    templatesStore.modifedElement(handleElement.value, { fill, color: fill });
   }
-  else {
-    templatesStore.modifedElement(handleElement.value, {fill, color: fill})
-  }
-}
+};
 
 // 修改背景颜色
 const updateBackgroundColor = (backgroundColor: string) => {
-  let changeData: Record<string, any> = { backgroundColor }
+  let changeData: Record<string, any> = { backgroundColor };
   if (handleElement.value.type.toLowerCase() === ElementNames.ARCTEXT) {
-    changeData = { 'textBackgroundColor': backgroundColor }
+    changeData = { textBackgroundColor: backgroundColor };
   }
   if (handleElement.value.isEditing) {
-    handleElement.value.setSelectionStyles(changeData)
+    handleElement.value.setSelectionStyles(changeData);
+  } else {
+    templatesStore.modifedElement(handleElement.value, changeData);
   }
-  else {
-    templatesStore.modifedElement(handleElement.value, changeData)
-  }
-}
+};
 
 // 修改字体大小
 const handleElementFontsize = (mode: string) => {
-  if (handleElement.value.fontSize <= 6) return
-  const fontSize = mode === '+' ? handleElement.value.fontSize + 1 : handleElement.value.fontSize - 1
+  if (handleElement.value.fontSize <= 6) return;
+  const fontSize =
+    mode === '+'
+      ? handleElement.value.fontSize + 1
+      : handleElement.value.fontSize - 1;
   if (handleElement.value.isEditing) {
-    handleElement.value.setSelectionStyles({fontSize})
+    handleElement.value.setSelectionStyles({ fontSize });
+  } else {
+    templatesStore.modifedElement(handleElement.value, { fontSize });
   }
-  else {
-    templatesStore.modifedElement(handleElement.value, {fontSize})
-  }
-  canvas.renderAll()
-}
+  canvas.renderAll();
+};
 
 // 修改字体加粗
 const handleElementBlod = () => {
-  const fontBold = 'bold', fontNormal = 'normal'
+  const fontBold = 'bold',
+    fontNormal = 'normal';
   if (handleElement.value.isEditing) {
-    const blodState = handleElement.value.getSelectionStyles().find(item => item.fontWeight !== fontBold)
-    if (!blodState || (JSON.stringify(blodState) === '{}' && handleElement.value.fontWeight === fontBold)) {
-      handleElement.value.setSelectionStyles({'fontWeight': fontNormal})
-    } 
-    else {
-      handleElement.value.setSelectionStyles({'fontWeight': fontBold})
+    const blodState = handleElement.value
+      .getSelectionStyles()
+      .find((item) => item.fontWeight !== fontBold);
+    if (
+      !blodState ||
+      (JSON.stringify(blodState) === '{}' &&
+        handleElement.value.fontWeight === fontBold)
+    ) {
+      handleElement.value.setSelectionStyles({ fontWeight: fontNormal });
+    } else {
+      handleElement.value.setSelectionStyles({ fontWeight: fontBold });
     }
-  }
-  else {
-    const elementStyle = handleElement.value.styles
+  } else {
+    const elementStyle = handleElement.value.styles;
     if (handleElement.value.fontWeight === fontBold) {
-      templatesStore.modifedElement(handleElement.value, {fontWeight: fontNormal})
+      templatesStore.modifedElement(handleElement.value, {
+        fontWeight: fontNormal,
+      });
       for (let i in elementStyle) {
         for (let j in elementStyle[i]) {
-          (elementStyle[i][j] as TextboxElement).set({fontWeight: fontNormal})
+          (elementStyle[i][j] as TextboxElement).set({
+            fontWeight: fontNormal,
+          });
         }
       }
-    }
-    else {
-      templatesStore.modifedElement(handleElement.value, {fontWeight: fontBold})
+    } else {
+      templatesStore.modifedElement(handleElement.value, {
+        fontWeight: fontBold,
+      });
       for (let i in elementStyle) {
         for (let j in elementStyle[i]) {
-          (elementStyle[i][j] as TextboxElement).set({fontWeight: fontBold})
+          (elementStyle[i][j] as TextboxElement).set({ fontWeight: fontBold });
           // elementStyle[i][j].fontWeight = fontBold
         }
       }
     }
   }
-}
+};
 
 // 修改斜体
 const handleElementItalic = () => {
-  const fontStyle = handleElement.value.fontStyle === 'italic' ? 'normal': 'italic'
+  const fontStyle =
+    handleElement.value.fontStyle === 'italic' ? 'normal' : 'italic';
 
   if (handleElement.value.isEditing) {
-    handleElement.value.setSelectionStyles({fontStyle})
+    handleElement.value.setSelectionStyles({ fontStyle });
+  } else {
+    templatesStore.modifedElement(handleElement.value, { fontStyle });
   }
-  else {
-    templatesStore.modifedElement(handleElement.value, {fontStyle})
-  }
-  
-}
+};
 
 // 修改删除线
 const handleElementLinethrough = () => {
   if (handleElement.value.isEditing) {
-    handleElement.value.setSelectionStyles({linethrough: !handleElement.value.linethrough})
+    handleElement.value.setSelectionStyles({
+      linethrough: !handleElement.value.linethrough,
+    });
+  } else {
+    templatesStore.modifedElement(handleElement.value, {
+      linethrough: !handleElement.value.linethrough,
+    });
   }
-  else {
-    templatesStore.modifedElement(handleElement.value, {linethrough: !handleElement.value.linethrough})
-  }
-}
+};
 
 // 修改中划线
 const handleElementUnderline = () => {
   if (handleElement.value.isEditing) {
-    handleElement.value.setSelectionStyles({underline: !handleElement.value.underline})
+    handleElement.value.setSelectionStyles({
+      underline: !handleElement.value.underline,
+    });
+  } else {
+    templatesStore.modifedElement(handleElement.value, {
+      underline: !handleElement.value.underline,
+    });
   }
-  else {
-    templatesStore.modifedElement(handleElement.value, {underline: !handleElement.value.underline})
-  }
-}
+};
 
 // 修改字体居中
 const handleTextAlign = (textAlign: string) => {
   if (handleElement.value.isEditing) {
-    handleElement.value.setSelectionStyles({textAlign})
+    handleElement.value.setSelectionStyles({ textAlign });
+  } else {
+    templatesStore.modifedElement(handleElement.value, { textAlign });
   }
-  else {
-    templatesStore.modifedElement(handleElement.value, {textAlign})
-  }
-}
+};
 
 // 修改缩进
 const handleElementCharSpacing = (mode: '+' | '-') => {
-  const handleCharSpacing = handleElement.value.charSpacing
-  const charSpacing = mode === '+' ? handleCharSpacing + 10 : handleCharSpacing - 10
-  templatesStore.modifedElement(handleElement.value, { charSpacing })
-}
+  const handleCharSpacing = handleElement.value.charSpacing;
+  const charSpacing =
+    mode === '+' ? handleCharSpacing + 10 : handleCharSpacing - 10;
+  templatesStore.modifedElement(handleElement.value, { charSpacing });
+};
 
 const changeLineHeight = (lineHeight: number) => {
   if (handleElement.value.isEditing) {
-    handleElement.value.setSelectionStyles({lineHeight})
+    handleElement.value.setSelectionStyles({ lineHeight });
+  } else {
+    templatesStore.modifedElement(handleElement.value, { lineHeight });
   }
-  else {
-    templatesStore.modifedElement(handleElement.value, { lineHeight })
-  }
-}
+};
 
 const changeCharSpacing = (charSpacing: number) => {
   if (handleElement.value.isEditing) {
-    handleElement.value.setSelectionStyles({charSpacing})
+    handleElement.value.setSelectionStyles({ charSpacing });
+  } else {
+    templatesStore.modifedElement(handleElement.value, { charSpacing });
   }
-  else {
-    templatesStore.modifedElement(handleElement.value, {charSpacing})
-  }
-  
-  canvas.renderAll()
-}
+
+  canvas.renderAll();
+};
 
 const handleElementArrange = (status: boolean) => {
-  const options = (handleElement.value as any).toObject(propertiesToInclude as any[])
-  options.lineHeight = 12
-  delete options.type
-  options.id = nanoid(10)
-  let textElement: FabricObject = new Textbox(handleElement.value.text, options)
+  const options = (handleElement.value as any).toObject(
+    propertiesToInclude as any[],
+  );
+  options.lineHeight = 12;
+  delete options.type;
+  options.id = nanoid(10);
+  let textElement: FabricObject = new Textbox(
+    handleElement.value.text,
+    options,
+  );
   if (status) {
-    textElement = new VerticalText(handleElement.value.text, options)
+    textElement = new VerticalText(handleElement.value.text, options);
   }
-  const activeObject = canvas.getActiveObject()
-  if (activeObject) canvas.remove(activeObject)
-  canvas.discardActiveObject()
-  canvas.add(textElement)
-  templatesStore.addElement(textElement)
-  canvas.setActiveObject(textElement)
-  mainStore.setCanvasObject(textElement)
-  canvas.renderAll()
-}
+  const activeObject = canvas.getActiveObject();
+  if (activeObject) canvas.remove(activeObject);
+  canvas.discardActiveObject();
+  canvas.add(textElement);
+  templatesStore.addElement(textElement);
+  canvas.setActiveObject(textElement);
+  mainStore.setCanvasObject(textElement);
+  canvas.renderAll();
+};
 
 const handleElementCurve = async () => {
   // ElMessage
-  let fontElement: opentype.Font | undefined
-  if (WEB_FONTS.filter(item => item.value === hasFontFamily.value)[0]) {
-    const fontURL = import.meta.env.MODE === 'production' ? `/assets/${hasFontFamily.value}.ttf` : `/src/assets/fonts/${hasFontFamily.value}.ttf`
-    fontElement = await opentype.load(fontURL)
+  let fontElement: opentype.Font | undefined;
+  if (WEB_FONTS.filter((item) => item.value === hasFontFamily.value)[0]) {
+    const fontURL =
+      import.meta.env.MODE === 'production'
+        ? `/assets/${hasFontFamily.value}.ttf`
+        : `/src/assets/fonts/${hasFontFamily.value}.ttf`;
+    fontElement = await opentype.load(fontURL);
   } else {
-    const fontData = await loadFont(hasFontFamily.value)
-    if (!fontData) return
-    const fontBlob = await fontData.blob()
-    const fontBuffer = await fontBlob.arrayBuffer()
-    fontElement = opentype.parse(fontBuffer)
+    const fontData = await loadFont(hasFontFamily.value);
+    if (!fontData) return;
+    const fontBlob = await fontData.blob();
+    const fontBuffer = await fontBlob.arrayBuffer();
+    fontElement = opentype.parse(fontBuffer);
   }
-  if (!fontElement) return
-  const path = fontElement.getPath(handleElement.value.text, 0, 0, handleElement.value.fontSize);
-  createPathElement(path.toPathData(2), handleElement.value.left, handleElement.value.top)
-  canvas.remove(handleElement.value)
-  canvas.renderAll()
-}
+  if (!fontElement) return;
+  const path = fontElement.getPath(
+    handleElement.value.text,
+    0,
+    0,
+    handleElement.value.fontSize,
+  );
+  createPathElement(
+    path.toPathData(2),
+    handleElement.value.left,
+    handleElement.value.top,
+  );
+  canvas.remove(handleElement.value);
+  canvas.renderAll();
+};
 
 const handleElementDeformation = () => {
-  const options = (handleElement.value as any).toObject(propertiesToInclude as any[]) as any
-  options.originType = options.type
-  delete options.type
-  options.id = nanoid(10)
-  let text
+  const options = (handleElement.value as any).toObject(
+    propertiesToInclude as any[],
+  ) as any;
+  options.originType = options.type;
+  delete options.type;
+  options.id = nanoid(10);
+  let text;
   if (handleElement.value.type.toLowerCase() === ElementNames.ARCTEXT) {
-    text = new IText(options.text, options)
+    text = new IText(options.text, options);
   } else {
-    text = new ArcText(options.text, options)
+    text = new ArcText(options.text, options);
   }
-  canvas.add(text)
-  handleElement.value.set({visible: false})
-  templatesStore.addElement(text)
-  canvas.setActiveObject(text)
-  canvas.renderAll()
-}
+  canvas.add(text);
+  handleElement.value.set({ visible: false });
+  templatesStore.addElement(text);
+  canvas.setActiveObject(text);
+  canvas.renderAll();
+};
 
 const changeArcTextRadius = (val: number) => {
-  (handleElement.value as ArcText).setRadius(val)
-  templatesStore.modifedElement(handleElement.value, { radius: val })
-}
+  (handleElement.value as ArcText).setRadius(val);
+  templatesStore.modifedElement(handleElement.value, { radius: val });
+};
 
 const changeArcTextStatus = (showCurvature: boolean) => {
-  (handleElement.value as ArcText).set({showCurvature})
-  templatesStore.modifedElement(handleElement.value, { showCurvature })
-}
-
+  (handleElement.value as ArcText).set({ showCurvature });
+  templatesStore.modifedElement(handleElement.value, { showCurvature });
+};
 </script>
 
 <style lang="scss" scoped>
@@ -565,7 +702,7 @@ const changeArcTextStatus = (showCurvature: boolean) => {
   &:nth-child(2n) {
     margin-left: -1px;
   }
-  &:nth-child(n+3) {
+  &:nth-child(n + 3) {
     margin-top: -1px;
   }
 }
@@ -618,7 +755,7 @@ const changeArcTextStatus = (showCurvature: boolean) => {
     flex: 1;
   }
   .el-radio-button__inner {
-    width: 100%
+    width: 100%;
   }
 }
 .flex-align {
@@ -636,7 +773,6 @@ const changeArcTextStatus = (showCurvature: boolean) => {
     font-size: 32px;
   }
 }
-
 </style>
 
 <style scoped>

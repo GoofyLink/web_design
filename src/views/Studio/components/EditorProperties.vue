@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { reactive, ref, watch } from "vue";
-import type { SelectionInfo } from "../useCanvasEditing";
-import EditorImageAdjustments from "./EditorImageAdjustments.vue";
-import EditorAppearance from "./EditorAppearance.vue";
+import { reactive, ref, watch } from 'vue';
+import type { SelectionInfo } from '../useCanvasEditing';
+import EditorImageAdjustments from './EditorImageAdjustments.vue';
+import EditorAppearance from './EditorAppearance.vue';
 const props = defineProps<{
   initialTool?: string;
   selected?: SelectionInfo;
@@ -13,7 +13,7 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{
   update: [field: string, value: string | number | boolean, ratio: boolean];
-  flip: [axis: "X" | "Y"];
+  flip: [axis: 'X' | 'Y'];
   rotate: [];
   duplicate: [];
   remove: [];
@@ -22,14 +22,14 @@ const emit = defineEmits<{
   cropRatio: [ratio: number];
   background: [value: string];
   resize: [width: number, height: number];
-  adjustImage: [field: "brightness" | "contrast" | "saturation", value: number];
+  adjustImage: [field: 'brightness' | 'contrast' | 'saturation', value: number];
   resetImage: [];
   appearance: [field: string, value: string | number | boolean];
   alignCanvas: [direction: string];
   preset: [name: string];
 }>();
 const ratio = ref(true),
-  cropOpen = ref(props.initialTool === "crop");
+  cropOpen = ref(props.initialTool === 'crop');
 const crop = reactive({ x: 0, y: 0, width: 1, height: 1 });
 const size = reactive({ width: props.width, height: props.height });
 watch(
@@ -44,18 +44,18 @@ watch(
       });
     }
   },
-  { immediate: true }
+  { immediate: true },
 );
 watch(
   () => [props.width, props.height],
-  () => Object.assign(size, { width: props.width, height: props.height })
+  () => Object.assign(size, { width: props.width, height: props.height }),
 );
 function number(field: string, e: Event) {
   emit(
-    "update",
+    'update',
     field,
     Number((e.target as HTMLInputElement).value),
-    ratio.value
+    ratio.value,
   );
 }
 </script>
@@ -63,15 +63,15 @@ function number(field: string, e: Event) {
   <aside class="editor-properties">
     <div class="panel-title">
       <strong>{{
-        selected?.kind === "image"
-          ? "图片编辑"
-          : selected?.kind === "text"
-          ? "文字编辑"
+        selected?.kind === 'image'
+          ? '图片编辑'
+          : selected?.kind === 'text'
+          ? '文字编辑'
           : selected
-          ? "元素编辑"
-          : "画布设置"
+          ? '元素编辑'
+          : '画布设置'
       }}</strong
-      ><span>{{ selected ? "选中元素" : "整张作品" }}</span>
+      ><span>{{ selected ? '选中元素' : '整张作品' }}</span>
     </div>
     <fieldset :disabled="disabled">
       <template v-if="selected">
@@ -152,7 +152,7 @@ function number(field: string, e: Event) {
           <h3>
             图片裁剪
             <button @click="cropOpen = !cropOpen">
-              {{ cropOpen ? "收起" : "精确裁剪" }}
+              {{ cropOpen ? '收起' : '精确裁剪' }}
             </button>
           </h3>
           <p class="panel-hint">按原图居中裁剪，可随时恢复。</p>
@@ -214,7 +214,7 @@ function number(field: string, e: Event) {
                 'update',
                 'text',
                 ($event.target as HTMLTextAreaElement).value,
-                false
+                false,
               )
             "
           />
@@ -299,7 +299,7 @@ function number(field: string, e: Event) {
                   'update',
                   'fill',
                   ($event.target as HTMLInputElement).value,
-                  false
+                  false,
                 )
               " /></label
           ><label class="opacity-field"
@@ -372,8 +372,8 @@ function number(field: string, e: Event) {
             :value="background || '#ffffff'"
             @change="
               emit('background', ($event.target as HTMLInputElement).value)
-            " /></label
-        >
+            "
+        /></label>
         <div class="property-buttons">
           <button @click="emit('background', '')">设为透明背景</button>
           <button @click="emit('background', '#ffffff')">设为白色背景</button>

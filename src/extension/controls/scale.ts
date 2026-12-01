@@ -1,5 +1,12 @@
 import * as fabric from 'fabric';
-import type { Object as FabricObject, Canvas, TPointerEvent, Transform, TransformActionHandler, TAxis } from 'fabric';
+import type {
+  Object as FabricObject,
+  Canvas,
+  TPointerEvent,
+  Transform,
+  TransformActionHandler,
+  TAxis,
+} from 'fabric';
 
 // import { TAxis } from '@/types/typedefs';
 import { invertOrigin, isLocked, isTransformCentered } from './util';
@@ -18,9 +25,9 @@ type ScaleBy = TAxis | 'equally' | '' | undefined;
  * @param {FabricObject} fabricObject the fabric object about to scale
  * @return {Boolean} true if scale is proportional
  */
- export function scaleIsProportional(
+export function scaleIsProportional(
   eventData: TPointerEvent,
-  fabricObject: FabricObject
+  fabricObject: FabricObject,
 ): boolean {
   const canvas = fabricObject.canvas as Canvas,
     // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
@@ -38,10 +45,10 @@ type ScaleBy = TAxis | 'equally' | '' | undefined;
  * @param {Boolean} scaleProportionally true if we are trying to scale proportionally
  * @return {Boolean} true if scaling is not allowed at current conditions
  */
- export function scalingIsForbidden(
+export function scalingIsForbidden(
   fabricObject: FabricObject,
   by: ScaleBy,
-  scaleProportionally: boolean
+  scaleProportionally: boolean,
 ) {
   const lockX = isLocked(fabricObject, 'lockScalingX'),
     lockY = isLocked(fabricObject, 'lockScalingY');
@@ -64,12 +71,18 @@ export const scaleObjectFromCorner: TransformActionHandler<ScaleTransform> = (
   eventData,
   transform,
   x,
-  y
+  y,
 ) => {
   return scaleObject(eventData, transform, x, y);
 };
 
-function scaleObject(eventData: TPointerEvent, transform: ScaleTransform, x: number, y: number, options: { by?: ScaleBy } = {}) {
+function scaleObject(
+  eventData: TPointerEvent,
+  transform: ScaleTransform,
+  x: number,
+  y: number,
+  options: { by?: ScaleBy } = {},
+) {
   const target = transform.target,
     by = options.by,
     scaleProportionally = scaleIsProportional(eventData, target),
@@ -89,7 +102,7 @@ function scaleObject(eventData: TPointerEvent, transform: ScaleTransform, x: num
       transform.originX,
       transform.originY,
       x,
-      y
+      y,
     );
     // use of sign: We use sign to detect change of direction of an action. sign usually change when
     // we cross the origin point with the mouse. So a scale flip for example. There is an issue when scaling
@@ -158,9 +171,9 @@ function scaleObject(eventData: TPointerEvent, transform: ScaleTransform, x: num
     by === 'y' && target.set('scaleY', scaleY);
   }
   // @ts-ignore
-  if(target.clippingPath) {
+  if (target.clippingPath) {
     // @ts-ignore
-    target.clippingPath.sHeight = (target.clippingPath.height) * target.scaleY;
+    target.clippingPath.sHeight = target.clippingPath.height * target.scaleY;
   }
   return oldScaleX !== target.scaleX || oldScaleY !== target.scaleY;
 }
@@ -168,5 +181,5 @@ function scaleObject(eventData: TPointerEvent, transform: ScaleTransform, x: num
 export const scalingEqually = fabric.controlsUtils.wrapWithFireEvent(
   'scaling',
   // @ts-ignore
-  fabric.controlsUtils.wrapWithFixedAnchor(scaleObjectFromCorner)
+  fabric.controlsUtils.wrapWithFixedAnchor(scaleObjectFromCorner),
 );

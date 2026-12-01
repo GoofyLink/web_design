@@ -1,14 +1,12 @@
-import { ContextMenu } from '@/components/Contextmenu/types'
-import { ElementNames, AlignCommand, LayerCommand } from '@/types/elements'
-import { storeToRefs } from 'pinia'
-import { useMainStore } from '@/store'
-import useHandleElement from '@/hooks/useHandleElement'
-import useHandleTool from '@/hooks/useHandleTool'
-
-
+import { ContextMenu } from '@/components/Contextmenu/types';
+import { ElementNames, AlignCommand, LayerCommand } from '@/types/elements';
+import { storeToRefs } from 'pinia';
+import { useMainStore } from '@/store';
+import useHandleElement from '@/hooks/useHandleElement';
+import useHandleTool from '@/hooks/useHandleTool';
 
 export const contextMenuThumbnails = (): ContextMenu[] => {
-  const { pasteElement } = useHandleElement()
+  const { pasteElement } = useHandleElement();
   return [
     {
       text: '粘贴',
@@ -30,14 +28,23 @@ export const contextMenuThumbnails = (): ContextMenu[] => {
       subText: 'F5',
       // handler: enterScreeningFromStart,
     },
-  ]
-}
+  ];
+};
 
 export const contextMenus = (): ContextMenu[] => {
-  const { lockElement, deleteElement, cutElement, copyElement, pasteElement, uncombineElements, combineElements, resetElements } = useHandleElement()
-  const { alignElement, layerElement } = useHandleTool()
-  const { canvasObject } = storeToRefs(useMainStore())
-  const element = canvasObject.value
+  const {
+    lockElement,
+    deleteElement,
+    cutElement,
+    copyElement,
+    pasteElement,
+    uncombineElements,
+    combineElements,
+    resetElements,
+  } = useHandleElement();
+  const { alignElement, layerElement } = useHandleTool();
+  const { canvasObject } = storeToRefs(useMainStore());
+  const element = canvasObject.value;
   if (!element) {
     return [
       {
@@ -63,13 +70,15 @@ export const contextMenus = (): ContextMenu[] => {
         text: '重置',
         handler: resetElements,
       },
-    ]
+    ];
   }
   if (element.lockMovementX && element.lockMovementY) {
-    return [{
-      text: '解锁', 
-      handler: () => lockElement(element.id, false),
-    }]
+    return [
+      {
+        text: '解锁',
+        handler: () => lockElement(element.id, false),
+      },
+    ];
   }
 
   return [
@@ -93,8 +102,11 @@ export const contextMenus = (): ContextMenu[] => {
       text: '水平居中',
       handler: () => alignElement(AlignCommand.HORIZONTAL),
       children: [
-        { text: '垂直居中', handler: () => alignElement(AlignCommand.CENTER), },
-        { text: '水平居中', handler: () => alignElement(AlignCommand.HORIZONTAL) },
+        { text: '垂直居中', handler: () => alignElement(AlignCommand.CENTER) },
+        {
+          text: '水平居中',
+          handler: () => alignElement(AlignCommand.HORIZONTAL),
+        },
         { text: '左对齐', handler: () => alignElement(AlignCommand.LEFT) },
         { text: '右对齐', handler: () => alignElement(AlignCommand.RIGHT) },
       ],
@@ -104,7 +116,10 @@ export const contextMenus = (): ContextMenu[] => {
       handler: () => alignElement(AlignCommand.VERTICAL),
       children: [
         { text: '水平居中', handler: () => alignElement(AlignCommand.CENTER) },
-        { text: '垂直居中', handler: () => alignElement(AlignCommand.VERTICAL) },
+        {
+          text: '垂直居中',
+          handler: () => alignElement(AlignCommand.VERTICAL),
+        },
         { text: '顶部对齐', handler: () => alignElement(AlignCommand.TOP) },
         { text: '底部对齐', handler: () => alignElement(AlignCommand.BOTTOM) },
       ],
@@ -132,7 +147,10 @@ export const contextMenus = (): ContextMenu[] => {
     {
       text: element.type === ElementNames.GROUP ? '取消组合' : '组合',
       subText: 'Ctrl + G',
-      handler: element.type === ElementNames.GROUP ? uncombineElements : combineElements,
+      handler:
+        element.type === ElementNames.GROUP
+          ? uncombineElements
+          : combineElements,
       // hide: !props.isMultiSelect,
     },
     {
@@ -150,8 +168,8 @@ export const contextMenus = (): ContextMenu[] => {
       subText: 'Delete',
       handler: () => deleteElement(element.id),
     },
-  ]
-}
+  ];
+};
 
 export const contextMenusThumbnails = (): ContextMenu[] => {
   return [
@@ -197,5 +215,5 @@ export const contextMenusThumbnails = (): ContextMenu[] => {
       subText: 'Shift + F5',
       // handler: enterScreening,
     },
-  ]
-}
+  ];
+};

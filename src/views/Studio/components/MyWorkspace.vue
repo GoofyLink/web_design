@@ -1,18 +1,18 @@
 <script setup lang="ts">
-import { useRouter } from "vue-router";
-import { ref } from "vue";
-import { NButton } from "naive-ui";
-import { useMyWorkspace } from "../useMyWorkspace";
-import type { WorkspaceItem, WorkspaceTab } from "../useMyWorkspace";
-import { blankContent, createDesign } from "../designDocument";
-import WorkspaceFolders from "./WorkspaceFolders.vue";
-import type { Folder } from "./WorkspaceFolders.vue";
-import { studioRequest, useStudioSession } from "../useStudioSession";
-import StudioIcon from "./StudioIcon.vue";
-import StudioDialog from "./StudioDialog.vue";
-import WorkspaceFiles from "./WorkspaceFiles.vue";
-import "../workspace.css";
-const emit = defineEmits<{ (e: "login"): void; (e: "create"): void }>();
+import { useRouter } from 'vue-router';
+import { ref } from 'vue';
+import { NButton } from 'naive-ui';
+import { useMyWorkspace } from '../useMyWorkspace';
+import type { WorkspaceItem, WorkspaceTab } from '../useMyWorkspace';
+import { blankContent, createDesign } from '../designDocument';
+import WorkspaceFolders from './WorkspaceFolders.vue';
+import type { Folder } from './WorkspaceFolders.vue';
+import { studioRequest, useStudioSession } from '../useStudioSession';
+import StudioIcon from './StudioIcon.vue';
+import StudioDialog from './StudioDialog.vue';
+import WorkspaceFiles from './WorkspaceFiles.vue';
+import '../workspace.css';
+const emit = defineEmits<{ (e: 'login'): void; (e: 'create'): void }>();
 const router = useRouter();
 const { user } = useStudioSession();
 const {
@@ -31,18 +31,18 @@ const {
   mutate,
 } = useMyWorkspace();
 const folders = ref<Folder[]>([]),
-  targetFolder = ref("");
-let copyKey = "";
-const tabs: WorkspaceTab[] = ["作品", "上传", "收藏", "回收站"];
+  targetFolder = ref('');
+let copyKey = '';
+const tabs: WorkspaceTab[] = ['作品', '上传', '收藏', '回收站'];
 const list = ref(false),
   uploadInput = ref<HTMLInputElement>(),
   working = ref(false),
-  feedback = ref("");
+  feedback = ref('');
 const selected = ref<WorkspaceItem>(),
-  operation = ref(""),
-  newTitle = ref("");
+  operation = ref(''),
+  newTitle = ref('');
 function select(item: WorkspaceItem, action: string) {
-  if (action === "preview" && tab.value === "作品") {
+  if (action === 'preview' && tab.value === '作品') {
     void router.push(`/design/${item.id}`);
     return;
   }
@@ -50,24 +50,24 @@ function select(item: WorkspaceItem, action: string) {
   targetFolder.value = folderId.value;
   selected.value = item;
   operation.value = action;
-  newTitle.value = item.title || "";
-  feedback.value = "";
+  newTitle.value = item.title || '';
+  feedback.value = '';
 }
 async function createFromPreview() {
   if (!selected.value || working.value) return;
   working.value = true;
-  feedback.value = "";
+  feedback.value = '';
   try {
     let result: { id: string };
-    if (tab.value === "收藏") {
+    if (tab.value === '收藏') {
       await studioRequest(`/templates/${selected.value.id}`);
       result = await studioRequest<{ id: string }>(
         `/templates/${selected.value.id}/use`,
         {
-          method: "POST",
-          headers: { "Idempotency-Key": copyKey },
+          method: 'POST',
+          headers: { 'Idempotency-Key': copyKey },
           body: JSON.stringify({ title: selected.value.title }),
-        }
+        },
       );
     } else {
       const asset = await studioRequest<{
@@ -80,7 +80,7 @@ async function createFromPreview() {
       content.coverAssetId = asset.id;
       content.document.objects = [
         {
-          type: "Image",
+          type: 'Image',
           assetId: asset.id,
           src: `asset:${asset.id}`,
           left: 0,
@@ -89,8 +89,8 @@ async function createFromPreview() {
           height: asset.height,
           scaleX: 1,
           scaleY: 1,
-          originX: "left",
-          originY: "top",
+          originX: 'left',
+          originY: 'top',
         },
       ];
       result = await createDesign(asset.name.slice(0, 100), content, copyKey);
@@ -105,20 +105,20 @@ async function createFromPreview() {
 async function confirm() {
   if (!selected.value || working.value) return;
   working.value = true;
-  feedback.value = "";
+  feedback.value = '';
   try {
-    if (operation.value === "copy") {
+    if (operation.value === 'copy') {
       await studioRequest(`/designs/${selected.value.id}/copy`, {
-        method: "POST",
-        headers: { "Idempotency-Key": copyKey },
+        method: 'POST',
+        headers: { 'Idempotency-Key': copyKey },
         body: JSON.stringify({
-          title: (selected.value.title || "作品") + " 副本",
+          title: (selected.value.title || '作品') + ' 副本',
         }),
       });
       await load();
-    } else if (operation.value === "move") {
+    } else if (operation.value === 'move') {
       await studioRequest(`/designs/${selected.value.id}/folder`, {
-        method: "PUT",
+        method: 'PUT',
         body: JSON.stringify({
           version: selected.value.version,
           folderId: targetFolder.value,
@@ -128,8 +128,8 @@ async function confirm() {
     } else
       await mutate(
         selected.value,
-        operation.value as "delete" | "restore" | "rename",
-        newTitle.value
+        operation.value as 'delete' | 'restore' | 'rename',
+        newTitle.value,
       );
     selected.value = undefined;
   } catch (e) {
@@ -143,19 +143,19 @@ async function selectFile(event: Event) {
     file = input.files?.[0];
   if (!file) return;
   working.value = true;
-  feedback.value = "";
+  feedback.value = '';
   try {
     await upload(file);
-    feedback.value = "图片已上传到你的素材库";
+    feedback.value = '图片已上传到你的素材库';
   } catch (e) {
     feedback.value = (e as Error).message;
   } finally {
     working.value = false;
-    input.value = "";
+    input.value = '';
   }
 }
 function requestUpload() {
-  if (!user.value) emit("login");
+  if (!user.value) emit('login');
   else uploadInput.value?.click();
 }
 </script>
@@ -178,12 +178,16 @@ function requestUpload() {
         <span>作品、素材和灵感，都在这里</span>
       </div>
       <div class="workspace-main-actions">
-        <NButton type="primary" class="workspace-create" @click="emit('create')">
+        <NButton
+          type="primary"
+          class="workspace-create"
+          @click="emit('create')"
+        >
           <StudioIcon name="plus" :size="18" />创建设计
         </NButton>
         <NButton :loading="working" :disabled="working" @click="requestUpload">
           <StudioIcon name="upload" :size="16" />{{
-            working ? "正在处理…" : "上传图片"
+            working ? '正在处理…' : '上传图片'
           }}</NButton
         ><input
           ref="uploadInput"
@@ -214,13 +218,13 @@ function requestUpload() {
     <div class="my-files-heading">
       <h2>
         {{
-          tab === "作品"
-            ? "文件"
-            : tab === "上传"
-            ? "我的上传"
-            : tab === "收藏"
-            ? "收藏的模板"
-            : "回收站"
+          tab === '作品'
+            ? '文件'
+            : tab === '上传'
+            ? '我的上传'
+            : tab === '收藏'
+            ? '收藏的模板'
+            : '回收站'
         }}<span v-if="user">{{ total }} 项</span>
       </h2>
       <div class="my-filters">
@@ -292,21 +296,21 @@ function requestUpload() {
         <h3>
           {{
             keyword
-              ? "没有找到匹配的文件"
-              : tab === "作品"
-              ? "你的下一份好设计，从这里开始"
-              : tab === "上传"
-              ? "把创作需要的图片，放在这里"
-              : tab === "收藏"
-              ? "喜欢的模板，留给下一次灵感"
-              : "回收站是空的"
+              ? '没有找到匹配的文件'
+              : tab === '作品'
+              ? '你的下一份好设计，从这里开始'
+              : tab === '上传'
+              ? '把创作需要的图片，放在这里'
+              : tab === '收藏'
+              ? '喜欢的模板，留给下一次灵感'
+              : '回收站是空的'
           }}
         </h3>
         <p>
           {{
-            tab === "回收站"
-              ? "删除的作品会保留在这里，可在清理前恢复。"
-              : "这里仅展示当前账号的内容。"
+            tab === '回收站'
+              ? '删除的作品会保留在这里，可在清理前恢复。'
+              : '这里仅展示当前账号的内容。'
           }}
         </p>
         <button
@@ -328,7 +332,7 @@ function requestUpload() {
         ><span>{{
           total > 24
             ? `第 ${page} / ${Math.ceil(total / 24)} 页`
-            : "已全部加载完成"
+            : '已全部加载完成'
         }}</span
         ><button v-if="page * 24 < total" @click="page++">下一页</button>
       </div></template
@@ -370,7 +374,7 @@ function requestUpload() {
           :disabled="working"
           @click="createFromPreview"
         >
-          {{ tab === "收藏" ? "使用此模板" : "用这张图片创作" }}
+          {{ tab === '收藏' ? '使用此模板' : '用这张图片创作' }}
         </button>
         <p v-if="feedback" role="alert">{{ feedback }}</p>
       </div>
@@ -393,20 +397,20 @@ function requestUpload() {
         <p v-else-if="operation === 'copy'">复制为独立作品，原作品不受影响。</p>
         <p v-else>
           {{
-            operation === "restore"
-              ? "恢复后，这份作品会重新出现在作品列表中。"
-              : tab === "回收站"
-              ? "永久删除后无法恢复，确认删除这份作品吗？"
-              : tab === "作品"
-              ? "删除后作品将移入回收站，可以恢复。"
-              : `确认${tab === "收藏" ? "取消收藏" : "删除"}“${
+            operation === 'restore'
+              ? '恢复后，这份作品会重新出现在作品列表中。'
+              : tab === '回收站'
+              ? '永久删除后无法恢复，确认删除这份作品吗？'
+              : tab === '作品'
+              ? '删除后作品将移入回收站，可以恢复。'
+              : `确认${tab === '收藏' ? '取消收藏' : '删除'}“${
                   selected.title || selected.name
                 }”吗？`
           }}
         </p>
         <p v-if="feedback" class="my-feedback" role="alert">{{ feedback }}</p>
         <button class="studio-primary" :disabled="working">
-          {{ working ? "正在处理…" : "确认" }}
+          {{ working ? '正在处理…' : '确认' }}
         </button>
       </form></StudioDialog
     >

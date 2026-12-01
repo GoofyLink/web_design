@@ -1,5 +1,5 @@
-import { BaseFabricObject } from './EventTypeDefs'
-import type { Gradient, Pattern, Point, ImageFormat } from 'fabric'
+import { BaseFabricObject } from './EventTypeDefs';
+import type { Gradient, Pattern, Point, ImageFormat } from 'fabric';
 
 interface NominalTag<T> {
   nominalTag?: T;
@@ -39,7 +39,6 @@ export type TBBox = {
 } & TSize;
 
 export type Percent = `${number}%`;
-
 
 export const enum SVGElementName {
   linearGradient = 'linearGradient',

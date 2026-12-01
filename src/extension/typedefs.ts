@@ -2,7 +2,13 @@
 // import type { Gradient } from './gradient/Gradient';
 // import type { Pattern } from './Pattern';
 // import type { XY, Point } from './Point';
-import type { Object as BaseFabricObject, XY, Point, Pattern, Gradient } from 'fabric';
+import type {
+  Object as BaseFabricObject,
+  XY,
+  Point,
+  Pattern,
+  Gradient,
+} from 'fabric';
 
 interface NominalTag<T> {
   nominalTag?: T;
@@ -63,7 +69,7 @@ export type TMat2D = [
   c: number,
   d: number,
   e: number,
-  f: number
+  f: number,
 ];
 
 /**
@@ -98,7 +104,7 @@ export type TCacheCanvasDimensions = {
 export type TRectBounds = [min: XY, max: XY];
 
 export type TToCanvasElementOptions<
-  T extends BaseFabricObject = BaseFabricObject
+  T extends BaseFabricObject = BaseFabricObject,
 > = {
   left?: number;
   top?: number;

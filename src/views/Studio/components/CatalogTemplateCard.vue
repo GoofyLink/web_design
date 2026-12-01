@@ -1,29 +1,37 @@
 <script setup lang="ts">
-import { shallowRef, watch } from "vue";
-import type { PublicTemplate } from "../useTemplateCatalog";
-import StudioIcon from "./StudioIcon.vue";
-import { NButton } from "naive-ui";
-import { motion } from "motion-v";
-import { usePreferredReducedMotion } from "@vueuse/core";
+import { shallowRef, watch } from 'vue';
+import type { PublicTemplate } from '../useTemplateCatalog';
+import StudioIcon from './StudioIcon.vue';
+import { NButton } from 'naive-ui';
+import { motion } from 'motion-v';
+import { usePreferredReducedMotion } from '@vueuse/core';
 const reducedMotion = usePreferredReducedMotion();
 
 const props = defineProps<{ item: PublicTemplate; disabled: boolean }>();
 defineEmits<{
-  (e: "preview", item: PublicTemplate): void;
-  (e: "edit", item: PublicTemplate): void;
+  (e: 'preview', item: PublicTemplate): void;
+  (e: 'edit', item: PublicTemplate): void;
 }>();
 const imageFailed = shallowRef(false);
 watch(
   () => props.item.cover,
   () => {
     imageFailed.value = false;
-  }
+  },
 );
 </script>
 
 <template>
-  <motion.article class="live-template" :aria-busy="disabled" :while-hover="reducedMotion === 'reduce' ? {} : { y: -3 }" :transition="{ duration: 0.18 }">
-    <div class="card-cover" :style="{ aspectRatio: `${item.width || 3} / ${item.height || 4}` }">
+  <motion.article
+    class="live-template"
+    :aria-busy="disabled"
+    :while-hover="reducedMotion === 'reduce' ? {} : { y: -3 }"
+    :transition="{ duration: 0.18 }"
+  >
+    <div
+      class="card-cover"
+      :style="{ aspectRatio: `${item.width || 3} / ${item.height || 4}` }"
+    >
       <button
         class="card-preview"
         :disabled="disabled"
@@ -39,7 +47,7 @@ watch(
         />
         <span v-else class="card-placeholder"
           ><StudioIcon name="image" :size="32" />{{
-            imageFailed ? "封面暂时无法显示" : "暂无封面"
+            imageFailed ? '封面暂时无法显示' : '暂无封面'
           }}</span
         >
       </button>
@@ -61,7 +69,7 @@ watch(
         >
           <path d="m15 5 4 4M4 20l5-1L20 8a3 3 0 0 0-4-4L5 15z" />
         </svg>
-        {{ disabled ? "处理中…" : "编辑" }}
+        {{ disabled ? '处理中…' : '编辑' }}
       </NButton>
     </div>
     <button

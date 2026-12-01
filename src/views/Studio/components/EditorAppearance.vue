@@ -1,23 +1,23 @@
 <script setup lang="ts">
-import { NButton, NSwitch } from "naive-ui";
-import type { SelectionInfo } from "../useCanvasEditing";
+import { NButton, NSwitch } from 'naive-ui';
+import type { SelectionInfo } from '../useCanvasEditing';
 defineProps<{ selected: SelectionInfo; disabled: boolean }>();
 const emit = defineEmits<{
   change: [field: string, value: string | number | boolean];
   align: [direction: string];
 }>();
 const positions = [
-  ["left", "左对齐"],
-  ["centerX", "水平居中"],
-  ["right", "右对齐"],
-  ["top", "顶对齐"],
-  ["centerY", "垂直居中"],
-  ["bottom", "底对齐"],
+  ['left', '左对齐'],
+  ['centerX', '水平居中'],
+  ['right', '右对齐'],
+  ['top', '顶对齐'],
+  ['centerY', '垂直居中'],
+  ['bottom', '底对齐'],
 ];
 const shadows = [
-  ["shadowBlur", "模糊", 0],
-  ["shadowX", "水平偏移", -200],
-  ["shadowY", "垂直偏移", -200],
+  ['shadowBlur', '模糊', 0],
+  ['shadowX', '水平偏移', -200],
+  ['shadowY', '垂直偏移', -200],
 ] as const;
 </script>
 <template>
@@ -59,7 +59,7 @@ const shadows = [
             emit(
               'change',
               'strokeWidth',
-              Number(($event.target as HTMLInputElement).value)
+              Number(($event.target as HTMLInputElement).value),
             )
           "
       /></label>
@@ -82,7 +82,7 @@ const shadows = [
             emit(
               'change',
               'shadowColor',
-              ($event.target as HTMLInputElement).value
+              ($event.target as HTMLInputElement).value,
             )
           " /></label
       ><label v-for="[field, label, min] in shadows" :key="field"
@@ -98,7 +98,7 @@ const shadows = [
             emit(
               'change',
               field,
-              Number(($event.target as HTMLInputElement).value)
+              Number(($event.target as HTMLInputElement).value),
             )
           "
       /></label>

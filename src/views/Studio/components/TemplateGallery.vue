@@ -1,25 +1,25 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
-import { templates, topics } from "../data";
-import type { DesignTemplate } from "../data";
-import PosterArt from "./PosterArt.vue";
-import StudioIcon from "./StudioIcon.vue";
+import { computed, ref } from 'vue';
+import { templates, topics } from '../data';
+import type { DesignTemplate } from '../data';
+import PosterArt from './PosterArt.vue';
+import StudioIcon from './StudioIcon.vue';
 const props = defineProps<{ category: string; query: string }>();
 defineEmits<{
-  (e: "preview", item: DesignTemplate): void;
-  (e: "category", value: string): void;
+  (e: 'preview', item: DesignTemplate): void;
+  (e: 'category', value: string): void;
 }>();
-const tab = ref("为你推荐");
+const tab = ref('为你推荐');
 const visible = computed(() => {
   const result = templates.filter(
     (item) =>
-      (props.category === "全部分类" || item.category === props.category) &&
+      (props.category === '全部分类' || item.category === props.category) &&
       (!props.query ||
-        `${item.title}${item.category}${item.subtitle}`.includes(props.query))
+        `${item.title}${item.category}${item.subtitle}`.includes(props.query)),
   );
-  return tab.value === "最新上架"
+  return tab.value === '最新上架'
     ? [...result].reverse()
-    : tab.value === "节日热点"
+    : tab.value === '节日热点'
     ? result.filter((item) => [1, 2, 3, 7].includes(item.id))
     : result;
 });
@@ -66,8 +66,8 @@ const find = (id: number) => templates.find((item) => item.id === id)!;
         {{
           query
             ? `“${query}”的搜索结果`
-            : category === "全部分类"
-            ? "为你的下一次创作，准备好了"
+            : category === '全部分类'
+            ? '为你的下一次创作，准备好了'
             : `${category}模板精选`
         }}
       </h2>

@@ -1,13 +1,13 @@
-import { CanvasElement, TextboxElement } from '@/types/canvas'
-import { ElementNames } from '@/types/elements'
-import useCommon from '@/views/Canvas/useCommon'
-import { defineStore } from 'pinia'
-import { useMainStore } from './main'
+import { CanvasElement, TextboxElement } from '@/types/canvas';
+import { ElementNames } from '@/types/elements';
+import useCommon from '@/views/Canvas/useCommon';
+import { defineStore } from 'pinia';
+import { useMainStore } from './main';
 
 export interface KeyboardState {
-  ctrlKeyState: boolean
-  shiftKeyState: boolean
-  spaceKeyState: boolean
+  ctrlKeyState: boolean;
+  shiftKeyState: boolean;
+  spaceKeyState: boolean;
 }
 
 export const useKeyboardStore = defineStore('keyboard', {
@@ -19,19 +19,19 @@ export const useKeyboardStore = defineStore('keyboard', {
 
   getters: {
     ctrlOrShiftKeyActive(state) {
-      return state.ctrlKeyState || state.shiftKeyState
+      return state.ctrlKeyState || state.shiftKeyState;
     },
   },
 
   actions: {
     setCtrlKeyState(active: boolean) {
-      this.ctrlKeyState = active
+      this.ctrlKeyState = active;
     },
     setShiftKeyState(active: boolean) {
-      this.shiftKeyState = active
+      this.shiftKeyState = active;
     },
     setSpaceKeyState(active: boolean) {
-      this.spaceKeyState = active
-    }
+      this.spaceKeyState = active;
+    },
   },
-})
+});

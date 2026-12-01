@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
-import { studioRequest } from "../useStudioSession";
-import type { DesignContent } from "../designDocument";
-import StudioDialog from "./StudioDialog.vue";
-import DesignPreview from "./DesignPreview.vue";
+import { onMounted, ref } from 'vue';
+import { studioRequest } from '../useStudioSession';
+import type { DesignContent } from '../designDocument';
+import StudioDialog from './StudioDialog.vue';
+import DesignPreview from './DesignPreview.vue';
 const props = defineProps<{
   designId: string;
   busy: boolean;
@@ -19,13 +19,13 @@ interface History {
 }
 const rows = ref<History[]>([]),
   selected = ref<History>(),
-  error = ref(""),
+  error = ref(''),
   loading = ref(false);
 async function load() {
   loading.value = true;
   try {
     rows.value = await studioRequest<History[]>(
-      "/designs/" + props.designId + "/history"
+      '/designs/' + props.designId + '/history',
     );
   } catch (e) {
     error.value = (e as Error).message;
@@ -34,11 +34,11 @@ async function load() {
   }
 }
 async function detail(id: string) {
-  error.value = "";
+  error.value = '';
   loading.value = true;
   try {
     selected.value = await studioRequest<History>(
-      "/designs/" + props.designId + "/history/" + id
+      '/designs/' + props.designId + '/history/' + id,
     );
   } catch (e) {
     error.value = (e as Error).message;
@@ -47,9 +47,9 @@ async function detail(id: string) {
   }
 }
 async function restore(id: string) {
-  if (!confirm("将历史内容恢复为一个新版本？当前未保存的编辑会被替换。"))
+  if (!confirm('将历史内容恢复为一个新版本？当前未保存的编辑会被替换。'))
     return;
-  if (await props.restore(id)) emit("close");
+  if (await props.restore(id)) emit('close');
 }
 function local() {
   if (!selected.value?.content) return;
@@ -57,18 +57,18 @@ function local() {
     new Blob(
       [
         JSON.stringify({
-          format: "huizuo-design",
+          format: 'huizuo-design',
           version: 1,
-          title: "历史设计",
+          title: '历史设计',
           content: selected.value.content,
         }),
       ],
-      { type: "application/json" }
-    )
+      { type: 'application/json' },
+    ),
   );
-  const a = document.createElement("a");
+  const a = document.createElement('a');
   a.href = url;
-  a.download = "历史设计-v" + selected.value.version + ".json";
+  a.download = '历史设计-v' + selected.value.version + '.json';
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
@@ -107,7 +107,7 @@ onMounted(load);
             v-for="(object, index) in selected.content.document.objects"
             :key="index"
           >
-            {{ object.type }} {{ object.text || "" }}
+            {{ object.type }} {{ object.text || '' }}
           </li>
         </ul>
         <button @click="local">下载历史设计 JSON</button>

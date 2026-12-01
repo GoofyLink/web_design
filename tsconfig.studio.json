@@ -1,5 +1,9 @@
 {
   "extends": "./tsconfig.json",
-  "include": ["src/views/Studio/**/*.ts", "src/views/Studio/**/*.vue", "src/types/auto-imports.d.ts"],
+  "include": [
+    "src/views/Studio/**/*.ts",
+    "src/views/Studio/**/*.vue",
+    "src/types/auto-imports.d.ts"
+  ],
   "exclude": ["node_modules", "dist"]
 }

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { computed, ref, watch } from "vue";
-import { studioRequest, useStudioSession } from "../useStudioSession";
-import StudioDialog from "./StudioDialog.vue";
+import { computed, ref, watch } from 'vue';
+import { studioRequest, useStudioSession } from '../useStudioSession';
+import StudioDialog from './StudioDialog.vue';
 export interface Folder {
   id: string;
   name: string;
@@ -9,53 +9,53 @@ export interface Folder {
 }
 const props = defineProps<{ modelValue: string }>();
 const emit = defineEmits<{
-  "update:modelValue": [id: string];
+  'update:modelValue': [id: string];
   changed: [folders: Folder[]];
 }>();
 const { user } = useStudioSession();
 const folders = ref<Folder[]>([]),
   busy = ref(false),
-  error = ref(""),
+  error = ref(''),
   dialog = ref(false),
   editing = ref<Folder>(),
-  name = ref("");
+  name = ref('');
 const current = computed(() =>
-  folders.value.find((f) => f.id === props.modelValue)
+  folders.value.find((f) => f.id === props.modelValue),
 );
 let generation = 0;
 async function load() {
   const seq = ++generation;
-  error.value = "";
+  error.value = '';
   try {
-    const result = user.value ? await studioRequest<Folder[]>("/folders") : [];
+    const result = user.value ? await studioRequest<Folder[]>('/folders') : [];
     if (seq !== generation) return;
     folders.value = result;
-    emit("changed", result);
+    emit('changed', result);
     if (props.modelValue && !result.some((f) => f.id === props.modelValue))
-      emit("update:modelValue", "");
+      emit('update:modelValue', '');
   } catch (e) {
     if (seq === generation) error.value = (e as Error).message;
   }
 }
 function edit(folder?: Folder) {
   editing.value = folder;
-  name.value = folder?.name || "";
+  name.value = folder?.name || '';
   dialog.value = true;
 }
 async function save() {
   if (busy.value || !name.value.trim()) return;
   busy.value = true;
-  error.value = "";
+  error.value = '';
   try {
     await studioRequest(
-      "/folders" + (editing.value ? "/" + editing.value.id : ""),
+      '/folders' + (editing.value ? '/' + editing.value.id : ''),
       {
-        method: editing.value ? "PUT" : "POST",
+        method: editing.value ? 'PUT' : 'POST',
         body: JSON.stringify({
           name: name.value.trim(),
           version: editing.value?.version || 0,
         }),
-      }
+      },
     );
     dialog.value = false;
     await load();
@@ -67,14 +67,14 @@ async function save() {
 }
 async function remove() {
   const folder = current.value;
-  if (!folder || !confirm("删除这个文件夹？其中的作品会保留。")) return;
+  if (!folder || !confirm('删除这个文件夹？其中的作品会保留。')) return;
   busy.value = true;
   try {
-    await studioRequest("/folders/" + folder.id, {
-      method: "DELETE",
+    await studioRequest('/folders/' + folder.id, {
+      method: 'DELETE',
       body: JSON.stringify({ version: folder.version }),
     });
-    emit("update:modelValue", "");
+    emit('update:modelValue', '');
     await load();
   } catch (e) {
     error.value = (e as Error).message;

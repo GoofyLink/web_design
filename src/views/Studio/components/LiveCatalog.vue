@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { useTemplateCatalog } from "../useTemplateCatalog";
-import CatalogTemplateCard from "./CatalogTemplateCard.vue";
-import StudioDialog from "./StudioDialog.vue";
-import LoginPanel from "./LoginPanel.vue";
-import { NButton, NSelect, NSkeleton } from "naive-ui";
+import { useTemplateCatalog } from '../useTemplateCatalog';
+import CatalogTemplateCard from './CatalogTemplateCard.vue';
+import StudioDialog from './StudioDialog.vue';
+import LoginPanel from './LoginPanel.vue';
+import { NButton, NSelect, NSkeleton } from 'naive-ui';
 const props = defineProps<{ category: string; query: string }>();
 const {
   topics,
@@ -32,7 +32,7 @@ const {
   loggedIn,
   chooseTopic,
 } = useTemplateCatalog(props);
-const safeCover = (url: string) => (url?.startsWith("/api/v1/") ? url : "");
+const safeCover = (url: string) => (url?.startsWith('/api/v1/') ? url : '');
 </script>
 <template>
   <section class="live-topics">
@@ -67,8 +67,23 @@ const safeCover = (url: string) => (url?.startsWith("/api/v1/") ? url : "");
     </div>
     <div class="topic-image-strip">
       <button v-for="item in topics" :key="item.id" @click="chooseTopic(item)">
-        <div class="topic-collage" v-if="item.templates?.some(t => safeCover(t.cover))"><img v-for="template in item.templates.filter(t => safeCover(t.cover)).slice(0, 3)" :key="template.id" :src="safeCover(template.cover)" alt="" loading="lazy" /></div>
-        <div v-else class="topic-collage topic-no-cover"><span>精选图片模板</span></div>
+        <div
+          class="topic-collage"
+          v-if="item.templates?.some((t) => safeCover(t.cover))"
+        >
+          <img
+            v-for="template in item.templates
+              .filter((t) => safeCover(t.cover))
+              .slice(0, 3)"
+            :key="template.id"
+            :src="safeCover(template.cover)"
+            alt=""
+            loading="lazy"
+          />
+        </div>
+        <div v-else class="topic-collage topic-no-cover">
+          <span>精选图片模板</span>
+        </div>
         <strong>{{ item.title }}</strong
         ><span>{{ item.description }}</span
         ><small>查看专题 →</small>
@@ -81,28 +96,47 @@ const safeCover = (url: string) => (url?.startsWith("/api/v1/") ? url : "");
         <h2>
           {{
             topic?.title ||
-            (query ? `“${query}”的搜索结果` : "发现适合你的设计")
+            (query ? `“${query}”的搜索结果` : '发现适合你的设计')
           }}
         </h2>
         <p>
-          {{
-            topic?.description || "从一份喜欢的模板开始，创作属于你的图片。"
-          }}
+          {{ topic?.description || '从一份喜欢的模板开始，创作属于你的图片。' }}
         </p>
       </div>
       <button v-if="topic" @click="chooseTopic()">返回模板库</button>
     </div>
     <div v-if="!topic" class="live-filters">
       <label
-        >排序<NSelect v-model:value="sort" aria-label="模板排序" :options="[{label:'最新上架',value:'latest'},{label:'热门使用',value:'popular'}]" /></label
+        >排序<NSelect
+          v-model:value="sort"
+          aria-label="模板排序"
+          :options="[
+            { label: '最新上架', value: 'latest' },
+            { label: '热门使用', value: 'popular' },
+          ]" /></label
       ><label
-        >比例<NSelect v-model:value="ratio" aria-label="模板比例" :options="[{label:'全部比例',value:''},{label:'竖版',value:'portrait'},{label:'横版',value:'landscape'},{label:'正方形',value:'square'}]" /></label
+        >比例<NSelect
+          v-model:value="ratio"
+          aria-label="模板比例"
+          :options="[
+            { label: '全部比例', value: '' },
+            { label: '竖版', value: 'portrait' },
+            { label: '横版', value: 'landscape' },
+            { label: '正方形', value: 'square' },
+          ]" /></label
       ><span>{{ total }} 个模板</span>
     </div>
     <p v-if="error" role="alert" class="live-error">
       {{ error }} <button :disabled="busy" @click="load">重试</button>
     </p>
-    <div v-if="busy" class="catalog-skeletons" role="status" aria-label="正在加载模板"><NSkeleton v-for="n in 6" :key="n" height="280px" :sharp="false" /></div>
+    <div
+      v-if="busy"
+      class="catalog-skeletons"
+      role="status"
+      aria-label="正在加载模板"
+    >
+      <NSkeleton v-for="n in 6" :key="n" height="280px" :sharp="false" />
+    </div>
     <div v-else-if="items.length" class="live-template-grid">
       <CatalogTemplateCard
         v-for="item in items"
@@ -140,9 +174,14 @@ const safeCover = (url: string) => (url?.startsWith("/api/v1/") ? url : "");
       <div>
         <h3>{{ detail.title }}</h3>
         <p>{{ detail.width }} × {{ detail.height }} px</p>
-        <p>{{ detail.tags?.join(" / ") }}</p>
-        <NButton type="primary" :loading="acting" :disabled="acting" @click="useTemplate">
-          {{ acting ? "处理中…" : "使用此模板" }}
+        <p>{{ detail.tags?.join(' / ') }}</p>
+        <NButton
+          type="primary"
+          :loading="acting"
+          :disabled="acting"
+          @click="useTemplate"
+        >
+          {{ acting ? '处理中…' : '使用此模板' }}
         </NButton>
         <div class="live-favorite">
           <button :disabled="acting" @click="favorite(true)">收藏模板</button

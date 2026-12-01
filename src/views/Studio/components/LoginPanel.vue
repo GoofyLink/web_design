@@ -1,25 +1,25 @@
 <script setup lang="ts">
-import { ref } from "vue";
-import { NButton, NInput } from "naive-ui";
-import { useStudioSession } from "../useStudioSession";
-const emit = defineEmits<{ (e: "success"): void }>();
+import { ref } from 'vue';
+import { NButton, NInput } from 'naive-ui';
+import { useStudioSession } from '../useStudioSession';
+const emit = defineEmits<{ (e: 'success'): void }>();
 const session = useStudioSession();
 const busy = ref(false);
-const username = ref("");
-const password = ref("");
-const feedback = ref("");
+const username = ref('');
+const password = ref('');
+const feedback = ref('');
 async function submit() {
   if (busy.value) return;
   if (!username.value.trim() || !password.value) {
-    feedback.value = "请输入账号和密码";
+    feedback.value = '请输入账号和密码';
     return;
   }
   busy.value = true;
-  feedback.value = "";
+  feedback.value = '';
   try {
     await session.login(username.value.trim(), password.value);
-    password.value = "";
-    emit("success");
+    password.value = '';
+    emit('success');
   } catch (error) {
     feedback.value = (error as Error).message;
   } finally {
@@ -51,11 +51,17 @@ async function submit() {
           show-password-on="click"
           :input-props="{ required: true, 'aria-label': '密码' }"
           placeholder="请输入密码" /></label
-      ><NButton attr-type="submit" type="primary" block :loading="busy" :disabled="busy">
-        {{ busy ? "正在登录…" : "登录" }}
+      ><NButton
+        attr-type="submit"
+        type="primary"
+        block
+        :loading="busy"
+        :disabled="busy"
+      >
+        {{ busy ? '正在登录…' : '登录' }}
       </NButton>
       <p class="login-feedback" :role="feedback ? 'alert' : 'status'">
-        {{ feedback || "仅限公司内部账号，不开放自行注册。" }}
+        {{ feedback || '仅限公司内部账号，不开放自行注册。' }}
       </p>
     </form>
     <div class="login-bottom">

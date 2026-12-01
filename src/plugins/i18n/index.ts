@@ -8,7 +8,7 @@
  */
 
 import { createI18n } from 'vue-i18n';
-import { LANG } from '@/configs/key'
+import { LANG } from '@/configs/key';
 import { getLocal, setLocal } from '@/utils/local';
 import type { App } from 'vue';
 import type { I18n, I18nOptions } from 'vue-i18n';
@@ -20,23 +20,25 @@ const getLocalLang = () => {
   if (!localLang) {
     let defaultLang = navigator.language;
     if (defaultLang) {
-      const _lang = defaultLang.split('-')[0]
+      const _lang = defaultLang.split('-')[0];
       defaultLang = _lang;
       localLang = _lang;
-      setLocal(LANG, _lang)
+      setLocal(LANG, _lang);
     }
   }
   return localLang;
-}
+};
 
 const createI18nOptions = (): I18nOptions => {
   const locale = getLocalLang();
-  const modules: Record<string, any> = import.meta.glob('./lang/*', { eager: true })
-  const messages: Record<string, any> = {}
+  const modules: Record<string, any> = import.meta.glob('./lang/*', {
+    eager: true,
+  });
+  const messages: Record<string, any> = {};
   Object.keys(modules).forEach((i: any) => {
-    const key = i.replace('./lang/', '').split('.')[0]
-    messages[key] = modules[i].default
-  })
+    const key = i.replace('./lang/', '').split('.')[0];
+    messages[key] = modules[i].default;
+  });
   return {
     legacy: false,
     locale,
@@ -47,7 +49,7 @@ const createI18nOptions = (): I18nOptions => {
     missingWarn: false,
     silentFallbackWarn: false,
   };
-}
+};
 
 const setI18nLanguage = (locale: string) => {
   if (i18n?.mode === 'legacy') {
@@ -56,27 +58,25 @@ const setI18nLanguage = (locale: string) => {
     (i18n?.global.locale as any).value = locale;
   }
   setLocal(LANG, locale);
-}
+};
 
 export const changeLocale = async (locale: string) => {
   const globalI18n = i18n?.global;
-  if(!globalI18n) return
+  if (!globalI18n) return;
   const currentLocale = globalI18n.locale;
   if (currentLocale === locale) return;
   setI18nLanguage(locale);
   return locale;
-}
+};
 
 export const setupI18n = async (app: App) => {
   const options = createI18nOptions();
-  console.log(options)
+  console.log(options);
   i18n = createI18n(options) as I18n;
   app.use(i18n);
-}
+};
 
 export const i18nObj = () => {
-  const localeData = createI18nOptions()
-  return createI18n(localeData)
-} 
-
-  
+  const localeData = createI18nOptions();
+  return createI18n(localeData);
+};

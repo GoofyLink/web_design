@@ -1,41 +1,41 @@
 <script setup lang="ts">
-import { onBeforeUnmount, ref } from "vue";
-import { onBeforeRouteLeave, onBeforeRouteUpdate, useRouter } from "vue-router";
+import { onBeforeUnmount, ref } from 'vue';
+import { onBeforeRouteLeave, onBeforeRouteUpdate, useRouter } from 'vue-router';
 import {
   createDesign,
   imageContent,
   type DesignContent,
-} from "../designDocument";
-import { useStudioSession } from "../useStudioSession";
-import { decodeImage } from "../toolImages";
-import StudioDialog from "./StudioDialog.vue";
-import LoginPanel from "./LoginPanel.vue";
-import StudioIcon from "./StudioIcon.vue";
-import { NButton } from "naive-ui";
-const props = defineProps<{ mode: "edit" | "crop" }>();
+} from '../designDocument';
+import { useStudioSession } from '../useStudioSession';
+import { decodeImage } from '../toolImages';
+import StudioDialog from './StudioDialog.vue';
+import LoginPanel from './LoginPanel.vue';
+import StudioIcon from './StudioIcon.vue';
+import { NButton } from 'naive-ui';
+const props = defineProps<{ mode: 'edit' | 'crop' }>();
 const router = useRouter(),
   session = useStudioSession();
 const file = ref<File>(),
-  preview = ref(""),
-  error = ref(""),
+  preview = ref(''),
+  error = ref(''),
   busy = ref(false),
   login = ref(false);
 const dragging = ref(false),
   fileInput = ref<HTMLInputElement>();
-const dimensions = ref("");
+const dimensions = ref('');
 let content: DesignContent | undefined,
   key = crypto.randomUUID(),
-  destination = "";
+  destination = '';
 async function choose(event: Event) {
   const input = event.target as HTMLInputElement,
     selected = input.files?.[0];
-  input.value = "";
+  input.value = '';
   if (selected) await selectFile(selected);
 }
 async function selectFile(selected: File) {
   if (busy.value) return;
   busy.value = true;
-  error.value = "";
+  error.value = '';
   try {
     const bitmap = await decodeImage(selected);
     dimensions.value = `${bitmap.width} × ${bitmap.height} px`;
@@ -45,7 +45,7 @@ async function selectFile(selected: File) {
     file.value = selected;
     content = undefined;
     key = crypto.randomUUID();
-    destination = "";
+    destination = '';
   } catch (e) {
     error.value = (e as Error).message;
   } finally {
@@ -57,7 +57,7 @@ function drop(event: DragEvent) {
   if (busy.value) return;
   const files = event.dataTransfer?.files;
   if (files?.length !== 1) {
-    error.value = "请一次拖入一张图片";
+    error.value = '请一次拖入一张图片';
     return;
   }
   void selectFile(files[0]);
@@ -65,7 +65,7 @@ function drop(event: DragEvent) {
 async function open() {
   if (!file.value || busy.value) return;
   busy.value = true;
-  error.value = "";
+  error.value = '';
   try {
     await session.init();
     if (!session.user.value) {
@@ -74,17 +74,18 @@ async function open() {
     }
     if (!destination) {
       content ||= await imageContent(file.value);
+      content.document.editorMode = 'photo';
       destination = (
         await createDesign(
-          file.value.name.replace(/\.[^.]+$/, "").slice(0, 100),
+          file.value.name.replace(/\.[^.]+$/, '').slice(0, 100),
           content,
-          key
+          key,
         )
       ).id;
     }
     await router.push({
-      path: "/design/" + destination,
-      query: props.mode === "crop" ? { tool: "crop" } : {},
+      path: '/photo/' + destination,
+      query: props.mode === 'crop' ? { tool: 'crop' } : {},
     });
   } catch (e) {
     error.value = (e as Error).message;
@@ -116,8 +117,8 @@ onBeforeUnmount(() => URL.revokeObjectURL(preview.value));
           ><StudioIcon name="plus" :size="16"
         /></span>
       </div>
-      <h2>{{ file?.name || "把图片拖到这里" }}</h2>
-      <p>{{ file ? dimensions : "或从电脑中选择一张图片，开始你的创作" }}</p>
+      <h2>{{ file?.name || '把图片拖到这里' }}</h2>
+      <p>{{ file ? dimensions : '或从电脑中选择一张图片，开始你的创作' }}</p>
       <NButton
         type="primary"
         attr-type="button"
@@ -126,7 +127,7 @@ onBeforeUnmount(() => URL.revokeObjectURL(preview.value));
         @click="fileInput?.click()"
       >
         <StudioIcon name="upload" :size="18" />{{
-          file ? "更换图片" : "选择图片"
+          file ? '更换图片' : '选择图片'
         }}
       </NButton>
       <input
@@ -140,23 +141,30 @@ onBeforeUnmount(() => URL.revokeObjectURL(preview.value));
       <small class="upload-formats"
         >支持 PNG、JPG、WebP，最大 20 MB / 4000 万像素</small
       >
-      <RouterLink class="psd-import-link" to="/tools/create?import=psd">导入 Photoshop PSD 文件</RouterLink>
+      <RouterLink class="psd-import-link" to="/tools/create?import=psd"
+        >导入 Photoshop PSD 文件</RouterLink
+      >
     </div>
     <div class="upload-footer">
       <span
         ><StudioIcon name="layers" :size="18" />{{
           file
-            ? "图片已就绪，可进入编辑器继续处理"
-            : "选择图片后，可编辑文字、图片和图层"
+            ? '图片已就绪，可进入编辑器继续处理'
+            : '选择图片后，可编辑文字、图片和图层'
         }}</span
       >
-      <NButton type="primary" :loading="busy" :disabled="!file || busy" @click="open">
+      <NButton
+        type="primary"
+        :loading="busy"
+        :disabled="!file || busy"
+        @click="open"
+      >
         {{
           busy
-            ? "正在打开…"
-            : mode === "crop"
-            ? "进入裁剪编辑器"
-            : "进入图片编辑器"
+            ? '正在打开…'
+            : mode === 'crop'
+            ? '进入裁剪编辑器'
+            : '进入图片编辑器'
         }}
       </NButton>
     </div>

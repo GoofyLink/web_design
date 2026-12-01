@@ -12,8 +12,8 @@
           <i class="iconfont icon-gpt" />
         </el-col>
         <el-col :span="20" class="code-text">
-          <div class="font-middle">{{ $t("gpt.gptTitle") }}</div>
-          <div class="font-little">{{ $t("gpt.gptIntro") }}</div>
+          <div class="font-middle">{{ $t('gpt.gptTitle') }}</div>
+          <div class="font-little">{{ $t('gpt.gptIntro') }}</div>
         </el-col>
       </el-row>
     </el-row>
@@ -23,18 +23,18 @@
           <i class="iconfont icon-gpt" />
         </el-col>
         <el-col :span="20" class="code-text">
-          <div class="font-middle">{{ $t("gpt.openGPTTitle") }}</div>
-          <div class="font-little">{{ $t("gpt.openGPTIntro") }}</div>
+          <div class="font-middle">{{ $t('gpt.openGPTTitle') }}</div>
+          <div class="font-little">{{ $t('gpt.openGPTIntro') }}</div>
         </el-col>
       </el-row>
     </el-row>
-    <OpenGpt :visible="openGPTVisible" @close="openGPTVisible = false"  />
+    <OpenGpt :visible="openGPTVisible" @close="openGPTVisible = false" />
   </div>
 </template>
 
 <script lang="ts" setup>
-import { ref } from "vue";
-import { Search } from "@element-plus/icons-vue";
+import { ref } from 'vue';
+import { Search } from '@element-plus/icons-vue';
 
 import {
   encodeData,
@@ -51,15 +51,15 @@ import {
   rendererFuncA,
   rendererFuncB,
   CodeOption,
-} from "beautify-qrcode";
+} from 'beautify-qrcode';
 
-import { QRCodeType } from "@/types/canvas";
-import JsBarCode from "jsbarcode";
-import useHandleCreate from "@/hooks/useHandleCreate";
-import useI18n from "@/hooks/useI18n";
-import { debounce } from "lodash-es";
-import { ElMessageBox  } from 'element-plus'
-import type { Action } from 'element-plus'
+import { QRCodeType } from '@/types/canvas';
+import JsBarCode from 'jsbarcode';
+import useHandleCreate from '@/hooks/useHandleCreate';
+import useI18n from '@/hooks/useI18n';
+import { debounce } from 'lodash-es';
+import { ElMessageBox } from 'element-plus';
+import type { Action } from 'element-plus';
 
 const { t } = useI18n();
 const { createQRCodeElement, createBarCodeElement } = useHandleCreate();
@@ -68,7 +68,7 @@ const codeSpace = ref<boolean>(true);
 const codeError = ref<number>(0);
 const dialogVisible = ref(false);
 const ImageFillColorVisible = ref(false);
-const openGPTVisible = ref(false)
+const openGPTVisible = ref(false);
 const generateQRCodeMap = {
   A1: rendererRect,
   A2: rendererRound,
@@ -98,18 +98,18 @@ const getEncodeData = (width = 118, height = 118) => {
 
 const createBarElement = () => {
   const codeOption: JsBarCode.BaseOptions = {
-    format: "pharmacode",
-    lineColor: "#0aa",
+    format: 'pharmacode',
+    lineColor: '#0aa',
     width: 4,
     height: 40,
     displayValue: false,
   };
-  JsBarCode("#barcode", "1234", codeOption);
-  const barcode = document.getElementById("barcode");
+  JsBarCode('#barcode', '1234', codeOption);
+  const barcode = document.getElementById('barcode');
   if (!barcode) return;
   const s = new XMLSerializer().serializeToString(barcode);
   const src = `data:image/svg+xml;base64,` + btoa(s);
-  createBarCodeElement(src, "1234", codeOption);
+  createBarCodeElement(src, '1234', codeOption);
 };
 
 const createQRElement = (style: QRCodeType) => {
@@ -139,17 +139,17 @@ const openImageFillColor = () => {
 const closeImageFillColor = () => {
   ImageFillColorVisible.value = false;
 };
-const openUseGPT = debounce(function() {
+const openUseGPT = debounce(function () {
   ElMessageBox.alert('功能开发中，敬请期待', '提示', {
     confirmButtonText: '我知道了',
     callback: (action: Action) => {
-      console.log(action)
+      console.log(action);
     },
-  })
-}, 250)
-const openGPTServer = debounce(function() {
-  openGPTVisible.value = true
-}, 250)
+  });
+}, 250);
+const openGPTServer = debounce(function () {
+  openGPTVisible.value = true;
+}, 250);
 </script>
 
 <style lang="scss" scoped>

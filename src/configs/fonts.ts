@@ -1,4 +1,4 @@
-import { SystemFont } from "@/types/common"
+import { SystemFont } from '@/types/common';
 
 export const SYS_FONTS: SystemFont[] = [
   { label: 'Arial', value: 'Arial' },
@@ -29,7 +29,7 @@ export const SYS_FONTS: SystemFont[] = [
   { label: '华文细黑', value: 'STXihei' },
   { label: '幼圆', value: 'YouYuan' },
   { label: '隶书', value: 'LiSu' },
-]
+];
 
 export const WEB_FONTS = [
   { label: '仓耳小丸子', value: '仓耳小丸子' },
@@ -44,4 +44,4 @@ export const WEB_FONTS = [
   { label: '锐字真言体', value: '锐字真言体' },
   { label: '得意黑', value: '得意黑' },
   { label: 'xuminY', value: 'xuminY' },
-]
+];

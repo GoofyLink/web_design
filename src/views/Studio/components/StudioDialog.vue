@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
-import StudioIcon from "./StudioIcon.vue";
+import { onMounted, ref } from 'vue';
+import StudioIcon from './StudioIcon.vue';
 defineProps<{ title: string; wide?: boolean }>();
-const emit = defineEmits<{ (e: "close"): void }>();
+const emit = defineEmits<{ (e: 'close'): void }>();
 const dialog = ref<HTMLDialogElement>();
 onMounted(() => dialog.value?.showModal());
 </script>

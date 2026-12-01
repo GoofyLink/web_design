@@ -14,7 +14,7 @@
           </el-col>
           <el-col :span="7" class="col-name">
             <el-button text @click="showTotal(item.type)"
-              >{{ $t("message.all") }}<IconRight
+              >{{ $t('message.all') }}<IconRight
             /></el-button>
           </el-col>
         </el-row>
@@ -33,11 +33,7 @@
             v-for="(img, index) in item.category"
             :key="index"
           >
-            <img
-              :src="img.preview"
-              :alt="img.tags"
-              @click="createImage(img)"
-            />
+            <img :src="img.preview" :alt="img.tags" @click="createImage(img)" />
           </div>
         </el-row>
       </div>
@@ -67,26 +63,22 @@
             justifyContent: index % 2 === 0 ? 'flex-start' : 'flex-end',
           }"
         >
-          <img
-            :src="img.preview"
-            :alt="img.tags"
-            @click="createImage(img)"
-          />
+          <img :src="img.preview" :alt="img.tags" @click="createImage(img)" />
         </div>
       </el-row>
     </div>
-    <el-row class="image-bottom">{{ $t("message.endOfContent") }}</el-row>
+    <el-row class="image-bottom">{{ $t('message.endOfContent') }}</el-row>
   </div>
 </template>
 
 <script lang="ts" setup>
-import { onMounted, ref, computed } from "vue";
-import { debounce, throttle } from "lodash-es";
-import { getImageCategory, getImagePages } from "@/api/static/image";
-import { ImageHit } from "@/api/static/types";
-import { useMainStore } from "@/store";
-import { storeToRefs } from "pinia";
-import useHandleCreate from "@/hooks/useHandleCreate";
+import { onMounted, ref, computed } from 'vue';
+import { debounce, throttle } from 'lodash-es';
+import { getImageCategory, getImagePages } from '@/api/static/image';
+import { ImageHit } from '@/api/static/types';
+import { useMainStore } from '@/store';
+import { storeToRefs } from 'pinia';
+import useHandleCreate from '@/hooks/useHandleCreate';
 const mainStore = useMainStore();
 const { imageCategoryType, imageCategoryData } = storeToRefs(mainStore);
 const { createImageElement } = useHandleCreate();
@@ -94,7 +86,7 @@ const { createImageElement } = useHandleCreate();
 const categoryRef = ref<HTMLDivElement>();
 const totalRef = ref<HTMLDivElement>();
 const categoryTop = ref(0);
-const typeRef = ref("all");
+const typeRef = ref('all');
 const categoryData = computed(() => {
   return imageCategoryData.value.filter((ele) => ele.type === typeRef.value)[0];
 });
@@ -108,7 +100,7 @@ const getImageCategoryData = throttle(
     }
   },
   100,
-  { leading: true, trailing: false }
+  { leading: true, trailing: false },
 );
 
 const getImagePageData = throttle(
@@ -121,7 +113,7 @@ const getImagePageData = throttle(
     }
   },
   100,
-  { leading: true, trailing: false }
+  { leading: true, trailing: false },
 );
 
 const getContainScroll = () => {
@@ -181,9 +173,9 @@ const showTotal = async (type: string) => {
 };
 
 const hideTotal = () => {
-  typeRef.value = "all";
+  typeRef.value = 'all';
   if (!categoryRef.value) return;
-  categoryRef.value.scrollTo({ top: categoryTop.value, behavior: "smooth" });
+  categoryRef.value.scrollTo({ top: categoryTop.value, behavior: 'smooth' });
 };
 
 const createImage = (item: ImageHit) => {

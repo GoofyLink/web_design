@@ -1,11 +1,11 @@
 <template>
-  <div 
+  <div
     class="mask"
     @contextmenu.prevent="removeContextmenu()"
     @mousedown="removeContextmenu()"
   ></div>
 
-  <div 
+  <div
     class="contextmenu"
     :style="{
       left: style.left + 'px',
@@ -13,18 +13,15 @@
     }"
     @contextmenu.prevent
   >
-    <MenuContent 
-      :menus="menus"
-      :handleClickMenuItem="handleClickMenuItem" 
-    />
+    <MenuContent :menus="menus" :handleClickMenuItem="handleClickMenuItem" />
   </div>
 </template>
 
 <script lang="ts" setup>
-import { computed, PropType } from 'vue'
-import { ContextMenu, Axis } from './types'
+import { computed, PropType } from 'vue';
+import { ContextMenu, Axis } from './types';
 
-import MenuContent from './MenuContent.vue'
+import MenuContent from './MenuContent.vue';
 
 const props = defineProps({
   axis: {
@@ -43,36 +40,39 @@ const props = defineProps({
     type: Function,
     required: true,
   },
-})
+});
 
 const style = computed(() => {
-  const MENU_WIDTH = 170
-  const MENU_HEIGHT = 30
-  const DIVIDER_HEIGHT = 11
-  const PADDING = 5
+  const MENU_WIDTH = 170;
+  const MENU_HEIGHT = 30;
+  const DIVIDER_HEIGHT = 11;
+  const PADDING = 5;
 
-  const { x, y } = props.axis
-  const menuCount = props.menus.filter(menu => !(menu.divider || menu.hide)).length
-  const dividerCount = props.menus.filter(menu => menu.divider).length
+  const { x, y } = props.axis;
+  const menuCount = props.menus.filter(
+    (menu) => !(menu.divider || menu.hide),
+  ).length;
+  const dividerCount = props.menus.filter((menu) => menu.divider).length;
 
-  const menuWidth = MENU_WIDTH
-  const menuHeight = menuCount * MENU_HEIGHT + dividerCount * DIVIDER_HEIGHT + PADDING * 2
+  const menuWidth = MENU_WIDTH;
+  const menuHeight =
+    menuCount * MENU_HEIGHT + dividerCount * DIVIDER_HEIGHT + PADDING * 2;
 
-  const screenWidth = document.body.clientWidth
-  const screenHeight = document.body.clientHeight
+  const screenWidth = document.body.clientWidth;
+  const screenHeight = document.body.clientHeight;
 
   return {
     left: screenWidth <= x + menuWidth ? x - menuWidth : x,
     top: screenHeight <= y + menuHeight ? y - menuHeight : y,
-  }
-})
+  };
+});
 
 const handleClickMenuItem = (item: ContextmenuItem) => {
-  if (item.disable) return
-  if (item.children && !item.handler) return
-  if (item.handler) item.handler(props.el)
-  props.removeContextmenu()
-}
+  if (item.disable) return;
+  if (item.children && !item.handler) return;
+  if (item.handler) item.handler(props.el);
+  props.removeContextmenu();
+};
 </script>
 
 <style lang="scss">

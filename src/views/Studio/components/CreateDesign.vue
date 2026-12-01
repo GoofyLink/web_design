@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { useCreateDesign } from "../useCreateDesign";
-import StudioIcon from "./StudioIcon.vue";
+import { useCreateDesign } from '../useCreateDesign';
+import StudioIcon from './StudioIcon.vue';
 const emit = defineEmits<{ login: [] }>();
 const {
   tab,
@@ -23,9 +23,9 @@ const {
   loadPresets,
 } = useCreateDesign();
 const entries = [
-  { id: "blank" as const, label: "新增画布", icon: "plus" },
-  { id: "image" as const, label: "导入图片", icon: "image" },
-  { id: "local" as const, label: "打开本地", icon: "folder" },
+  { id: 'blank' as const, label: 'AI画布', icon: 'plus' },
+  { id: 'image' as const, label: '导入图片', icon: 'image' },
+  { id: 'local' as const, label: '打开本地', icon: 'folder' },
 ];
 </script>
 <template>
@@ -82,7 +82,7 @@ const entries = [
                 :disabled="busy" /></label
             ><span>px</span
             ><button class="studio-primary" :disabled="busy">
-              {{ busy ? "创建中…" : "创建" }}
+              {{ busy ? '创建中…' : '创建' }}
             </button>
           </div>
         </form>
@@ -124,40 +124,50 @@ const entries = [
         </p>
       </template>
       <template v-else
-        ><h4>{{ tab === "image" ? "从一张图片开始" : "继续本地的设计" }}</h4>
+        ><h4>{{ tab === 'image' ? '从一张图片开始' : '继续本地的设计' }}</h4>
         <p class="creation-muted">
           {{
-            tab === "image"
-              ? "上传图片或 PSD 后，将按文件尺寸创建画布。"
-              : "选择 PSD 或本站导出的设计 JSON，将另存为一份新作品。"
+            tab === 'image'
+              ? '上传图片或 PSD 后，将按文件尺寸创建画布。'
+              : '选择 PSD 或本站导出的设计 JSON，将另存为一份新作品。'
           }}
         </p>
         <label class="creation-upload"
           ><StudioIcon
             :name="tab === 'image' ? 'image' : 'folder'"
-            :size="40" /><strong>{{ file?.name || "点击选择文件" }}</strong
+            :size="40" /><strong>{{ file?.name || '点击选择文件' }}</strong
           ><span>{{
-            tab === "image"
-              ? "PNG / JPG / WebP 最大 20 MB · PSD 最大 50 MB"
-              : "PSD 最大 50 MB · 设计 JSON 最大 5 MB"
+            tab === 'image'
+              ? 'PNG / JPG / WebP 最大 20 MB · PSD 最大 50 MB'
+              : 'PSD 最大 50 MB · 设计 JSON 最大 5 MB'
           }}</span
           ><input
             :key="tab"
             type="file"
             :accept="
-              tab === 'image' ? 'image/png,image/jpeg,image/webp,.psd' : '.json,.psd'
+              tab === 'image'
+                ? 'image/png,image/jpeg,image/webp,.psd'
+                : '.json,.psd'
             "
             :disabled="busy"
             @change="selectFile"
         /></label>
         <div v-if="isPsd" class="psd-import-options">
-          <label>PSD 导入方式
-            <select v-model="psdMode" :disabled="busy" aria-label="PSD 导入方式">
+          <label
+            >PSD 导入方式
+            <select
+              v-model="psdMode"
+              :disabled="busy"
+              aria-label="PSD 导入方式"
+            >
               <option value="layers">保留图层，可分别编辑</option>
               <option value="composite">合成图片，保留整体外观</option>
             </select>
           </label>
-          <p class="creation-muted">支持 RGB、8 位 PSD，最多 100 个图层。文字、形状和智能对象按图片图层导入；分组展开，保留名称、位置、透明度和显隐。复杂蒙版、效果或混合模式请选择合成图片。</p>
+          <p class="creation-muted">
+            支持 RGB、8 位 PSD，最多 100
+            个图层。文字、形状和智能对象按图片图层导入；分组展开，保留名称、位置、透明度和显隐。复杂蒙版、效果或混合模式请选择合成图片。
+          </p>
         </div>
         <p v-else-if="tab === 'local'" class="creation-muted">
           JSON 文件引用的图片和字体需仍在当前账号可访问的素材库中。
@@ -167,7 +177,13 @@ const entries = [
           :disabled="busy || !file"
           @click="submit"
         >
-          {{ busy ? (progress || "正在创建…") : tab === "image" ? "导入并创建" : "打开设计" }}
+          {{
+            busy
+              ? progress || '正在创建…'
+              : tab === 'image'
+              ? '导入并创建'
+              : '打开设计'
+          }}
         </button></template
       >
       <p v-if="error" class="creation-error" role="alert">
@@ -180,9 +196,19 @@ const entries = [
   </div>
 </template>
 <style scoped>
-.psd-import-options { margin: 16px 0; }
-.psd-import-options label { display: grid; gap: 8px; }
-.psd-import-options select { padding: 10px; border: 1px solid #dce2ed; border-radius: 8px; background: #fff; }
+.psd-import-options {
+  margin: 16px 0;
+}
+.psd-import-options label {
+  display: grid;
+  gap: 8px;
+}
+.psd-import-options select {
+  padding: 10px;
+  border: 1px solid #dce2ed;
+  border-radius: 8px;
+  background: #fff;
+}
 .creation-layout {
   display: grid;
   grid-template-columns: 200px minmax(0, 1fr);

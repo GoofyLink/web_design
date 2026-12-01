@@ -1,7 +1,6 @@
 import type { TRadian } from 'fabric';
 import { halfPI } from '../../constants';
 
-
 export const cos = (angle: TRadian): number => {
   if (angle === 0) {
     return 1;

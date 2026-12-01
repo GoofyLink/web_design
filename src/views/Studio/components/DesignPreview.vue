@@ -1,28 +1,28 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from "vue";
-import { StaticCanvas } from "fabric";
-import type { DesignContent } from "../designDocument";
-import { loadDesignFont } from "../designFonts";
-import { studioRequest } from "../useStudioSession";
+import { onBeforeUnmount, onMounted, ref } from 'vue';
+import { StaticCanvas } from 'fabric';
+import type { DesignContent } from '../designDocument';
+import { loadDesignFont } from '../designFonts';
+import { studioRequest } from '../useStudioSession';
 const props = defineProps<{ content: DesignContent }>();
 const element = ref<HTMLCanvasElement>(),
-  error = ref(""),
+  error = ref(''),
   loading = ref(true);
 let canvas: StaticCanvas | undefined,
   disposed = false;
 const urls: string[] = [];
 async function hydrate(node: any): Promise<void> {
-  if (!node || typeof node !== "object") return;
+  if (!node || typeof node !== 'object') return;
   if (node.fontAssetId)
     node.fontFamily = await loadDesignFont(node.fontAssetId);
-  if (String(node.type).toLowerCase() === "image") {
+  if (String(node.type).toLowerCase() === 'image') {
     const data = await studioRequest<{ url: string }>(
       `/assets/${node.assetId}/access-url`,
-      { method: "POST" }
+      { method: 'POST' },
     );
-    if (!data.url.startsWith("/api/v1/")) throw new Error("素材地址无效");
+    if (!data.url.startsWith('/api/v1/')) throw new Error('素材地址无效');
     const response = await fetch(data.url);
-    if (!response.ok) throw new Error("预览素材读取失败");
+    if (!response.ok) throw new Error('预览素材读取失败');
     const blob = await response.blob();
     if (disposed) return;
     node.src = URL.createObjectURL(blob);
@@ -30,8 +30,8 @@ async function hydrate(node: any): Promise<void> {
   }
   await Promise.all(
     Object.values(node)
-      .filter((v) => typeof v === "object")
-      .map(hydrate)
+      .filter((v) => typeof v === 'object')
+      .map(hydrate),
   );
 }
 onMounted(async () => {
@@ -42,7 +42,7 @@ onMounted(async () => {
     const scale = Math.min(
       1,
       640 / props.content.width,
-      400 / props.content.height
+      400 / props.content.height,
     );
     canvas = new StaticCanvas(element.value, {
       width: props.content.width * scale,

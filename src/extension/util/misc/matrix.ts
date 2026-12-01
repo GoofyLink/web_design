@@ -1,6 +1,6 @@
-import { TMat2D, Point, TDegree, XY } from "fabric"; 
+import { TMat2D, Point, TDegree, XY } from 'fabric';
 import { degreesToRadians, radiansToDegrees } from './radiansDegreesConversion';
-import { iMatrix } from '../../constants'
+import { iMatrix } from '../../constants';
 import { cos } from './cos';
 import { sin } from './sin';
 
@@ -42,7 +42,7 @@ export const invertTransform = (t: TMat2D): TMat2D => {
 export const multiplyTransformMatrices = (
   a: TMat2D,
   b: TMat2D,
-  is2x2?: boolean
+  is2x2?: boolean,
 ): TMat2D =>
   [
     a[0] * b[0] + a[2] * b[1],
@@ -72,7 +72,7 @@ export const qrDecompose = (a: TMat2D): TQrDecomposeOut => {
 
 export function createRotateMatrix(
   { angle = 0 }: TRotateMatrixArgs = {},
-  { x = 0, y = 0 }: Partial<XY> = {}
+  { x = 0, y = 0 }: Partial<XY> = {},
 ): TMat2D {
   const angleRadiant = degreesToRadians(angle),
     cosValue = cos(angleRadiant),
@@ -96,7 +96,8 @@ export const createScaleMatrix = (x: number, y: number = x): TMat2D => [
   0,
 ];
 
-export const angleToSkew = (angle: TDegree) => Math.tan(degreesToRadians(angle));
+export const angleToSkew = (angle: TDegree) =>
+  Math.tan(degreesToRadians(angle));
 
 export const createSkewXMatrix = (skewValue: TDegree): TMat2D => [
   1,
@@ -127,10 +128,10 @@ export const createTranslateMatrix = (x: number, y = 0): TMat2D => [
 
 export const multiplyTransformMatrixArray = (
   matrices: (TMat2D | undefined | null | false)[],
-  is2x2?: boolean
+  is2x2?: boolean,
 ) =>
   matrices.reduceRight(
     (product: TMat2D, curr) =>
       curr ? multiplyTransformMatrices(curr, product, is2x2) : product,
-    iMatrix
+    iMatrix,
   );

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { computed } from "vue";
-import { NButton, NSlider, NSelect, NSpin } from "naive-ui";
-import { usePortraitCutout } from "../usePortraitCutout";
+import { computed } from 'vue';
+import { NButton, NSlider, NSelect, NSpin } from 'naive-ui';
+import { usePortraitCutout } from '../usePortraitCutout';
 const {
   canvas,
   loaded,
@@ -32,25 +32,25 @@ const {
 } = usePortraitCutout();
 const locked = computed(() => busy.value || drawing.value);
 const backgrounds = [
-  { name: "透明", value: "transparent" },
-  { name: "白色", value: "#ffffff" },
-  { name: "灰色", value: "#64748b" },
-  { name: "蓝色", value: "#438edb" },
-  { name: "红色", value: "#d74949" },
+  { name: '透明', value: 'transparent' },
+  { name: '白色', value: '#ffffff' },
+  { name: '灰色', value: '#64748b' },
+  { name: '蓝色', value: '#438edb' },
+  { name: '红色', value: '#d74949' },
 ];
 const zoomOptions = [50, 75, 100, 150, 200, 300, 400].map((value) => ({
-  label: value === 100 ? "适应画布" : `${value}%`,
+  label: value === 100 ? '适应画布' : `${value}%`,
   value,
 }));
 const previewWidth = computed(() =>
   loaded.value && canvas.value
     ? (Math.min(
         680,
-        Math.max(180, (canvas.value.width / canvas.value.height) * 520)
+        Math.max(180, (canvas.value.width / canvas.value.height) * 520),
       ) *
         zoom.value) /
       100
-    : 680
+    : 680,
 );
 </script>
 <template>
@@ -60,7 +60,7 @@ const previewWidth = computed(() =>
         <h2>保留人物，换个背景</h2>
         <p>自动识别人像，再用笔刷修整细节。</p>
         <label class="cutout-upload" :class="{ disabled: locked }"
-          ><span>{{ loaded ? "更换图片" : "选择人像图片" }}</span
+          ><span>{{ loaded ? '更换图片' : '选择人像图片' }}</span
           ><input
             type="file"
             accept="image/png,image/jpeg,image/webp"
@@ -75,7 +75,7 @@ const previewWidth = computed(() =>
           :loading="busy"
           :disabled="!loaded || locked"
           @click="automatic"
-          >{{ busy ? "正在处理…" : "自动抠人像" }}</NButton
+          >{{ busy ? '正在处理…' : '自动抠人像' }}</NButton
         >
         <p class="cutout-note">
           在本机识别，不上传图片。适合主体清晰的人像；复杂发丝可用下方工具修整。
@@ -202,7 +202,7 @@ const previewWidth = computed(() =>
             :type="view === 'original' ? 'primary' : 'default'"
             :disabled="!loaded || locked"
             @click="view = view === 'result' ? 'original' : 'result'"
-            >{{ view === "original" ? "返回抠图" : "查看原图" }}</NButton
+            >{{ view === 'original' ? '返回抠图' : '查看原图' }}</NButton
           ><NSelect
             v-model:value="zoom"
             :options="zoomOptions"
@@ -272,14 +272,14 @@ const previewWidth = computed(() =>
       </div>
       <div class="cutout-footer">
         <span :title="name">{{
-          loaded ? `${name} · ${dimensions}` : "支持透明背景与纯色换底"
+          loaded ? `${name} · ${dimensions}` : '支持透明背景与纯色换底'
         }}</span
         ><span>{{
-          loaded ? "滚动画布可查看放大区域" : "图片仅在本机处理"
+          loaded ? '滚动画布可查看放大区域' : '图片仅在本机处理'
         }}</span>
       </div>
       <p role="status" class="cutout-status">
-        {{ status || "上传后可自动抠图，也可直接使用擦除与恢复笔刷。" }}
+        {{ status || '上传后可自动抠图，也可直接使用擦除与恢复笔刷。' }}
       </p>
       <p v-if="error" role="alert" class="cutout-error">{{ error }}</p>
     </section>

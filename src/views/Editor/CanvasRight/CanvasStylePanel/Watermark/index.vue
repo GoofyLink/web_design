@@ -2,16 +2,24 @@
   <el-row>
     <div>
       <div class="title">
-        <b>{{ t("waterMark.text") }}</b>
+        <b>{{ t('waterMark.text') }}</b>
       </div>
       <el-row class="mt-[10px]">
-        <el-col :span="5" class="flex items-center">{{ t('waterMark.setting.name') }}</el-col>
+        <el-col :span="5" class="flex items-center">{{
+          t('waterMark.setting.name')
+        }}</el-col>
         <!-- <span class="mr-10px"></span> -->
         <el-col :span="19">
-          <el-input class="w-320" v-model="waterMarkState.text" maxlength="15" show-word-limit type="textarea" autosize/>
+          <el-input
+            class="w-320"
+            v-model="waterMarkState.text"
+            maxlength="15"
+            show-word-limit
+            type="textarea"
+            autosize
+          />
         </el-col>
-        
-      </el-row >
+      </el-row>
       <!-- <div class="setting-item font-selector">
         <span class="mr-10px">选择字体</span>
         <Select class="w-320" v-model="waterMarkState.fontFamily" @on-change="changeFontFamily">
@@ -25,13 +33,22 @@
         </Select>
       </div> -->
       <el-row class="mt-[10px]">
-        <el-col :span="5" class="flex items-center">{{ t('waterMark.setting.size') }}</el-col>
+        <el-col :span="5" class="flex items-center">{{
+          t('waterMark.setting.size')
+        }}</el-col>
         <el-col :span="19">
-          <el-slider class="w-11/12" v-model="waterMarkState.size" :min="18" :max="48"></el-slider>
+          <el-slider
+            class="w-11/12"
+            v-model="waterMarkState.size"
+            :min="18"
+            :max="48"
+          ></el-slider>
         </el-col>
       </el-row>
       <el-row class="mt-[10px]">
-        <el-col :span="5" class="flex items-center">{{ t('waterMark.setting.position.label') }}</el-col>
+        <el-col :span="5" class="flex items-center">{{
+          t('waterMark.setting.position.label')
+        }}</el-col>
         <el-col :span="19">
           <el-radio-group v-model="waterMarkState.position" class="w-full">
             <el-radio-button value="lt" class="w-1/5">
@@ -68,8 +85,12 @@
       </div>
       <div class="mt-[10px]">
         <el-button-group class="w-full">
-          <el-button @click="remWaterMark" class="w-1/2">{{ t('default.cleanUp')}}</el-button>
-          <el-button @click="addWaterMark" class="w-1/2">{{ t('default.ok') }}</el-button>
+          <el-button @click="remWaterMark" class="w-1/2">{{
+            t('default.cleanUp')
+          }}</el-button>
+          <el-button @click="addWaterMark" class="w-1/2">{{
+            t('default.ok')
+          }}</el-button>
         </el-button-group>
       </div>
     </div>
@@ -77,19 +98,18 @@
 </template>
 
 <script lang="ts" setup>
-import useCanvas from "@/views/Canvas/useCanvas";
-import useI18n from "@/hooks/useI18n";
-import { ref, reactive } from 'vue'
+import useCanvas from '@/views/Canvas/useCanvas';
+import useI18n from '@/hooks/useI18n';
+import { ref, reactive } from 'vue';
 import { debounce } from 'lodash-es';
-import { WorkSpaceThumbType, WorkSpaceDrawType } from "@/configs/canvas"
-import { ElementNames } from "@/types/elements";
-import { Image } from 'fabric'
-import { nanoid } from "nanoid";
-import { ElMessage } from 'element-plus'
+import { WorkSpaceThumbType, WorkSpaceDrawType } from '@/configs/canvas';
+import { ElementNames } from '@/types/elements';
+import { Image } from 'fabric';
+import { nanoid } from 'nanoid';
+import { ElMessage } from 'element-plus';
 
 const { t } = useI18n();
-const activeNames = ref(['TextWatermark'])
-
+const activeNames = ref(['TextWatermark']);
 
 // const { fontsList, loadFont } = useFont();
 // const { canvasEditor }: any = useSelect();
@@ -134,7 +154,7 @@ const drawWaterMark: Record<string, any> = {
       waterMarkState.text,
       w - ctx.measureText(waterMarkState.text).width - 20,
       waterMarkState.size + 10,
-      w - 20
+      w - 20,
     );
     cb && cb(waterCanvas.toDataURL());
     waterCanvas = null;
@@ -162,7 +182,7 @@ const drawWaterMark: Record<string, any> = {
       waterMarkState.text,
       w - ctx.measureText(waterMarkState.text).width - 20,
       height - waterMarkState.size,
-      width - 20
+      width - 20,
     );
     cb && cb(waterCanvas.toDataURL());
     waterCanvas = null;
@@ -174,10 +194,11 @@ const drawWaterMark: Record<string, any> = {
     const textW = ctx.measureText(waterMarkState.text).width + 40;
     let patternCanvas: HTMLCanvasElement | null = createCanvas(
       waterMarkState.isRotate === 0 ? textW : textW * 2, // 若有倾斜，那么斜边都会大于直角边 按30度算2倍(简单)
-      waterMarkState.isRotate === 0 ? waterMarkState.size + 20 : textW + 20
+      waterMarkState.isRotate === 0 ? waterMarkState.size + 20 : textW + 20,
     );
     document.body.appendChild(patternCanvas);
-    let ctxWater: CanvasRenderingContext2D | null = patternCanvas.getContext('2d')!;
+    let ctxWater: CanvasRenderingContext2D | null =
+      patternCanvas.getContext('2d')!;
     ctxWater.textAlign = 'left';
     ctxWater.textBaseline = 'top';
     ctxWater.font = `${waterMarkState.size}px ${waterMarkState.fontFamily}`;
@@ -201,38 +222,45 @@ const drawWaterMark: Record<string, any> = {
 
 // 添加水印
 const addWaterMark = async () => {
-  if (!waterMarkState.text) return ElMessage({
-    type: 'warning',
-    message: '水印名称不能为空'
-  })
-  const [ canvas ] = useCanvas()
-  const workspace = canvas.getObjects().find((item: any) => item.id === WorkSpaceDrawType);
+  if (!waterMarkState.text)
+    return ElMessage({
+      type: 'warning',
+      message: '水印名称不能为空',
+    });
+  const [canvas] = useCanvas();
+  const workspace = canvas
+    .getObjects()
+    .find((item: any) => item.id === WorkSpaceDrawType);
   const { width, height, left, top } = workspace;
-  drawWaterMark[waterMarkState.position](width, height, async (imgString: string) => {
-    canvas.overlayImage = await Image.fromURL(imgString, {}, {
-      id: nanoid(10),
-      crossOrigin: 'anonymous',
-      left: left,
-      top: top,
-      angle: waterMarkState.isRotate === 1 ? 30 : 0,
-    }); // 清空覆盖层
-    canvas.renderAll()
-  });
+  drawWaterMark[waterMarkState.position](
+    width,
+    height,
+    async (imgString: string) => {
+      canvas.overlayImage = await Image.fromURL(
+        imgString,
+        {},
+        {
+          id: nanoid(10),
+          crossOrigin: 'anonymous',
+          left: left,
+          top: top,
+          angle: waterMarkState.isRotate === 1 ? 30 : 0,
+        },
+      ); // 清空覆盖层
+      canvas.renderAll();
+    },
+  );
 };
 
 // 清除水印
 const remWaterMark = () => {
-  const [ canvas ] = useCanvas()
-  canvas.set({overlayImage: null})
-  canvas.renderAll()
-}
-
-
+  const [canvas] = useCanvas();
+  canvas.set({ overlayImage: null });
+  canvas.renderAll();
+};
 </script>
 
-<style lang="scss" scoped>
-
-</style>
+<style lang="scss" scoped></style>
 
 <style scoped>
 :deep(.w-full .el-radio-button__inner) {

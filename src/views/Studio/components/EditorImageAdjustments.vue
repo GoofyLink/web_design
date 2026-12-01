@@ -1,23 +1,23 @@
 <script setup lang="ts">
-import { NButton } from "naive-ui";
-import type { SelectionInfo } from "../useCanvasEditing";
+import { NButton } from 'naive-ui';
+import type { SelectionInfo } from '../useCanvasEditing';
 defineProps<{ selected: SelectionInfo; disabled: boolean }>();
 const emit = defineEmits<{
-  adjust: [field: "brightness" | "contrast" | "saturation", value: number];
+  adjust: [field: 'brightness' | 'contrast' | 'saturation', value: number];
   reset: [];
   preset: [name: string];
 }>();
 const presets = [
-  ["original", "原色"],
-  ["mono", "黑白"],
-  ["bright", "明亮"],
-  ["soft", "柔和"],
-  ["vivid", "鲜艳"],
+  ['original', '原色'],
+  ['mono', '黑白'],
+  ['bright', '明亮'],
+  ['soft', '柔和'],
+  ['vivid', '鲜艳'],
 ];
 const controls = [
-  { key: "brightness", name: "亮度" },
-  { key: "contrast", name: "对比度" },
-  { key: "saturation", name: "饱和度" },
+  { key: 'brightness', name: '亮度' },
+  { key: 'contrast', name: '对比度' },
+  { key: 'saturation', name: '饱和度' },
 ] as const;
 </script>
 <template>
@@ -50,7 +50,7 @@ const controls = [
           emit(
             'adjust',
             control.key,
-            Number(($event.target as HTMLInputElement).value)
+            Number(($event.target as HTMLInputElement).value),
           )
         "
       />

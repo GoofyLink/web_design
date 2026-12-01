@@ -1,25 +1,25 @@
 <script lang="ts" setup>
 // import { propTypes } from '@/utils/propTypes'
 // import { useDesign } from '@/hooks/web/useDesign'
-import { ImageHit } from '@/api/static/types'
-import { ref, nextTick, unref, onMounted, watch } from 'vue'
-import { useEventListener, useIntersectionObserver } from '@vueuse/core'
-import { debounce } from 'lodash-es'
+import { ImageHit } from '@/api/static/types';
+import { ref, nextTick, unref, onMounted, watch } from 'vue';
+import { useEventListener, useIntersectionObserver } from '@vueuse/core';
+import { debounce } from 'lodash-es';
 
 // const { getPrefixCls } = useDesign()
 
 // const prefixCls = getPrefixCls('waterfall')
 
-const emit = defineEmits(['loadMore'])
+const emit = defineEmits(['loadMore']);
 
 const props = defineProps({
   data: {
     type: Array<ImageHit>,
-    default: []
+    default: [],
   },
   reset: {
     type: Boolean,
-    default: true
+    default: true,
   },
   width: {
     type: Number,
@@ -35,87 +35,92 @@ const props = defineProps({
   // }),
   cols: {
     type: Number,
-    default: 2
+    default: 2,
   },
   loadingText: {
     type: String,
-    default: '加载中'
+    default: '加载中',
   },
   loading: {
     type: Boolean,
-    default: false
+    default: false,
   },
   end: {
     type: Boolean,
-    default: false
+    default: false,
   },
   endText: {
     type: String,
-    default: '没有更多了'
+    default: '没有更多了',
   },
   autoCenter: {
     type: Boolean,
-    default: true
+    default: true,
   },
   // layout: propTypes.oneOf(['javascript', 'flex']).def('flex')
-})
+});
 
-const wrapEl = ref<HTMLDivElement>()
+const wrapEl = ref<HTMLDivElement>();
 
-const heights = ref<number[]>([])
+const heights = ref<number[]>([]);
 
-const wrapHeight = ref(0)
+const wrapHeight = ref(0);
 
-const wrapWidth = ref(0)
+const wrapWidth = ref(0);
 
-const loadMore = ref<HTMLDivElement>()
+const loadMore = ref<HTMLDivElement>();
 
 // 首先确定列数 = 页面宽度 / 图片宽度
-const innerCols = ref(0)
+const innerCols = ref(0);
 
-const filterData = ref<any[]>([])
+const filterData = ref<any[]>([]);
 
 const flexWaterfall = async () => {
-  const { width, gap } = props
-  const data = props.data as any[]
-  await nextTick()
+  const { width, gap } = props;
+  const data = props.data as any[];
+  await nextTick();
 
-  const container = unref(wrapEl) as HTMLElement
-  if (!container || !data ) return
-  innerCols.value = props.cols ?? Math.floor(container.clientWidth / (width + gap))
+  const container = unref(wrapEl) as HTMLElement;
+  if (!container || !data) return;
+  innerCols.value =
+    props.cols ?? Math.floor(container.clientWidth / (width + gap));
 
-  const length = data.length
+  const length = data.length;
   // 根据列数，创建数组
-  const arr = new Array(unref(innerCols)).fill([])
+  const arr = new Array(unref(innerCols)).fill([]);
   // 循环data，依次插入到arr中
   for (let i = 0; i < length; i++) {
-    const index = i % unref(innerCols)
-    arr[index] = [...arr[index], data[i]]
+    const index = i % unref(innerCols);
+    arr[index] = [...arr[index], data[i]];
   }
-  filterData.value = arr
-  console.log('filterData.value:', filterData.value)
-}
+  filterData.value = arr;
+  console.log('filterData.value:', filterData.value);
+};
 
-watch([props.data], () => {
-  flexWaterfall()
-}, {immediate: true})
+watch(
+  [props.data],
+  () => {
+    flexWaterfall();
+  },
+  { immediate: true },
+);
 
 onMounted(() => {
   if (unref(props.reset)) {
-    useEventListener(window, 'resize', debounce(flexWaterfall, 300))
+    useEventListener(window, 'resize', debounce(flexWaterfall, 300));
   }
   useIntersectionObserver(
     unref(loadMore),
     ([{ isIntersecting }]) => {
       if (isIntersecting && !props.loading && !props.end) {
-        emit('loadMore')
+        emit('loadMore');
       }
     },
     {
-      threshold: 0.1
-    }
-  )
-})
+      threshold: 0.1,
+    },
+  );
+});
 </script>
 
 <template>
@@ -127,7 +132,7 @@ onMounted(() => {
           :key="`waterWrap-${$index}`"
           class="flex-1"
           :style="{
-            marginRight: $index === filterData.length - 1 ? '0' : `${gap}px`
+            marginRight: $index === filterData.length - 1 ? '0' : `${gap}px`,
           }"
         >
           <div
@@ -139,14 +144,19 @@ onMounted(() => {
               height: cols ? 'auto' : `${child[child.height as string]}px`
             }"
           >
-            <img :src="child[child.preview as string]" class="w-full h-full block" alt="" srcset="" />
+            <img
+              :src="child[child.preview as string]"
+              class="w-full h-full block"
+              alt=""
+              srcset=""
+            />
           </div>
         </div>
         <div
           ref="loadMore"
           class="h-40px flex justify-center absolute w-full items-center"
           :style="{
-            bottom: 0
+            bottom: 0,
           }"
         >
           {{ end ? endText : loadingText }}

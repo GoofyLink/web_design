@@ -20,16 +20,21 @@
       <el-col :span="12">
         <el-button-group class="clip-image">
           <el-button class="clip-button" @click="clipImage">
-            <IconTailoring class="btn-icon" /> {{ $t("style.cropImage") }}
+            <IconTailoring class="btn-icon" /> {{ $t('style.cropImage') }}
           </el-button>
           <el-popover trigger="click" width="284">
             <template #reference>
               <el-button class="clip-popover"><IconDown /></el-button>
             </template>
             <div class="clip">
-              <div class="title">{{ $t("style.byShape") }}：</div>
+              <div class="title">{{ $t('style.byShape') }}：</div>
               <div class="shape-clip">
-                <div class="shape-clip-item" v-for="(item, key) in CLIPPATHS" :key="key" @click="presetImageClip(key)">
+                <div
+                  class="shape-clip-item"
+                  v-for="(item, key) in CLIPPATHS"
+                  :key="key"
+                  @click="presetImageClip(key)"
+                >
                   <div class="shape" :style="{ clipPath: item.style }"></div>
                 </div>
               </div>
@@ -37,10 +42,16 @@
               <template v-for="type in ratioClipOptions" :key="type.label">
                 <div class="title" v-if="type.label">按{{ type.label }}：</div>
                 <el-button-group class="row">
-                  <el-button style="flex: 1" v-for="item in type.children" :key="item.key" @click="presetImageClip('rect', item.ratio)">{{ item.key }}</el-button>
+                  <el-button
+                    style="flex: 1"
+                    v-for="item in type.children"
+                    :key="item.key"
+                    @click="presetImageClip('rect', item.ratio)"
+                    >{{ item.key }}</el-button
+                  >
                 </el-button-group>
               </template>
-            </div>    
+            </div>
           </el-popover>
         </el-button-group>
       </el-col>
@@ -67,46 +78,57 @@
     <el-divider style="margin: 12px 0" />
 
     <el-row>
-      <FileInput class="full-width-btn" @change="(files: FileList) => replaceImage(files)">
+      <FileInput
+        class="full-width-btn"
+        @change="(files: FileList) => replaceImage(files)"
+      >
         <el-button class="full-btn">
-          <IconTransform class="btn-icon" />{{ $t("style.replaceimage") }}
+          <IconTransform class="btn-icon" />{{ $t('style.replaceimage') }}
         </el-button>
       </FileInput>
     </el-row>
     <el-row>
       <el-button class="full-width-btn" @click="resetImage()">
-        <IconUndo class="btn-icon" /> {{ $t("style.resetStyle") }}
-        </el-button>
+        <IconUndo class="btn-icon" /> {{ $t('style.resetStyle') }}
+      </el-button>
     </el-row>
     <el-row>
       <el-button class="full-width-btn" @click="setBackgroundImage()">
-        <IconTheme class="btn-icon" /> {{ $t("style.setAsBg") }}
+        <IconTheme class="btn-icon" /> {{ $t('style.setAsBg') }}
       </el-button>
     </el-row>
-    <ImageMatting :visible="dialogVisible" :image="handleElement.originSrc ? handleElement.originSrc : handleElement.getSrc()" @close="closeMatting" />
+    <ImageMatting
+      :visible="dialogVisible"
+      :image="
+        handleElement.originSrc
+          ? handleElement.originSrc
+          : handleElement.getSrc()
+      "
+      @close="closeMatting"
+    />
   </div>
 </template>
 
 <script lang="ts" setup>
-import { ref, computed } from "vue";
-import { storeToRefs } from "pinia";
-import { useMainStore, useTemplatesStore } from "@/store";
-import { CLIPPATHS, ClipPathType } from "@/configs/images";
-import { ImageElement } from "@/types/canvas";
-import { ratioClipOptions } from "@/configs/images";
-import { getImageDataURL } from "@/utils/image";
-import { propertiesToInclude } from "@/configs/canvas";
-import { Image } from "fabric";
-import ElementPosition from "../Components/ElementPosition.vue";
-import ElementOutline from "../Components/ElementOutline.vue";
-import ElementShadow from "../Components/ElementShadow.vue";
-import ElementFlip from "../Components/ElementFlip.vue";
-import ElementFilter from "../Components/ElementFilter.vue";
-import ElementMask from "../Components/ElementMask.vue";
-import ElementBlend from "../Components/ElementBlend.vue";
-import ElementEffects from "../Components/ElementEffects.vue";
-import ElementOpacity from "../Components/ElementOpacity.vue";
-import useCanvas from "@/views/Canvas/useCanvas";
+import { ref, computed } from 'vue';
+import { storeToRefs } from 'pinia';
+import { useMainStore, useTemplatesStore } from '@/store';
+import { CLIPPATHS, ClipPathType } from '@/configs/images';
+import { ImageElement } from '@/types/canvas';
+import { ratioClipOptions } from '@/configs/images';
+import { getImageDataURL } from '@/utils/image';
+import { propertiesToInclude } from '@/configs/canvas';
+import { Image } from 'fabric';
+import ElementPosition from '../Components/ElementPosition.vue';
+import ElementOutline from '../Components/ElementOutline.vue';
+import ElementShadow from '../Components/ElementShadow.vue';
+import ElementFlip from '../Components/ElementFlip.vue';
+import ElementFilter from '../Components/ElementFilter.vue';
+import ElementMask from '../Components/ElementMask.vue';
+import ElementBlend from '../Components/ElementBlend.vue';
+import ElementEffects from '../Components/ElementEffects.vue';
+import ElementOpacity from '../Components/ElementOpacity.vue';
+import useCanvas from '@/views/Canvas/useCanvas';
 
 const mainStore = useMainStore();
 const templatesStore = useTemplatesStore();
@@ -185,7 +207,9 @@ const resetImage = () => {
   handleElement.value.filters = [];
   handleElement.value.applyFilters();
   // @ts-ignore
-  const props = handleElement.value.toObject(propertiesToInclude) as ImageElement;
+  const props = handleElement.value.toObject(
+    propertiesToInclude,
+  ) as ImageElement;
   templatesStore.updateElement({ id: props.id, props });
 };
 

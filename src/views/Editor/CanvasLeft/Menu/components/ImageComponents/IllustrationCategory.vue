@@ -1,66 +1,115 @@
 <template>
   <div>
-    <div class="category-container" ref="categoryRef" @scroll="onCategoryScroll" v-if="typeRef === 'all'">
+    <div
+      class="category-container"
+      ref="categoryRef"
+      @scroll="onCategoryScroll"
+      v-if="typeRef === 'all'"
+    >
       <div v-for="(item, index) in illustrationCategoryData" :key="index">
         <el-row class="col-tip mt-5">
           <el-col :span="5" class="col-name">
             <el-tag>{{ item.name }}</el-tag>
           </el-col>
           <el-col :span="7" class="col-name">
-            <el-button text @click="showTotal(item.type)">{{ $t("message.all") }}<IconRight/></el-button>
+            <el-button text @click="showTotal(item.type)"
+              >{{ $t('message.all') }}<IconRight
+            /></el-button>
           </el-col>
         </el-row>
-        <el-row class="category-box mt-5" v-loading="item.category.length === 0">
-          <div class="box-image" v-for="(img, index) in item.category" :key="index" :style="{ height: (img.previewHeight < 100 ? 100 : img.previewHeight) + 'px' }">
+        <el-row
+          class="category-box mt-5"
+          v-loading="item.category.length === 0"
+        >
+          <div
+            class="box-image"
+            v-for="(img, index) in item.category"
+            :key="index"
+            :style="{
+              height:
+                (img.previewHeight < 100 ? 100 : img.previewHeight) + 'px',
+            }"
+          >
             <!-- <el-tooltip placement="top" :content="img.tags" :hide-after="0"> -->
-            <el-image :src="img.previewURL" :alt="img.tags" @click="createImage(img)" lazy loading="lazy"></el-image>
+            <el-image
+              :src="img.previewURL"
+              :alt="img.tags"
+              @click="createImage(img)"
+              lazy
+              loading="lazy"
+            ></el-image>
             <!-- </el-tooltip> -->
           </div>
         </el-row>
       </div>
     </div>
-    <div class="category-container" ref="totalRef" @scroll="onTotalScroll" v-else>
+    <div
+      class="category-container"
+      ref="totalRef"
+      @scroll="onTotalScroll"
+      v-else
+    >
       <el-row class="col-tip mt-5">
         <el-col :span="7" class="col-name">
-          <el-button text @click="hideTotal()"><IconLeft />{{ categoryData.name }}</el-button>
+          <el-button text @click="hideTotal()"
+            ><IconLeft />{{ categoryData.name }}</el-button
+          >
         </el-col>
       </el-row>
-      <el-row class="total-box mt-5" v-loading="categoryData.total.length === 0">
-        <div class="box-image" v-for="(img, index) in categoryData.total" :key="index">
+      <el-row
+        class="total-box mt-5"
+        v-loading="categoryData.total.length === 0"
+      >
+        <div
+          class="box-image"
+          v-for="(img, index) in categoryData.total"
+          :key="index"
+        >
           <!-- <el-tooltip placement="top" :content="img.tags" :hide-after="0"> -->
-          <img :src="img.previewURL" :alt="img.tags" @click="createImage(img)" lazy loading="lazy" :ref="(e: any) => setItemStyle(e, index)" />
+          <img
+            :src="img.previewURL"
+            :alt="img.tags"
+            @click="createImage(img)"
+            lazy
+            loading="lazy"
+            :ref="(e: any) => setItemStyle(e, index)"
+          />
           <!-- </el-tooltip> -->
         </div>
       </el-row>
     </div>
-    <el-row class="image-bottom">{{ $t("message.endOfContent") }}</el-row>
+    <el-row class="image-bottom">{{ $t('message.endOfContent') }}</el-row>
   </div>
 </template>
 
 <script lang="ts" setup>
-import { onMounted, ref, computed } from "vue";
-import { debounce, throttle } from "lodash-es";
-import { getIllustrationPages, getIllustrationCategory } from "@/api/static/image";
-import { ImageHit } from "@/api/static/types";
-import { useMainStore } from "@/store";
-import { storeToRefs } from "pinia";
-import { util } from "fabric";
-import { GifImage } from '@/extension/object/GifImage'
-import useHandleCreate from "@/hooks/useHandleCreate";
-import useCanvas from "@/views/Canvas/useCanvas";
-import { Image } from "fabric";
-import useCenter from "@/views/Canvas/useCenter";
+import { onMounted, ref, computed } from 'vue';
+import { debounce, throttle } from 'lodash-es';
+import {
+  getIllustrationPages,
+  getIllustrationCategory,
+} from '@/api/static/image';
+import { ImageHit } from '@/api/static/types';
+import { useMainStore } from '@/store';
+import { storeToRefs } from 'pinia';
+import { util } from 'fabric';
+import { GifImage } from '@/extension/object/GifImage';
+import useHandleCreate from '@/hooks/useHandleCreate';
+import useCanvas from '@/views/Canvas/useCanvas';
+import { Image } from 'fabric';
+import useCenter from '@/views/Canvas/useCenter';
 const mainStore = useMainStore();
-const { illustrationCategoryType, illustrationCategoryData } = storeToRefs(mainStore);
+const { illustrationCategoryType, illustrationCategoryData } =
+  storeToRefs(mainStore);
 const { createImageElement } = useHandleCreate();
 
 const categoryRef = ref<HTMLDivElement>();
 const totalRef = ref<HTMLDivElement>();
 const categoryTop = ref(0);
-const typeRef = ref("all");
+const typeRef = ref('all');
 const categoryData = computed(() => {
   return illustrationCategoryData.value.filter(
-    (ele) => ele.type === typeRef.value
+    (ele) => ele.type === typeRef.value,
   )[0];
 });
 const getImageCategoryData = throttle(
@@ -73,7 +122,7 @@ const getImageCategoryData = throttle(
     }
   },
   100,
-  { leading: true, trailing: false }
+  { leading: true, trailing: false },
 );
 
 const setItemStyle = (img: HTMLImageElement, index: number) => {
@@ -84,14 +133,14 @@ const setItemStyle = (img: HTMLImageElement, index: number) => {
     const gapRows = index >= 2 ? 2 : 0;
     const rows = Math.ceil(item.clientHeight / 2) + gapRows;
     item.style.gridRowEnd = `span ${rows}`;
-  }
+  };
   update();
   img.onload = update;
-  img.onerror = function() {
+  img.onerror = function () {
     img.src = new URL(`/src/assets/images/loading.gif`, import.meta.url).href;
     update();
   };
-}
+};
 
 const getImagePageData = throttle(
   async (t: string, page: 1) => {
@@ -103,7 +152,7 @@ const getImagePageData = throttle(
     }
   },
   100,
-  { leading: true, trailing: false }
+  { leading: true, trailing: false },
 );
 
 const getContainScroll = () => {
@@ -163,35 +212,39 @@ const showTotal = async (type: string) => {
 };
 
 const hideTotal = () => {
-  typeRef.value = "all";
+  typeRef.value = 'all';
   if (!categoryRef.value) return;
-  categoryRef.value.scrollTo({ top: categoryTop.value, behavior: "smooth" });
+  categoryRef.value.scrollTo({ top: categoryTop.value, behavior: 'smooth' });
 };
 
 const hideLoading = async (item: ImageHit, loading: Image) => {
-  const [ canvas ] = useCanvas()
-  await util.loadImage(item.largeImageURL)
-  loading.set({visible: false})
-  canvas.renderAll()
-}
+  const [canvas] = useCanvas();
+  await util.loadImage(item.largeImageURL);
+  loading.set({ visible: false });
+  canvas.renderAll();
+};
 
 const createImage = async (item: ImageHit) => {
-  const [ canvas ] = useCanvas()
-  const { centerPoint } = useCenter()
-  let loading = canvas.loading
+  const [canvas] = useCanvas();
+  const { centerPoint } = useCenter();
+  let loading = canvas.loading;
   if (!loading) {
-    loading = await GifImage.fromURL(new URL(`/src/assets/images/loading.gif`, import.meta.url).href)
-    loading.set({left: centerPoint.x - loading.width / 2, top: centerPoint.y - loading.height / 2})
+    loading = await GifImage.fromURL(
+      new URL(`/src/assets/images/loading.gif`, import.meta.url).href,
+    );
+    loading.set({
+      left: centerPoint.x - loading.width / 2,
+      top: centerPoint.y - loading.height / 2,
+    });
     canvas.add(loading);
-    canvas.renderAll()
-    canvas.loading = loading
+    canvas.renderAll();
+    canvas.loading = loading;
+  } else {
+    loading.set({ visible: true });
+    canvas.bringObjectToFront(loading);
+    canvas.renderAll();
   }
-  else {
-    loading.set({visible: true})
-    canvas.bringObjectToFront(loading)
-    canvas.renderAll()
-  }
-  await hideLoading(item, loading)
+  await hideLoading(item, loading);
   createImageElement(item.largeImageURL);
 };
 

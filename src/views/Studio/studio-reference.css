@@ -1,109 +1,482 @@
 /* Reference direction: narrow rail, image-first gallery and quiet workspace controls. */
-#app > .n-config-provider { height: 100%; }
-#app .studio-sidebar { width: 72px; padding: 20px 8px; align-items: center; background: #f6f7f9; }
-#app .brand-mark { margin: 0; align-self: center; position: relative; }
-#app .brand-mark::after { display: none; }
-#app .nav-item { flex-direction: column; gap: 5px; padding: 10px 0; font-size: 12px !important; border-radius: 10px; }
-#app .nav-item > span { width: 36px; height: 36px; }
-#app .nav-item.active { background: transparent; color: #252830 !important; }
-#app .nav-item.active > span { background: #fff; box-shadow: 0 2px 10px #20293908; }
-#app .sidebar-bottom { flex-direction: column; padding: 0; gap: 20px; }
-#app .studio-header { height: 64px; margin: 0; border: none; }
-#app .studio-hero { padding: 32px 36px 28px; background: radial-gradient(ellipse 65% 48% at 50% 0, #e9f6ff, transparent); }
-#app .hero-copy h1 { font-size: 34px; letter-spacing: 0; }
-#app .hero-mode-tabs { margin-top: 24px; border-radius: 22px; }
-#app .studio-search { max-width: 800px; height: 58px; background: white; box-shadow: 0 8px 32px #23334f0a; border: none; }
-#app .hero-tools { max-width: 800px; margin: 30px auto 0; }
-#app .hero-tools > button { background: transparent; border: none; box-shadow: none; }
-#app .hero-tools > button:hover { border: none; box-shadow: none; background: #f7f9fc; }
-#app .tool-symbol { width: 48px; height: 48px; border: 1px solid #e7e9ee; background: #fff; border-radius: 14px; }
-#app .hero-tools strong { font-size: 14px; font-weight: 500; }
-#app .hero-tools small { font-size: 11px; }
-#app .hero-categories button { border: 1px solid #e5e7ed; border-radius: 6px; background: #fff; padding: 6px 12px; }
-#app .hero-categories button.selected { background: #edf2ff; border-color: #bccbff; color: #3264ff; }
-#app .studio-content { max-width: none; padding-inline: 36px; }
-#app .discover-search { display: flex; gap: 12px; margin: 12px 36px 24px; }
-#app .discover-search .n-input { background: #f6f7f9; }
-#app .live-template-grid { display: block; columns: 200px; column-gap: 18px; }
-#app .live-template { display: inline-block; width: 100%; break-inside: avoid; margin: 0 0 22px; border: none; border-radius: 10px; padding: 0; background: white; box-shadow: none; vertical-align: top; }
-#app .live-template:hover { border: none; box-shadow: none; }
-#app .live-topics .topic-image-strip { gap: 16px; padding-bottom: 10px; }
-#app .topic-image-strip > button { min-width: 230px; width: 230px; padding: 0; background: none; border: 0; border-radius: 12px; }
-#app .topic-collage { display: flex; width: 230px; height: 150px; overflow: hidden; border-radius: 12px; margin-bottom: 12px; background: #f3f5f9; }
-#app .topic-collage img { width: 0; min-width: 0; flex: 1; height: 100%; object-fit: cover; }
-#app .topic-no-cover { align-items: center; justify-content: center; background: #edf2f8; color: #7d8ba2; }
-#app .topic-no-cover span { margin: 0; font-size: 14px; }
-#app .topic-image-strip strong { font-size: 14px; font-weight: 500; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#app .topic-image-strip strong::before { content: "# "; color: #8993a3; }
-#app .topic-image-strip small { display: none; }
-#app .topic-image-strip > button > span:empty { display: none; }
-#app .login-panel .n-input { margin-top: 8px; }
-#app .login-panel .n-button { margin-top: 12px; }
-#app .card-cover { height: auto; min-height: 160px; max-height: 480px; border-radius: 11px; margin-bottom: 10px; }
-#app .card-preview { position: absolute; inset: 0; }
-#app .card-preview img { object-fit: contain; }
-#app .card-title { font-size: 13px; font-weight: 500; padding: 0 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#app .card-size { font-size: 11px; margin: 5px 4px 0; color: #7d8594; }
-#app .live-filters { margin: 20px 0; }
-#app .live-filters label { font-size: 13px; min-width: 190px; }
-#app .live-filters .n-select { width: 140px; }
-#app .catalog-skeletons { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; }
-#app .my-workspace { max-width: none; padding-top: 16px; }
-#app .my-space-header { order: 0; margin: 28px 0 0; }
-#app .my-space-header h1 { font-size: 19px; letter-spacing: 0; }
-#app .my-space-header > div > span { font-size: 12px; }
-#app .my-tabs { border: none; gap: 8px; margin-top: 22px; }
-#app .my-tabs button { border: none; border-radius: 20px; background: #f5f6f8; padding: 7px 20px; font-size: 13px; }
-#app .my-tabs button.active { background: #25282e; color: #fff; }
-#app .workspace-folders { background: transparent; padding: 0; }
-#app .my-file-grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 24px; }
-#app .my-file-card { border: none; padding: 0; box-shadow: none; }
-#app .my-file-card:hover { box-shadow: none; }
-#app .my-file-cover { aspect-ratio: 1; border-radius: 12px; }
-#app .my-file-actions { border: none; margin-top: 5px; padding-top: 0; }
-#app .my-search { border: none; background: #f6f7f9; height: 48px; border-radius: 12px; }
-#app .workspace-main-actions { gap: 10px; }
-#app .workspace-main-actions button { font-size: 13px !important; }
-/* Native legacy control rules must not override Naive UI's theme variables. */
-#app .n-button { font-size: var(--n-font-size); color: var(--n-text-color); background-color: var(--n-color); border: 0; border-radius: var(--n-border-radius); padding: var(--n-padding); height: var(--n-height); min-height: 0; line-height: 1; display: inline-flex; }
-#app .n-button:hover:not(:disabled) { color: var(--n-text-color-hover); background-color: var(--n-color-hover); }
-#app .n-button:active:not(:disabled) { background-color: var(--n-color-pressed); filter: none; }
-#app .n-button .n-button__content { gap: 6px; }
-#app .n-input input { background: transparent; border: 0; padding: 0; box-shadow: none; outline: none; }
-#app .login-panel .n-input .n-input__input-el { margin: 0; border: 0; border-radius: 0; padding: 0; outline: none; box-shadow: none; background: transparent; }
-#app .design-studio :is(.studio-search, .my-search) input:focus-visible { outline: none; box-shadow: none; }
-#app .design-studio .studio-search:focus-within { border-color: transparent; box-shadow: 0 8px 32px #23334f0a; }
-#app .design-studio .my-search:focus-within { box-shadow: none; }
-#app .discover-search .n-input .n-input__state-border { box-shadow: none; border-color: transparent; }
-#app .card-edit.n-button { position: absolute; top: 12px; right: 12px; box-shadow: 0 2px 12px #20293912; }
-.studio-account-menu { padding: 8px; font-family: "Microsoft YaHei", sans-serif; }
-.account-menu-heading { display: flex; gap: 12px; align-items: center; padding: 8px 4px; }
-.account-menu-heading strong { display: block; font-size: 16px; max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
-.account-menu-heading small { color: #8b919d; font-size: 12px; }
-.studio-account-menu .n-button { justify-content: flex-start; height: 40px; }
-.studio-account-menu .n-divider { margin: 14px 0; }
-@media(max-width: 900px) {
-  #app .catalog-skeletons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  #app .live-filters { flex-wrap: wrap; gap: 12px; }
+#app > .n-config-provider {
+  height: 100%;
 }
-@media(max-width: 600px) {
-  #app .studio-header { height: auto; min-height: 64px; flex-wrap: wrap; gap: 8px; padding-block: 12px; }
-  #app .studio-header .wordmark { white-space: nowrap; flex-shrink: 0; }
-  #app .studio-header .header-actions { flex-wrap: wrap; min-width: 0; margin-left: auto; }
-  #app .my-files-heading { flex-direction: column; align-items: stretch; gap: 12px; }
-  #app .my-files-heading h2 { white-space: nowrap; }
-  #app .my-filters { justify-content: flex-end; flex-wrap: wrap; }
-  #app .my-filters button { white-space: nowrap; flex-shrink: 0; }
-  #app .studio-sidebar { width: 60px; padding-inline: 6px; }
-  #app .studio-content { padding-inline: 16px; }
-  #app .discover-search { margin: 10px 16px 20px; }
-  #app .live-template-grid { columns: 2; column-gap: 12px; }
-  #app .card-cover { min-height: 140px; }
-  #app .my-file-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-  #app .hero-copy h1 { font-size: 25px; }
-  #app .studio-hero { padding: 24px 16px; }
-  #app .my-space-header { align-items: flex-start; margin-top: 20px; }
-  #app .live-filters label { min-width: 0; }
-  #app .live-filters .n-select { width: 110px; }
-  #app .my-tabs button { padding: 7px 12px; }
+#app .studio-sidebar {
+  width: 72px;
+  padding: 20px 8px;
+  align-items: center;
+  background: #f6f7f9;
+}
+#app .brand-mark {
+  margin: 0;
+  align-self: center;
+  position: relative;
+}
+#app .brand-mark::after {
+  display: none;
+}
+#app .nav-item {
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 0;
+  font-size: 12px !important;
+  border-radius: 10px;
+}
+#app .nav-item > span {
+  width: 36px;
+  height: 36px;
+}
+#app .nav-item.active {
+  background: transparent;
+  color: #252830 !important;
+}
+#app .nav-item.active > span {
+  background: #fff;
+  box-shadow: 0 2px 10px #20293908;
+}
+#app .sidebar-bottom {
+  flex-direction: column;
+  padding: 0;
+  gap: 20px;
+}
+#app .studio-header {
+  height: 64px;
+  margin: 0;
+  border: none;
+}
+#app .studio-hero {
+  padding: 32px 36px 28px;
+  background: radial-gradient(ellipse 65% 48% at 50% 0, #e9f6ff, transparent);
+}
+#app .hero-copy h1 {
+  font-size: 34px;
+  letter-spacing: 0;
+}
+#app .hero-mode-tabs {
+  margin-top: 24px;
+  border-radius: 22px;
+}
+#app .studio-search {
+  max-width: 800px;
+  height: 58px;
+  background: white;
+  box-shadow: 0 8px 32px #23334f0a;
+  border: none;
+}
+#app .hero-tools {
+  max-width: 800px;
+  margin: 30px auto 0;
+}
+#app .hero-tools > button {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+#app .hero-tools > button:hover {
+  border: none;
+  box-shadow: none;
+  background: #f7f9fc;
+}
+#app .tool-symbol {
+  width: 48px;
+  height: 48px;
+  border: 1px solid #e7e9ee;
+  background: #fff;
+  border-radius: 14px;
+}
+#app .hero-tools strong {
+  font-size: 14px;
+  font-weight: 500;
+}
+#app .hero-tools small {
+  font-size: 11px;
+}
+#app .hero-categories button {
+  border: 1px solid #e5e7ed;
+  border-radius: 6px;
+  background: #fff;
+  padding: 6px 12px;
+}
+#app .hero-categories button.selected {
+  background: #edf2ff;
+  border-color: #bccbff;
+  color: #3264ff;
+}
+#app .studio-content {
+  max-width: none;
+  padding-inline: 36px;
+}
+#app .discover-search {
+  display: flex;
+  gap: 12px;
+  margin: 12px 36px 24px;
+}
+#app .discover-search .n-input {
+  background: #f6f7f9;
+}
+#app .live-template-grid {
+  display: block;
+  columns: 200px;
+  column-gap: 18px;
+}
+#app .live-template {
+  display: inline-block;
+  width: 100%;
+  break-inside: avoid;
+  margin: 0 0 22px;
+  border: none;
+  border-radius: 10px;
+  padding: 0;
+  background: white;
+  box-shadow: none;
+  vertical-align: top;
+}
+#app .live-template:hover {
+  border: none;
+  box-shadow: none;
+}
+#app .live-topics .topic-image-strip {
+  gap: 16px;
+  padding-bottom: 10px;
+}
+#app .topic-image-strip > button {
+  min-width: 230px;
+  width: 230px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 12px;
+}
+#app .topic-collage {
+  display: flex;
+  width: 230px;
+  height: 150px;
+  overflow: hidden;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  background: #f3f5f9;
+}
+#app .topic-collage img {
+  width: 0;
+  min-width: 0;
+  flex: 1;
+  height: 100%;
+  object-fit: cover;
+}
+#app .topic-no-cover {
+  align-items: center;
+  justify-content: center;
+  background: #edf2f8;
+  color: #7d8ba2;
+}
+#app .topic-no-cover span {
+  margin: 0;
+  font-size: 14px;
+}
+#app .topic-image-strip strong {
+  font-size: 14px;
+  font-weight: 500;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#app .topic-image-strip strong::before {
+  content: '# ';
+  color: #8993a3;
+}
+#app .topic-image-strip small {
+  display: none;
+}
+#app .topic-image-strip > button > span:empty {
+  display: none;
+}
+#app .login-panel .n-input {
+  margin-top: 8px;
+}
+#app .login-panel .n-button {
+  margin-top: 12px;
+}
+#app .card-cover {
+  height: auto;
+  min-height: 160px;
+  max-height: 480px;
+  border-radius: 11px;
+  margin-bottom: 10px;
+}
+#app .card-preview {
+  position: absolute;
+  inset: 0;
+}
+#app .card-preview img {
+  object-fit: contain;
+}
+#app .card-title {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 0 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#app .card-size {
+  font-size: 11px;
+  margin: 5px 4px 0;
+  color: #7d8594;
+}
+#app .live-filters {
+  margin: 20px 0;
+}
+#app .live-filters label {
+  font-size: 13px;
+  min-width: 190px;
+}
+#app .live-filters .n-select {
+  width: 140px;
+}
+#app .catalog-skeletons {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 18px;
+}
+#app .my-workspace {
+  max-width: none;
+  padding-top: 16px;
+}
+#app .my-space-header {
+  order: 0;
+  margin: 28px 0 0;
+}
+#app .my-space-header h1 {
+  font-size: 19px;
+  letter-spacing: 0;
+}
+#app .my-space-header > div > span {
+  font-size: 12px;
+}
+#app .my-tabs {
+  border: none;
+  gap: 8px;
+  margin-top: 22px;
+}
+#app .my-tabs button {
+  border: none;
+  border-radius: 20px;
+  background: #f5f6f8;
+  padding: 7px 20px;
+  font-size: 13px;
+}
+#app .my-tabs button.active {
+  background: #25282e;
+  color: #fff;
+}
+#app .workspace-folders {
+  background: transparent;
+  padding: 0;
+}
+#app .my-file-grid {
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 24px;
+}
+#app .my-file-card {
+  border: none;
+  padding: 0;
+  box-shadow: none;
+}
+#app .my-file-card:hover {
+  box-shadow: none;
+}
+#app .my-file-cover {
+  aspect-ratio: 1;
+  border-radius: 12px;
+}
+#app .my-file-actions {
+  border: none;
+  margin-top: 5px;
+  padding-top: 0;
+}
+#app .my-search {
+  border: none;
+  background: #f6f7f9;
+  height: 48px;
+  border-radius: 12px;
+}
+#app .workspace-main-actions {
+  gap: 10px;
+}
+#app .workspace-main-actions button {
+  font-size: 13px !important;
+}
+/* Native legacy control rules must not override Naive UI's theme variables. */
+#app .n-button {
+  font-size: var(--n-font-size);
+  color: var(--n-text-color);
+  background-color: var(--n-color);
+  border: 0;
+  border-radius: var(--n-border-radius);
+  padding: var(--n-padding);
+  height: var(--n-height);
+  min-height: 0;
+  line-height: 1;
+  display: inline-flex;
+}
+#app .n-button:hover:not(:disabled) {
+  color: var(--n-text-color-hover);
+  background-color: var(--n-color-hover);
+}
+#app .n-button:active:not(:disabled) {
+  background-color: var(--n-color-pressed);
+  filter: none;
+}
+#app .n-button .n-button__content {
+  gap: 6px;
+}
+#app .n-input input {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+  outline: none;
+}
+#app .login-panel .n-input .n-input__input-el {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+}
+#app .design-studio :is(.studio-search, .my-search) input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+#app .design-studio .studio-search:focus-within {
+  border-color: transparent;
+  box-shadow: 0 8px 32px #23334f0a;
+}
+#app .design-studio .my-search:focus-within {
+  box-shadow: none;
+}
+#app .discover-search .n-input .n-input__state-border {
+  box-shadow: none;
+  border-color: transparent;
+}
+#app .card-edit.n-button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  box-shadow: 0 2px 12px #20293912;
+}
+.studio-account-menu {
+  padding: 8px;
+  font-family: 'Microsoft YaHei', sans-serif;
+}
+.account-menu-heading {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 4px;
+}
+.account-menu-heading strong {
+  display: block;
+  font-size: 16px;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.account-menu-heading small {
+  color: #8b919d;
+  font-size: 12px;
+}
+.studio-account-menu .n-button {
+  justify-content: flex-start;
+  height: 40px;
+}
+.studio-account-menu .n-divider {
+  margin: 14px 0;
+}
+@media (max-width: 900px) {
+  #app .catalog-skeletons {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #app .live-filters {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+@media (max-width: 600px) {
+  #app .studio-header {
+    height: auto;
+    min-height: 64px;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-block: 12px;
+  }
+  #app .studio-header .wordmark {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  #app .studio-header .header-actions {
+    flex-wrap: wrap;
+    min-width: 0;
+    margin-left: auto;
+  }
+  #app .my-files-heading {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  #app .my-files-heading h2 {
+    white-space: nowrap;
+  }
+  #app .my-filters {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+  #app .my-filters button {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  #app .studio-sidebar {
+    width: 60px;
+    padding-inline: 6px;
+  }
+  #app .studio-content {
+    padding-inline: 16px;
+  }
+  #app .discover-search {
+    margin: 10px 16px 20px;
+  }
+  #app .live-template-grid {
+    columns: 2;
+    column-gap: 12px;
+  }
+  #app .card-cover {
+    min-height: 140px;
+  }
+  #app .my-file-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  #app .hero-copy h1 {
+    font-size: 25px;
+  }
+  #app .studio-hero {
+    padding: 24px 16px;
+  }
+  #app .my-space-header {
+    align-items: flex-start;
+    margin-top: 20px;
+  }
+  #app .live-filters label {
+    min-width: 0;
+  }
+  #app .live-filters .n-select {
+    width: 110px;
+  }
+  #app .my-tabs button {
+    padding: 7px 12px;
+  }
 }

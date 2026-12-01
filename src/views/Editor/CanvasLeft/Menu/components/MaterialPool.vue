@@ -28,10 +28,10 @@
           <PathPool @select="(path) => drawPath(path)" />
         </el-tab-pane>
         <el-tab-pane :label="$t('message.myBookmarksMat')" name="self">{{
-          $t("message.myBookmarksMat")
+          $t('message.myBookmarksMat')
         }}</el-tab-pane>
         <el-tab-pane :label="$t('message.myPurchasesMat')" name="team">{{
-          $t("message.myPurchasesMat")
+          $t('message.myPurchasesMat')
         }}</el-tab-pane>
       </el-tabs>
     </div>
@@ -39,27 +39,27 @@
 </template>
 
 <script lang="ts" setup>
-import { ref } from "vue";
-import { Search } from "@element-plus/icons-vue";
-import { nanoid } from "nanoid";
+import { ref } from 'vue';
+import { Search } from '@element-plus/icons-vue';
+import { nanoid } from 'nanoid';
 
-import { PathPoolItem, LinePoolItem, ElementNames } from "@/types/elements";
-import { Object as FabricObject, loadSVGFromString} from "fabric";
-import { getImageDataURL, getImageText } from "@/utils/image";
-import { useTemplatesStore } from "@/store";
-import useCanvas from "@/views/Canvas/useCanvas";
-import PathPool from "./MaterialComponents/PathPool.vue";
-import LinePool from "./MaterialComponents/LinePool.vue";
-import useHandleCreate from "@/hooks/useHandleCreate";
-import useI18n from "@/hooks/useI18n";
+import { PathPoolItem, LinePoolItem, ElementNames } from '@/types/elements';
+import { Object as FabricObject, loadSVGFromString } from 'fabric';
+import { getImageDataURL, getImageText } from '@/utils/image';
+import { useTemplatesStore } from '@/store';
+import useCanvas from '@/views/Canvas/useCanvas';
+import PathPool from './MaterialComponents/PathPool.vue';
+import LinePool from './MaterialComponents/LinePool.vue';
+import useHandleCreate from '@/hooks/useHandleCreate';
+import useI18n from '@/hooks/useI18n';
 
 const { t } = useI18n();
 const { createLineElement, createPathElement } = useHandleCreate();
-const activeMaterial = ref("data");
+const activeMaterial = ref('data');
 
 const drawLine = (line: LinePoolItem) => {
   const strokeDashArray: [number, number] | undefined =
-    line.style === "dashed" ? [6, 6] : undefined;
+    line.style === 'dashed' ? [6, 6] : undefined;
   createLineElement(line.data, line.points[0], line.points[1], strokeDashArray);
 };
 

@@ -1,6 +1,10 @@
 import * as fabric from 'fabric';
 
-const getDistanceFromPointToLine = (point: fabric.Point, pointLineA: fabric.Point, pointLineB: fabric.Point) => {
+const getDistanceFromPointToLine = (
+  point: fabric.Point,
+  pointLineA: fabric.Point,
+  pointLineB: fabric.Point,
+) => {
   const a = pointLineA.y - pointLineB.y;
   const b = pointLineB.x - pointLineA.x;
   const c = pointLineA.x * pointLineB.y - pointLineB.x * pointLineA.y;
@@ -92,7 +96,7 @@ export const saveObjectTransform = (target: any) => {
     clippingPath,
     fontSize: target.fontSize,
     styles: target.styles,
-    width:target.width,
-    height:target.height,
+    width: target.width,
+    height: target.height,
   };
-}
+};

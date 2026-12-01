@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { jobLabels, type StudioJob } from "../useJobCenter";
+import { jobLabels, type StudioJob } from '../useJobCenter';
 defineProps<{ items: StudioJob[]; busy: boolean }>();
 defineEmits<{
   detail: [id: string];
-  action: [job: StudioJob, action: "cancel" | "retry" | "delete"];
+  action: [job: StudioJob, action: 'cancel' | 'retry' | 'delete'];
   download: [job: StudioJob];
 }>();
 </script>
@@ -11,7 +11,7 @@ defineEmits<{
   <div class="job-list">
     <article v-for="job in items" :key="job.id" class="job-card">
       <div class="job-card-title">
-        <strong>{{ job.kind === "ai-image" ? "AI 图片" : "批量导出" }}</strong
+        <strong>{{ job.kind === 'ai-image' ? 'AI 图片' : '批量导出' }}</strong
         ><span :data-status="job.status">{{
           jobLabels[job.status] || job.status
         }}</span>

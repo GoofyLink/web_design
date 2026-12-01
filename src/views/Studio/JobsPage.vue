@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import StudioPageHeader from "./components/StudioPageHeader.vue";
-import LoginPanel from "./components/LoginPanel.vue";
-import JobList from "./components/JobList.vue";
-import BatchExportForm from "./components/BatchExportForm.vue";
-import { jobLabels, useJobCenter } from "./useJobCenter";
-import "./tools.css";
-import "./jobs.css";
+import StudioPageHeader from './components/StudioPageHeader.vue';
+import LoginPanel from './components/LoginPanel.vue';
+import JobList from './components/JobList.vue';
+import BatchExportForm from './components/BatchExportForm.vue';
+import { jobLabels, useJobCenter } from './useJobCenter';
+import './tools.css';
+import './jobs.css';
 const {
   user,
   rows,
@@ -51,7 +51,7 @@ const {
               </option>
             </select></label
           ><button :disabled="busy" @click="load">
-            {{ busy ? "加载中…" : "刷新任务" }}</button
+            {{ busy ? '加载中…' : '刷新任务' }}</button
           ><RouterLink to="/account">查看内部额度</RouterLink>
         </div>
         <p class="job-hint">

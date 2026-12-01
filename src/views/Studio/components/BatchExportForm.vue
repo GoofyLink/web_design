@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { onMounted, shallowRef } from "vue";
-import { studioRequest } from "../useStudioSession";
+import { onMounted, shallowRef } from 'vue';
+import { studioRequest } from '../useStudioSession';
 const emit = defineEmits<{ created: [] }>();
 interface Design {
   id: string;
@@ -8,28 +8,28 @@ interface Design {
   version: number;
 }
 const providers = shallowRef<{ id: string; name: string; kind: string }[]>([]);
-const provider = shallowRef(""),
-  format = shallowRef("png"),
-  keyword = shallowRef("");
+const provider = shallowRef(''),
+  format = shallowRef('png'),
+  keyword = shallowRef('');
 const designs = shallowRef<Design[]>([]),
   selected = shallowRef<Design[]>([]);
 const page = shallowRef(1),
   total = shallowRef(0),
   available = shallowRef(0);
 const busy = shallowRef(false),
-  error = shallowRef(""),
-  notice = shallowRef("");
-let previousPayload = "",
+  error = shallowRef(''),
+  notice = shallowRef('');
+let previousPayload = '',
   key = crypto.randomUUID();
 async function load() {
   if (busy.value) return;
   busy.value = true;
-  error.value = "";
+  error.value = '';
   try {
     const data = await studioRequest<{ items: Design[]; total: number }>(
       `/designs?page=${page.value}&pageSize=10&keyword=${encodeURIComponent(
-        keyword.value
-      )}`
+        keyword.value,
+      )}`,
     );
     designs.value = data.items;
     total.value = data.total;
@@ -40,15 +40,15 @@ async function load() {
   }
 }
 async function capabilities() {
-  error.value = "";
+  error.value = '';
   try {
     const [data, quota] = await Promise.all([
-      studioRequest<{ providers: typeof providers.value }>("/job-capabilities"),
-      studioRequest<{ availableUnits: number }>("/task-quota"),
+      studioRequest<{ providers: typeof providers.value }>('/job-capabilities'),
+      studioRequest<{ availableUnits: number }>('/task-quota'),
     ]);
-    providers.value = data.providers.filter((p) => p.kind === "renderer");
+    providers.value = data.providers.filter((p) => p.kind === 'renderer');
     if (!providers.value.some((p) => p.id === provider.value))
-      provider.value = providers.value[0]?.id || "";
+      provider.value = providers.value[0]?.id || '';
     available.value = quota.availableUnits;
   } catch (e) {
     error.value = (e as Error).message;
@@ -67,11 +67,11 @@ function search() {
 async function submit() {
   if (busy.value || !provider.value || !selected.value.length) return;
   busy.value = true;
-  error.value = "";
-  notice.value = "";
+  error.value = '';
+  notice.value = '';
   try {
     const body = JSON.stringify({
-      kind: "batch-export",
+      kind: 'batch-export',
       providerId: provider.value,
       format: format.value,
       items: selected.value.map((d) => ({
@@ -83,15 +83,15 @@ async function submit() {
       key = crypto.randomUUID();
       previousPayload = body;
     }
-    await studioRequest("/jobs", {
-      method: "POST",
-      headers: { "Idempotency-Key": key },
+    await studioRequest('/jobs', {
+      method: 'POST',
+      headers: { 'Idempotency-Key': key },
       body,
     });
     selected.value = [];
-    previousPayload = "";
-    notice.value = "批量导出已提交，可在下方刷新查看进度";
-    emit("created");
+    previousPayload = '';
+    notice.value = '批量导出已提交，可在下方刷新查看进度';
+    emit('created');
     await capabilities();
   } catch (e) {
     error.value = (e as Error).message;
@@ -175,7 +175,7 @@ onMounted(() => {
       </button>
     </div>
     <p v-if="selected.length">
-      已选：{{ selected.map((d) => d.title).join("、") }}
+      已选：{{ selected.map((d) => d.title).join('、') }}
     </p>
     <button
       :disabled="
@@ -214,7 +214,7 @@ onMounted(() => {
 .batch-design-options small {
   color: #788297;
 }
-.batch-export-form input:not([type="checkbox"]) {
+.batch-export-form input:not([type='checkbox']) {
   padding: 10px;
   border: 1px solid #dce1ee;
   border-radius: 8px;

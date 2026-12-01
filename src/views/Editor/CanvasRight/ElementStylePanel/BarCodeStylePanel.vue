@@ -2,7 +2,7 @@
   <div class="image-style-panel">
     <ElementPosition />
     <el-divider style="margin: 12px 0" />
-    <div class="title">{{ $t("style.code") }}：</div>
+    <div class="title">{{ $t('style.code') }}：</div>
     <el-select
       class="full-row mb-10"
       v-model="handleElement.codeOption.format"
@@ -14,7 +14,7 @@
         :value="item.name"
       ></el-option>
     </el-select>
-    <div class="title">{{ $t("style.codeValue") }}：</div>
+    <div class="title">{{ $t('style.codeValue') }}：</div>
     <div class="row">
       <el-input
         v-model="handleElement.codeContent"
@@ -23,23 +23,29 @@
     </div>
     <el-row>
       <el-col :span="11">
-        <div class="title">{{ $t("style.width") }}：</div>
+        <div class="title">{{ $t('style.width') }}：</div>
         <div class="row">
-          <el-input v-model="handleElement.codeOption.width" @change="generateBarCode"></el-input>
+          <el-input
+            v-model="handleElement.codeOption.width"
+            @change="generateBarCode"
+          ></el-input>
         </div>
       </el-col>
       <el-col :span="2"></el-col>
       <el-col :span="11">
-        <div class="title">{{ $t("style.height") }}：</div>
+        <div class="title">{{ $t('style.height') }}：</div>
         <div class="row">
-          <el-input v-model="handleElement.codeOption.height" @change="generateBarCode"></el-input>
+          <el-input
+            v-model="handleElement.codeOption.height"
+            @change="generateBarCode"
+          ></el-input>
         </div>
       </el-col>
     </el-row>
 
     <el-row>
       <el-col :span="11">
-        <div class="title">{{ $t("style.bgColor") }}：</div>
+        <div class="title">{{ $t('style.bgColor') }}：</div>
         <div class="row">
           <el-popover trigger="click" width="265">
             <template #reference>
@@ -57,7 +63,7 @@
       </el-col>
       <el-col :span="2"></el-col>
       <el-col :span="11">
-        <div class="title">{{ $t("style.codeColor") }}：</div>
+        <div class="title">{{ $t('style.codeColor') }}：</div>
         <div class="row">
           <el-popover trigger="click" width="265">
             <template #reference>
@@ -83,16 +89,16 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, onMounted, ref } from "vue";
-import { storeToRefs } from "pinia";
-import { useMainStore, useTemplatesStore } from "@/store";
-import { BarCodeStyleLibs } from "@/configs/codeStyles";
-import { BarCodeElement } from "@/types/canvas";
-import JsBarCode from "jsbarcode";
-import useCanvas from "@/views/Canvas/useCanvas";
-import ElementPosition from "../Components/ElementPosition.vue";
-import ElementOutline from "../Components/ElementOutline.vue";
-import ElementShadow from "../Components/ElementShadow.vue";
+import { computed, onMounted, ref } from 'vue';
+import { storeToRefs } from 'pinia';
+import { useMainStore, useTemplatesStore } from '@/store';
+import { BarCodeStyleLibs } from '@/configs/codeStyles';
+import { BarCodeElement } from '@/types/canvas';
+import JsBarCode from 'jsbarcode';
+import useCanvas from '@/views/Canvas/useCanvas';
+import ElementPosition from '../Components/ElementPosition.vue';
+import ElementOutline from '../Components/ElementOutline.vue';
+import ElementShadow from '../Components/ElementShadow.vue';
 // const carousel = ref<HTMLFormElement>()
 const QRSize = ref(118);
 const mainStore = useMainStore();
@@ -132,13 +138,15 @@ const updateCodeError = () => {
 
 const generateBarCode = async () => {
   JsBarCode(
-    "#barcode",
+    '#barcode',
     handleElement.value.codeContent,
-    handleElement.value.codeOption
+    handleElement.value.codeOption,
   );
-  const barcode = document.getElementById("barcode");
+  const barcode = document.getElementById('barcode');
   if (!barcode) return;
-  const src = `data:image/svg+xml;base64,` + btoa(new XMLSerializer().serializeToString(barcode));
+  const src =
+    `data:image/svg+xml;base64,` +
+    btoa(new XMLSerializer().serializeToString(barcode));
   await handleElement.value.setSrc(src);
   templatesStore.modifedElement(handleElement.value, { src });
   canvas.renderAll();
@@ -247,7 +255,7 @@ const generateBarCode = async () => {
 .el-carousel__item div {
   color: #475669;
   opacity: 0.75;
-  line-height: var(--QRSize) + "px";
+  line-height: var(--QRSize) + 'px';
   margin: 0;
   text-align: center;
 }

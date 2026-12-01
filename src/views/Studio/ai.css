@@ -16,7 +16,7 @@
   color: #748096;
   cursor: pointer;
 }
-.hero-mode-tabs button[aria-selected="true"] {
+.hero-mode-tabs button[aria-selected='true'] {
   background: #fff;
   color: #4968de;
   box-shadow: 0 2px 8px #2439610c;

@@ -3,3 +3,9 @@ node_modules
 src/types/auto-imports.d.ts
 src/types/components.d.ts
 .hbuilderx
+package-lock.json
+src/auto-imports.d.ts
+src/components.d.ts
+components.d.ts
+auto-imports.d.ts
+.eslintrc-auto-import.json

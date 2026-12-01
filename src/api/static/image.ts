@@ -1,8 +1,15 @@
-import request from '@/utils/request'
-import { QueryPgaes, QueryCategory, ImagePageResult, ImageCategoryResult } from './types'
-import { AxiosPromise } from 'axios'
+import request from '@/utils/request';
+import {
+  QueryPgaes,
+  QueryCategory,
+  ImagePageResult,
+  ImageCategoryResult,
+} from './types';
+import { AxiosPromise } from 'axios';
 
-export function getImagePages(params?: QueryPgaes): AxiosPromise<ImagePageResult> {
+export function getImagePages(
+  params?: QueryPgaes,
+): AxiosPromise<ImagePageResult> {
   return request({
     url: 'api/design/image/page',
     method: 'get',
@@ -10,15 +17,19 @@ export function getImagePages(params?: QueryPgaes): AxiosPromise<ImagePageResult
   });
 }
 
-export function getImageCategory(params?: QueryCategory): AxiosPromise<ImageCategoryResult> {
+export function getImageCategory(
+  params?: QueryCategory,
+): AxiosPromise<ImageCategoryResult> {
   return request({
     url: 'api/design/image/category',
     method: 'get',
-    params
+    params,
   });
 }
 
-export function getIllustrationPages(params?: QueryPgaes): AxiosPromise<ImagePageResult> {
+export function getIllustrationPages(
+  params?: QueryPgaes,
+): AxiosPromise<ImagePageResult> {
   return request({
     url: 'api/design/illustration/page',
     method: 'get',
@@ -26,10 +37,12 @@ export function getIllustrationPages(params?: QueryPgaes): AxiosPromise<ImagePag
   });
 }
 
-export function getIllustrationCategory(params?: QueryCategory): AxiosPromise<ImageCategoryResult> {
+export function getIllustrationCategory(
+  params?: QueryCategory,
+): AxiosPromise<ImageCategoryResult> {
   return request({
     url: 'api/design/illustration/category',
     method: 'get',
-    params
+    params,
   });
 }

@@ -3,32 +3,36 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as descriptors from './descriptors'
-import { ServiceCollection } from './serviceCollection'
+import * as descriptors from './descriptors';
+import { ServiceCollection } from './serviceCollection';
 
 // ------ internal util
 export const _util = {
   serviceIds: new Map<string, ServiceIdentifier<any>>(),
   DI_TARGET: '$di$target',
   DI_DEPENDENCIES: '$di$dependencies',
-  getServiceDependencies(ctor: any): { id: ServiceIdentifier<any>; index: number }[] {
-    return ctor[this.DI_DEPENDENCIES] || []
+  getServiceDependencies(
+    ctor: any,
+  ): { id: ServiceIdentifier<any>; index: number }[] {
+    return ctor[this.DI_DEPENDENCIES] || [];
   },
-}
+};
 
 // --- interfaces ------
 
-export type BrandedService = { _serviceBrand: undefined }
+export type BrandedService = { _serviceBrand: undefined };
 
 export interface IConstructorSignature<T, Args extends any[] = []> {
-  new <Services extends BrandedService[]>(...args: [...Args, ...Services]): T
+  new <Services extends BrandedService[]>(...args: [...Args, ...Services]): T;
 }
 
 export interface ServicesAccessor {
-  get<T>(id: ServiceIdentifier<T>): T
+  get<T>(id: ServiceIdentifier<T>): T;
 }
 
-export const IInstantiationService = createDecorator<IInstantiationService>('instantiationService')
+export const IInstantiationService = createDecorator<IInstantiationService>(
+  'instantiationService',
+);
 
 /**
  * Given a list of arguments as a tuple, attempt to extract the leading, non-service arguments
@@ -38,19 +42,22 @@ export type GetLeadingNonServiceArgs<TArgs extends any[]> = TArgs extends []
   ? []
   : TArgs extends [...infer TFirst, BrandedService]
   ? GetLeadingNonServiceArgs<TFirst>
-  : TArgs
+  : TArgs;
 
 export interface IInstantiationService {
-  readonly _serviceBrand: undefined
+  readonly _serviceBrand: undefined;
 
   /**
    * Synchronously creates an instance that is denoted by the descriptor
    */
-  createInstance<T>(descriptor: descriptors.SyncDescriptor0<T>): T
-  createInstance<Ctor extends new (...args: any[]) => any, R extends InstanceType<Ctor>>(
+  createInstance<T>(descriptor: descriptors.SyncDescriptor0<T>): T;
+  createInstance<
+    Ctor extends new (...args: any[]) => any,
+    R extends InstanceType<Ctor>,
+  >(
     ctor: Ctor,
     ...args: GetLeadingNonServiceArgs<ConstructorParameters<Ctor>>
-  ): R
+  ): R;
 
   /**
    * Calls a function with a service accessor.
@@ -58,29 +65,33 @@ export interface IInstantiationService {
   invokeFunction<R, TS extends any[] = []>(
     fn: (accessor: ServicesAccessor, ...args: TS) => R,
     ...args: TS
-  ): R
+  ): R;
 
   /**
    * Creates a child of this service which inherits all current services
    * and adds/overwrites the given services.
    */
-  createChild(services: ServiceCollection): IInstantiationService
+  createChild(services: ServiceCollection): IInstantiationService;
 }
 
 /**
  * Identifies a service of type `T`.
  */
 export interface ServiceIdentifier<T> {
-  (...args: any[]): void
-  type: T
+  (...args: any[]): void;
+  type: T;
 }
 
-function storeServiceDependency(id: Function, target: Function, index: number): void {
+function storeServiceDependency(
+  id: Function,
+  target: Function,
+  index: number,
+): void {
   if ((target as any)[_util.DI_TARGET] === target) {
-    ;(target as any)[_util.DI_DEPENDENCIES].push({ id, index })
+    (target as any)[_util.DI_DEPENDENCIES].push({ id, index });
   } else {
-    ;(target as any)[_util.DI_DEPENDENCIES] = [{ id, index }]
-    ;(target as any)[_util.DI_TARGET] = target
+    (target as any)[_util.DI_DEPENDENCIES] = [{ id, index }];
+    (target as any)[_util.DI_TARGET] = target;
   }
 }
 
@@ -89,18 +100,20 @@ function storeServiceDependency(id: Function, target: Function, index: number): 
  */
 export function createDecorator<T>(serviceId: string): ServiceIdentifier<T> {
   if (_util.serviceIds.has(serviceId)) {
-    return _util.serviceIds.get(serviceId)!
+    return _util.serviceIds.get(serviceId)!;
   }
 
   const id = <any>function (target: Function, key: string, index: number): any {
     if (arguments.length !== 3) {
-      throw new Error('@IServiceName-decorator can only be used to decorate a parameter')
+      throw new Error(
+        '@IServiceName-decorator can only be used to decorate a parameter',
+      );
     }
-    storeServiceDependency(id, target, index)
-  }
+    storeServiceDependency(id, target, index);
+  };
 
-  id.toString = () => serviceId
+  id.toString = () => serviceId;
 
-  _util.serviceIds.set(serviceId, id)
-  return id
+  _util.serviceIds.set(serviceId, id);
+  return id;
 }

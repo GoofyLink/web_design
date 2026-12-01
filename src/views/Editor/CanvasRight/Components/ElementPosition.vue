@@ -203,24 +203,24 @@
 </template>
 
 <script lang="ts" setup>
-import { ref } from "vue";
-import { storeToRefs } from "pinia";
-import { AlignCommand, LayerCommand } from "@/types/elements";
-import { useMainStore, useTemplatesStore } from "@/store";
-import useCanvas from "@/views/Canvas/useCanvas";
-import useHandleTool from "@/hooks/useHandleTool";
-import useHandleActive from "@/hooks/useHandleActive";
+import { ref } from 'vue';
+import { storeToRefs } from 'pinia';
+import { AlignCommand, LayerCommand } from '@/types/elements';
+import { useMainStore, useTemplatesStore } from '@/store';
+import useCanvas from '@/views/Canvas/useCanvas';
+import useHandleTool from '@/hooks/useHandleTool';
+import useHandleActive from '@/hooks/useHandleActive';
 
 const templatesStore = useTemplatesStore();
 const { alignElement, layerElement } = useHandleTool();
 const [canvas] = useCanvas();
 const { canvasObject } = storeToRefs(useMainStore());
 const { handleActive } = useHandleActive();
-const left = handleActive("left");
-const top = handleActive("top");
-const height = handleActive("height");
-const width = handleActive("width");
-const angle = handleActive("angle");
+const left = handleActive('left');
+const top = handleActive('top');
+const height = handleActive('height');
+const width = handleActive('width');
+const angle = handleActive('angle');
 // const handleElement = computed(() => canvasObject.value as CanvasElement)
 // const { x, y } = getWidthHeight(canvas.activeObject.value as FabricObject)
 const isFixed = ref(false);
@@ -230,15 +230,15 @@ const changeFixedRatio = (status: boolean) => {
 };
 
 // 修改旋转45度（顺时针或逆时针）
-const changeRotate45 = (command: "+" | "-") => {
+const changeRotate45 = (command: '+' | '-') => {
   const [canvas] = useCanvas();
   if (!canvasObject.value || !canvas) return;
   let _rotate = Math.floor(canvasObject.value.angle / 45) * 45;
-  if (command === "+") _rotate = _rotate + 45;
-  else if (command === "-") _rotate = _rotate - 45;
+  if (command === '+') _rotate = _rotate + 45;
+  else if (command === '-') _rotate = _rotate - 45;
   if (_rotate < -180) _rotate = -180;
   if (_rotate > 180) _rotate = 180;
-  templatesStore.modifedElement(canvasObject.value, {angle: _rotate});
+  templatesStore.modifedElement(canvasObject.value, { angle: _rotate });
 };
 </script>
 

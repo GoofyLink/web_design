@@ -21,7 +21,7 @@ export type LoadImageOptions = Abortable & {
  */
 export const loadImage = (
   url: string,
-  { signal, crossOrigin = null }: LoadImageOptions = {}
+  { signal, crossOrigin = null }: LoadImageOptions = {},
 ) =>
   new Promise<HTMLImageElement>(function (resolve, reject) {
     if (signal && signal.aborted) {
@@ -61,7 +61,7 @@ export type EnlivenObjectOptions = Abortable & {
    */
   reviver?: <T extends BaseFabricObject | FabricObject | filters.BaseFilter>(
     serializedObj: Record<string, any>,
-    instance: T
+    instance: T,
   ) => void;
 };
 
@@ -75,18 +75,17 @@ export type EnlivenObjectOptions = Abortable & {
  * @returns {Promise<FabricObject[]>}
  */
 export const enlivenObjects = <
-  T extends BaseFabricObject | FabricObject | filters.BaseFilter
+  T extends BaseFabricObject | FabricObject | filters.BaseFilter,
 >(
   objects: any[],
-  { signal, reviver = noop }: EnlivenObjectOptions = {}
+  { signal, reviver = noop }: EnlivenObjectOptions = {},
 ) =>
   new Promise<T[]>((resolve, reject) => {
     const instances: T[] = [];
     signal && signal.addEventListener('abort', reject, { once: true });
     Promise.all(
       objects.map((obj) =>
-        (classRegistry
-          .getClass(obj.type) as any)
+        (classRegistry.getClass(obj.type) as any)
           .fromObject(obj, {
             signal,
             reviver,
@@ -95,8 +94,8 @@ export const enlivenObjects = <
             reviver<T>(obj, fabricInstance);
             instances.push(fabricInstance);
             return fabricInstance;
-          })
-      )
+          }),
+      ),
     )
       .then(resolve)
       .catch((error) => {
@@ -120,10 +119,10 @@ export const enlivenObjects = <
  * @returns {Promise<Record<string, FabricObject | TFiller | null>>} the input object with enlived values
  */
 export const enlivenObjectEnlivables = <
-  R = Record<string, FabricObject | TFiller | null>
+  R = Record<string, FabricObject | TFiller | null>,
 >(
   serializedObject: any,
-  { signal }: Abortable = {}
+  { signal }: Abortable = {},
 ) =>
   new Promise<R>((resolve, reject) => {
     const instances: (FabricObject | TFiller)[] = [];
@@ -143,13 +142,12 @@ export const enlivenObjectEnlivables = <
           ([enlived]) => {
             instances.push(enlived);
             return enlived;
-          }
+          },
         );
       }
       // pattern
       if (value.source) {
-        return (classRegistry
-          .getClass('pattern') as any)
+        return (classRegistry.getClass('pattern') as any)
           .fromObject(value, { signal })
           .then((pattern: Pattern) => {
             instances.push(pattern);

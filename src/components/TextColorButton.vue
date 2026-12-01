@@ -2,7 +2,10 @@
   <div class="text-color-btn">
     <slot></slot>
     <div class="text-color-block">
-      <div class="text-color-block-content" :style="{ backgroundColor: color }"></div>
+      <div
+        class="text-color-block-content"
+        :style="{ backgroundColor: color }"
+      ></div>
     </div>
   </div>
 </template>
@@ -13,7 +16,7 @@ defineProps({
     type: String,
     required: true,
   },
-})
+});
 </script>
 
 <style lang="scss" scoped>

@@ -1,4 +1,5 @@
-import { computed, onBeforeUnmount, shallowRef } from "vue";
+import { computed, onBeforeUnmount, shallowRef } from 'vue';
+import { localLayout, type LocalLayoutRequest } from './aiCanvas/localLayout';
 import {
   Canvas,
   FabricImage,
@@ -10,30 +11,35 @@ import {
   Group,
   ActiveSelection,
   version as fabricVersion,
-} from "fabric";
-import { studioRequest } from "./useStudioSession";
-import { loadDesignFont } from "./designFonts";
+} from 'fabric';
+import { studioRequest } from './useStudioSession';
+import { loadDesignFont } from './designFonts';
 import {
   checkSize,
   uploadImage,
   type SavedDesign,
   type DesignContent,
-} from "./designDocument";
-import { useCanvasEditing, type EditableObject } from "./useCanvasEditing";
+} from './designDocument';
+import { useCanvasEditing, type EditableObject } from './useCanvasEditing';
 FabricObject.customProperties = [
   ...new Set([
     ...FabricObject.customProperties,
-    "assetId",
-    "fontAssetId",
-    "editorId",
-    "editorLocked",
-    "editorName",
+    'assetId',
+    'fontAssetId',
+    'editorId',
+    'editorLocked',
+    'editorName',
   ]),
 ];
+/**
+ * 管理单个作品的 Fabric 实例、资源加载、撤销历史和版本化保存。
+ * @param id 服务端作品 ID；作品访问权限由后端校验。
+ * 普通设计与 AI 画布共享此状态层，页面卸载时释放画布及临时资源。
+ */
 export function useDesignEditor(id: string) {
   const design = shallowRef<SavedDesign>(),
     busy = shallowRef(false),
-    error = shallowRef(""),
+    error = shallowRef(''),
     dirty = shallowRef(false),
     ready = shallowRef(false);
   let canvas: Canvas | undefined;
@@ -46,10 +52,10 @@ export function useDesignEditor(id: string) {
     historyCount = shallowRef(0);
   const canUndo = computed(() => historyIndex.value > 0);
   const canRedo = computed(() => historyIndex.value < historyCount.value - 1);
-  const background = shallowRef("#ffffff");
+  const background = shallowRef('#ffffff');
   let suppress = false;
   let history: string[] = [],
-    savedJSON = "";
+    savedJSON = '';
   let host: HTMLElement | undefined;
   let resizeObserver: ResizeObserver | undefined;
   const editing = useCanvasEditing(
@@ -58,7 +64,7 @@ export function useDesignEditor(id: string) {
     () => busy.value || !ready.value,
     (message) => {
       error.value = message;
-    }
+    },
   );
   const blobs: string[] = [];
   const assetCache = new Map<string, string>();
@@ -84,41 +90,41 @@ export function useDesignEditor(id: string) {
   function unload(e: BeforeUnloadEvent) {
     if (dirty.value) {
       e.preventDefault();
-      e.returnValue = "";
+      e.returnValue = '';
     }
   }
-  window.addEventListener("beforeunload", unload);
+  window.addEventListener('beforeunload', unload);
   async function assetURL(assetId: string) {
     if (assetCache.has(assetId)) return assetCache.get(assetId)!;
     const ticket = await studioRequest<{ url: string }>(
       `/assets/${assetId}/access-url`,
-      { method: "POST" }
+      { method: 'POST' },
     );
-    if (!ticket.url.startsWith("/api/v1/")) throw new Error("素材地址无效");
+    if (!ticket.url.startsWith('/api/v1/')) throw new Error('素材地址无效');
     const response = await fetch(ticket.url);
-    if (!response.ok) throw new Error("图片已失效，请重新打开作品");
+    if (!response.ok) throw new Error('图片已失效，请重新打开作品');
     const blob = await response.blob();
-    if (disposed) throw new Error("编辑器已关闭");
+    if (disposed) throw new Error('编辑器已关闭');
     const url = URL.createObjectURL(blob);
     blobs.push(url);
     assetCache.set(assetId, url);
     return url;
   }
   async function hydrate(node: any): Promise<void> {
-    if (!node || typeof node !== "object") return;
+    if (!node || typeof node !== 'object') return;
     if (node.editorLocked) {
       node.selectable = false;
       node.evented = false;
     }
     if (node.fontAssetId)
       node.fontFamily = await loadDesignFont(node.fontAssetId);
-    if (String(node.type).toLowerCase() === "image") {
+    if (String(node.type).toLowerCase() === 'image') {
       node.src = await assetURL(node.assetId);
     }
     await Promise.all(
       Object.values(node)
-        .filter((v) => typeof v === "object")
-        .map(hydrate)
+        .filter((v) => typeof v === 'object')
+        .map(hydrate),
     );
   }
   async function init(element: HTMLCanvasElement, container?: HTMLElement) {
@@ -126,6 +132,22 @@ export function useDesignEditor(id: string) {
     busy.value = true;
     try {
       const data = await studioRequest<SavedDesign>(`/designs/${id}`);
+      if (
+        data.content.document.editorMode === 'ai-canvas' &&
+        !location.pathname.startsWith('/ai-canvas/')
+      ) {
+        const { default: router } = await import('@/router');
+        await router.replace('/ai-canvas/' + id);
+        return;
+      }
+      if (data.content.document.editorMode === 'photo') {
+        const { default: router } = await import('@/router');
+        await router.replace({
+          path: '/photo/' + id,
+          query: router.currentRoute.value.query,
+        });
+        return;
+      }
       const document = structuredClone(data.content.document);
       await hydrate(document);
       if (disposed) return;
@@ -134,25 +156,25 @@ export function useDesignEditor(id: string) {
       canvas = new Canvas(element, {
         width: data.content.width * scale,
         height: data.content.height * scale,
-        backgroundColor: "#ffffff",
+        backgroundColor: '#ffffff',
         preserveObjectStacking: true,
       });
       await canvas.loadFromJSON(document);
       if (disposed) return;
       fit();
       canvas.requestRenderAll();
-      canvas.on("selection:created", editing.sync);
-      canvas.on("selection:updated", editing.sync);
-      canvas.on("selection:cleared", editing.sync);
-      canvas.on("text:changed", changed);
-      canvas.on("object:modified", changed);
-      canvas.on("object:added", changed);
-      canvas.on("object:removed", changed);
+      canvas.on('selection:created', editing.sync);
+      canvas.on('selection:updated', editing.sync);
+      canvas.on('selection:cleared', editing.sync);
+      canvas.on('text:changed', changed);
+      canvas.on('object:modified', changed);
+      canvas.on('object:added', changed);
+      canvas.on('object:removed', changed);
       ready.value = true;
       background.value =
-        typeof canvas.backgroundColor === "string"
-          ? canvas.backgroundColor || "#ffffff"
-          : "#ffffff";
+        typeof canvas.backgroundColor === 'string'
+          ? canvas.backgroundColor || '#ffffff'
+          : '#ffffff';
       editing.sync();
       savedJSON = JSON.stringify(canonical());
       history = [savedJSON];
@@ -163,7 +185,7 @@ export function useDesignEditor(id: string) {
           (obj) =>
             obj instanceof FabricImage &&
             !(obj as EditableObject).editorLocked &&
-            obj.visible
+            obj.visible,
         );
       if (first) canvas.setActiveObject(first);
       editing.sync();
@@ -179,17 +201,20 @@ export function useDesignEditor(id: string) {
       busy.value = false;
     }
   }
+  // 保存与撤销使用同一种文档结构，资源按 assetId 持久化，避免保存临时 URL。
   function canonical(): DesignContent {
-    if (!canvas || !design.value) throw new Error("画布尚未就绪");
+    if (!canvas || !design.value) throw new Error('画布尚未就绪');
     const document = canvas.toObject();
+    if (design.value.content.document.editorMode)
+      document.editorMode = design.value.content.document.editorMode;
     const walk = (node: any) => {
-      if (!node || typeof node !== "object") return;
-      if (String(node.type).toLowerCase() === "image") {
-        if (!node.assetId) throw new Error("图片缺少素材标识");
+      if (!node || typeof node !== 'object') return;
+      if (String(node.type).toLowerCase() === 'image') {
+        if (!node.assetId) throw new Error('图片缺少素材标识');
         node.src = `asset:${node.assetId}`;
       }
       Object.values(node)
-        .filter((v) => typeof v === "object")
+        .filter((v) => typeof v === 'object')
         .forEach(walk);
     };
     walk(document);
@@ -198,35 +223,117 @@ export function useDesignEditor(id: string) {
   async function save() {
     if (busy.value || !ready.value) return;
     busy.value = true;
-    error.value = "";
+    error.value = '';
 
     try {
       const content = canonical();
       const result = await studioRequest<{ version: number }>(
         `/designs/${id}/document`,
         {
-          method: "PUT",
+          method: 'PUT',
           body: JSON.stringify({ version: design.value!.version, content }),
-        }
+        },
       );
       design.value = { ...design.value!, version: result.version, content };
       savedJSON = JSON.stringify(content);
       dirty.value = JSON.stringify(canonical()) !== savedJSON;
     } catch (e) {
-      error.value = (e as Error).message + "；当前画布仍保留，可先保存到本地。";
+      error.value = (e as Error).message + '；当前画布仍保留，可先保存到本地。';
     } finally {
       busy.value = false;
     }
   }
+  /** 本地排版替换上次生成的节点，保留手动元素，并合并为一次撤销操作。 */
+  async function generateLocal(request: LocalLayoutRequest) {
+    if (!canvas || !design.value || busy.value || !ready.value) return false;
+    const { width, height } = design.value.content;
+    const plan = localLayout(request, width, height);
+    const nodes: FabricObject[] = plan.objects.map(({ type, ...options }) =>
+      type === 'Textbox'
+        ? new Textbox(options.text, options as any)
+        : new Rect(options as any),
+    );
+    if (disposed || !canvas || busy.value) return false;
+    suppress = true;
+    canvas.discardActiveObject();
+    const images = canvas
+      .getObjects()
+      .filter(
+        (o) =>
+          o instanceof FabricImage &&
+          o.visible &&
+          !(o as EditableObject).editorLocked,
+      );
+    canvas.remove(
+      ...canvas
+        .getObjects()
+        .filter((o) =>
+          (o as EditableObject).editorName?.startsWith('本地排版 ·'),
+        ),
+    );
+    nodes.forEach((node, i) => {
+      (node as EditableObject).editorName =
+        '本地排版 · ' +
+        (i === 0
+          ? '背景'
+          : node instanceof Textbox
+          ? node.text.slice(0, 12)
+          : '装饰');
+      canvas!.insertAt(i, node);
+    });
+    const box = plan.imageBox;
+    images.forEach((image, i) => {
+      const cell = (box.w * width) / images.length;
+      image.scale(
+        Math.min((cell * 0.94) / image.width, (box.h * height) / image.height),
+      );
+      image.set({
+        left: box.x * width + i * cell + (cell - image.getScaledWidth()) / 2,
+        top: box.y * height + (box.h * height - image.getScaledHeight()) / 2,
+        angle: 0,
+      });
+      image.setCoords();
+    });
+    if (!images.length) {
+      const shape = new Rect({
+        left: box.x * width,
+        top: box.y * height,
+        width: box.w * width,
+        height: box.h * height,
+        fill: plan.accent,
+        rx: Math.min(width, height) * 0.035,
+        ry: Math.min(width, height) * 0.035,
+        opacity: 0.16,
+      });
+      (shape as EditableObject).editorName = '本地排版 · 色块';
+      canvas.add(shape);
+      const hint = new Textbox('在左侧上传图片，或直接编辑此区域', {
+        left: (box.x + 0.05) * width,
+        top: (box.y + box.h / 2) * height,
+        width: (box.w - 0.1) * width,
+        fontFamily: 'sans-serif',
+        fontSize: Math.max(12, width * 0.025),
+        fill: plan.accent,
+        textAlign: 'center',
+      });
+      (hint as EditableObject).editorName = '本地排版 · 图片提示';
+      canvas.add(hint);
+    }
+    canvas.setActiveObject(nodes.find((n) => n instanceof Textbox)!);
+    suppress = false;
+    changed();
+    canvas.requestRenderAll();
+    return true;
+  }
   function addText() {
     if (!canvas || busy.value) return;
-    const text = new Textbox("双击编辑文字", {
+    const text = new Textbox('双击编辑文字', {
       left: 40,
       top: 40,
       width: Math.max(1, Math.min(400, design.value!.content.width - 50)),
       fontSize: Math.max(20, Math.round(design.value!.content.width / 25)),
-      fontFamily: "sans-serif",
-      fill: "#202536",
+      fontFamily: 'sans-serif',
+      fill: '#202536',
     });
     canvas.add(text);
     canvas.setActiveObject(text);
@@ -238,7 +345,7 @@ export function useDesignEditor(id: string) {
       top: 40,
       width: 160,
       height: 160,
-      fill: "#6374ff",
+      fill: '#6374ff',
     });
     canvas.add(rect);
     canvas.setActiveObject(rect);
@@ -258,7 +365,7 @@ export function useDesignEditor(id: string) {
   async function addImage(file: File) {
     if (!canvas || busy.value) return;
     busy.value = true;
-    error.value = "";
+    error.value = '';
     try {
       const asset = await uploadImage(file);
       const image = await FabricImage.fromURL(await assetURL(asset.id));
@@ -267,8 +374,8 @@ export function useDesignEditor(id: string) {
         Math.min(
           1,
           design.value!.content.width / asset.width,
-          design.value!.content.height / asset.height
-        )
+          design.value!.content.height / asset.height,
+        ),
       );
       canvas.add(image);
       canvas.setActiveObject(image);
@@ -281,7 +388,7 @@ export function useDesignEditor(id: string) {
   async function addAsset(assetId: string) {
     if (!canvas || busy.value || !ready.value) return;
     busy.value = true;
-    error.value = "";
+    error.value = '';
     try {
       const image = await FabricImage.fromURL(await assetURL(assetId));
       if (disposed || !canvas) return;
@@ -290,8 +397,8 @@ export function useDesignEditor(id: string) {
         Math.min(
           1,
           design.value!.content.width / image.width,
-          design.value!.content.height / image.height
-        )
+          design.value!.content.height / image.height,
+        ),
       );
       canvas.add(image);
       canvas.setActiveObject(image);
@@ -308,17 +415,17 @@ export function useDesignEditor(id: string) {
       | undefined;
     if (!canvas || busy.value || !ready.value) return;
     if (!(object instanceof Textbox) || object.editorLocked) {
-      error.value = "请先选中一个可编辑的文字图层";
+      error.value = '请先选中一个可编辑的文字图层';
       return;
     }
     busy.value = true;
-    error.value = "";
+    error.value = '';
     try {
-      const family = assetId ? await loadDesignFont(assetId) : "Arial";
+      const family = assetId ? await loadDesignFont(assetId) : 'Arial';
       if (disposed) return;
       if (assetId) object.fontAssetId = assetId;
       else delete object.fontAssetId;
-      object.set("fontFamily", family);
+      object.set('fontFamily', family);
       object.initDimensions();
       object.setCoords();
       changed();
@@ -331,7 +438,7 @@ export function useDesignEditor(id: string) {
   }
   function download(blob: Blob, name: string) {
     const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
+    const a = document.createElement('a');
     a.href = url;
     a.download = name;
     a.click();
@@ -343,15 +450,15 @@ export function useDesignEditor(id: string) {
         new Blob(
           [
             JSON.stringify({
-              format: "huizuo-design",
+              format: 'huizuo-design',
               version: 1,
               title: design.value!.title,
               content: canonical(),
             }),
           ],
-          { type: "application/json" }
+          { type: 'application/json' },
         ),
-        `${design.value!.title}.json`
+        `${design.value!.title}.json`,
       );
     } catch (e) {
       error.value = (e as Error).message;
@@ -376,15 +483,15 @@ export function useDesignEditor(id: string) {
       Math.min(
         1,
         Math.max(40, width - 96) / design.value.content.width,
-        Math.max(40, height - 96) / design.value.content.height
-      ) * 100
+        Math.max(40, height - 96) / design.value.content.height,
+      ) * 100,
     );
   }
   async function restore(index: number) {
     if (!canvas || busy.value || index < 0 || index >= history.length) return;
     busy.value = true;
     suppress = true;
-    error.value = "";
+    error.value = '';
     try {
       const activeId = (canvas.getActiveObject() as EditableObject | undefined)
         ?.editorId;
@@ -395,9 +502,9 @@ export function useDesignEditor(id: string) {
       await canvas.loadFromJSON(doc);
       design.value = { ...design.value!, content };
       background.value =
-        typeof canvas.backgroundColor === "string"
-          ? canvas.backgroundColor || "#ffffff"
-          : "#ffffff";
+        typeof canvas.backgroundColor === 'string'
+          ? canvas.backgroundColor || '#ffffff'
+          : '#ffffff';
       fit();
       historyIndex.value = index;
       const active = canvas
@@ -406,7 +513,7 @@ export function useDesignEditor(id: string) {
           (obj) =>
             (obj as EditableObject).editorId === activeId &&
             !(obj as EditableObject).editorLocked &&
-            obj.visible
+            obj.visible,
         );
       if (active) canvas.setActiveObject(active);
       editing.sync();
@@ -430,7 +537,7 @@ export function useDesignEditor(id: string) {
       !canvas ||
       !obj ||
       busy.value ||
-      obj.isType("ActiveSelection") ||
+      obj.isType('ActiveSelection') ||
       (obj as EditableObject).editorLocked
     )
       return;
@@ -458,7 +565,7 @@ export function useDesignEditor(id: string) {
     if (
       !obj ||
       busy.value ||
-      obj.isType("ActiveSelection") ||
+      obj.isType('ActiveSelection') ||
       (obj as EditableObject).editorLocked
     )
       return;
@@ -512,6 +619,12 @@ export function useDesignEditor(id: string) {
   }
   function setBackground(value: string) {
     if (!canvas || busy.value) return;
+    if (design.value?.content.document.editorMode === 'ai-canvas') {
+      const backdrop = canvas
+        .getObjects()
+        .find((o) => (o as EditableObject).editorName === '本地排版 · 背景');
+      backdrop?.set('fill', value);
+    }
     canvas.backgroundColor = value;
     background.value = value;
     canvas.requestRenderAll();
@@ -598,10 +711,10 @@ export function useDesignEditor(id: string) {
     obj.setPositionByOrigin(
       new Point(
         design.value!.content.width / 2,
-        design.value!.content.height / 2
+        design.value!.content.height / 2,
       ),
-      "center",
-      "center"
+      'center',
+      'center',
     );
     obj.setCoords();
     canvas.requestRenderAll();
@@ -610,10 +723,10 @@ export function useDesignEditor(id: string) {
   async function restoreHistory(historyId: string) {
     if (!canvas || busy.value || !design.value) return false;
     busy.value = true;
-    error.value = "";
+    error.value = '';
     try {
       await studioRequest(`/designs/${id}/history/${historyId}/restore`, {
-        method: "POST",
+        method: 'POST',
         body: JSON.stringify({ version: design.value.version }),
       });
       const data = await studioRequest<SavedDesign>(`/designs/${id}`);
@@ -623,9 +736,9 @@ export function useDesignEditor(id: string) {
       await canvas.loadFromJSON(document);
       design.value = data;
       background.value =
-        typeof canvas.backgroundColor === "string"
+        typeof canvas.backgroundColor === 'string'
           ? canvas.backgroundColor
-          : "";
+          : '';
       savedJSON = JSON.stringify(canonical());
       history = [savedJSON];
       historyIndex.value = 0;
@@ -637,36 +750,37 @@ export function useDesignEditor(id: string) {
       return true;
     } catch (e) {
       error.value =
-        (e as Error).message + "；恢复后如加载失败，请刷新页面核对最新版本。";
+        (e as Error).message + '；恢复后如加载失败，请刷新页面核对最新版本。';
       return false;
     } finally {
       suppress = false;
       busy.value = false;
     }
   }
-  async function png(format: "png" | "jpeg" = "png") {
+  // 先保存当前版本再申请导出检查，确保上报记录对应实际导出的作品。
+  async function png(format: 'png' | 'jpeg' = 'png') {
     if (!canvas || !ready.value || busy.value) return;
     if (dirty.value) {
       await save();
       if (dirty.value) return;
     }
     busy.value = true;
-    error.value = "";
+    error.value = '';
     let output: StaticCanvas | undefined,
-      checkId = "",
+      checkId = '',
       exported = false;
     const eventId = crypto.randomUUID();
     try {
       const check = await studioRequest<{ checkId: string }>(
         `/designs/${id}/export-check`,
         {
-          method: "POST",
+          method: 'POST',
           body: JSON.stringify({
             version: design.value!.version,
             format,
             scale: 1,
           }),
-        }
+        },
       );
       checkId = check.checkId;
       const document = canvas.toObject();
@@ -677,30 +791,30 @@ export function useDesignEditor(id: string) {
         enableRetinaScaling: false,
       });
       await output.loadFromJSON(document);
-      if (format === "jpeg" && !output.backgroundColor)
-        output.backgroundColor = "#ffffff";
+      if (format === 'jpeg' && !output.backgroundColor)
+        output.backgroundColor = '#ffffff';
       documentLink(
         output.toDataURL({ format, quality: 0.95, multiplier: 1 }),
-        `${design.value!.title}.${format === "jpeg" ? "jpg" : "png"}`
+        `${design.value!.title}.${format === 'jpeg' ? 'jpg' : 'png'}`,
       ).click();
       exported = true;
-      await studioRequest("/export-events", {
-        method: "POST",
-        body: JSON.stringify({ eventId, checkId, status: "succeeded" }),
+      await studioRequest('/export-events', {
+        method: 'POST',
+        body: JSON.stringify({ eventId, checkId, status: 'succeeded' }),
       });
     } catch (e) {
       error.value = exported
-        ? "图片已导出，但导出记录保存失败：" + (e as Error).message
+        ? '图片已导出，但导出记录保存失败：' + (e as Error).message
         : (e as Error).message;
       if (checkId && !exported) {
         try {
-          await studioRequest("/export-events", {
-            method: "POST",
+          await studioRequest('/export-events', {
+            method: 'POST',
             body: JSON.stringify({
               eventId,
               checkId,
-              status: "failed",
-              errorCode: "browser_render_failed",
+              status: 'failed',
+              errorCode: 'browser_render_failed',
             }),
           });
         } catch {
@@ -719,7 +833,7 @@ export function useDesignEditor(id: string) {
       if (dirty.value) return;
     }
     busy.value = true;
-    error.value = "";
+    error.value = '';
     let output: StaticCanvas | undefined;
     try {
       const content = design.value!.content;
@@ -730,22 +844,22 @@ export function useDesignEditor(id: string) {
       });
       await output.loadFromJSON(canvas.toObject());
       const url = output.toDataURL({
-        format: "png",
+        format: 'png',
         multiplier: Math.min(1, 800 / Math.max(content.width, content.height)),
       });
       const blob = await (await fetch(url)).blob();
       const asset = await uploadImage(
-        new File([blob], "作品封面.png", { type: "image/png" })
+        new File([blob], '作品封面.png', { type: 'image/png' }),
       );
       const result = await studioRequest<{ version: number }>(
         `/designs/${id}/cover`,
         {
-          method: "POST",
+          method: 'POST',
           body: JSON.stringify({
             version: design.value!.version,
             assetId: asset.id,
           }),
-        }
+        },
       );
       design.value = {
         ...design.value!,
@@ -762,14 +876,14 @@ export function useDesignEditor(id: string) {
     }
   }
   function documentLink(href: string, name: string) {
-    const link = document.createElement("a");
+    const link = document.createElement('a');
     link.href = href;
     link.download = name;
     return link;
   }
   function keyboard(event: KeyboardEvent) {
     const target = event.target as HTMLElement;
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s") {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') {
       event.preventDefault();
       void save();
       return;
@@ -782,67 +896,68 @@ export function useDesignEditor(id: string) {
       return;
     if (event.ctrlKey || event.metaKey) {
       const key = event.key.toLowerCase();
-      if (key === "z") {
+      if (key === 'z') {
         event.preventDefault();
         void (event.shiftKey ? redo() : undo());
-      } else if (key === "y") {
+      } else if (key === 'y') {
         event.preventDefault();
         void redo();
-      } else if (key === "d") {
+      } else if (key === 'd') {
         event.preventDefault();
         void duplicate();
-      } else if (key === "a") {
+      } else if (key === 'a') {
         event.preventDefault();
         selectAll();
-      } else if (key === "g") {
+      } else if (key === 'g') {
         event.preventDefault();
         if (event.shiftKey) ungroupSelection();
         else groupSelection();
       } else if (
-        key === "c" &&
+        key === 'c' &&
         canvas?.getActiveObject() &&
-        !canvas.getActiveObject()?.isType("ActiveSelection")
+        !canvas.getActiveObject()?.isType('ActiveSelection')
       ) {
         event.preventDefault();
         void copySelection();
-      } else if (key === "v" && hasClipboard.value) {
+      } else if (key === 'v' && hasClipboard.value) {
         event.preventDefault();
         void pasteSelection();
       }
     } else if (
-      ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key) &&
+      ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key) &&
       canvas?.getActiveObject()
     ) {
       event.preventDefault();
       const step = event.shiftKey ? 10 : 1;
       nudge(
-        event.key === "ArrowLeft"
+        event.key === 'ArrowLeft'
           ? -step
-          : event.key === "ArrowRight"
+          : event.key === 'ArrowRight'
           ? step
           : 0,
-        event.key === "ArrowUp" ? -step : event.key === "ArrowDown" ? step : 0
+        event.key === 'ArrowUp' ? -step : event.key === 'ArrowDown' ? step : 0,
       );
-    } else if (event.key === "Escape") {
+    } else if (event.key === 'Escape') {
       canvas?.discardActiveObject();
       canvas?.requestRenderAll();
       editing.sync();
-    } else if (event.key === "Delete" || event.key === "Backspace") {
+    } else if (event.key === 'Delete' || event.key === 'Backspace') {
       event.preventDefault();
       remove();
     }
   }
-  window.addEventListener("keydown", keyboard);
+  window.addEventListener('keydown', keyboard);
   onBeforeUnmount(() => {
     disposed = true;
     resizeObserver?.disconnect();
-    window.removeEventListener("keydown", keyboard);
-    window.removeEventListener("beforeunload", unload);
+    window.removeEventListener('keydown', keyboard);
+    window.removeEventListener('beforeunload', unload);
     if (canvas)
       void canvas.dispose().finally(() => blobs.forEach(URL.revokeObjectURL));
     else blobs.forEach(URL.revokeObjectURL);
   });
   return {
+    generateLocal,
     ...editing,
     copySelection,
     pasteSelection,

@@ -1,6 +1,6 @@
 <template>
   <div class="shape-style-panel">
-    <ElementPosition/>
+    <ElementPosition />
     <el-divider style="margin: 12px 0" />
     <ElementFill />
     <el-divider style="margin: 12px 0" />
@@ -13,12 +13,11 @@
 </template>
 
 <script lang="ts" setup>
-import ElementPosition from '../Components/ElementPosition.vue'
-import ElementOpacity from '../Components/ElementOpacity.vue'
-import ElementOutline from '../Components/ElementOutline.vue'
-import ElementShadow from '../Components/ElementShadow.vue'
-import ElementFill from '../Backgrounds/ElementFill.vue'
-
+import ElementPosition from '../Components/ElementPosition.vue';
+import ElementOpacity from '../Components/ElementOpacity.vue';
+import ElementOutline from '../Components/ElementOutline.vue';
+import ElementShadow from '../Components/ElementShadow.vue';
+import ElementFill from '../Backgrounds/ElementFill.vue';
 </script>
 
 <style lang="scss" scoped>

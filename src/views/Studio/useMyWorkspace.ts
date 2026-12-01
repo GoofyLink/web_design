@@ -1,7 +1,7 @@
-import { computed, onBeforeUnmount, ref, watch } from "vue";
-import { studioRequest, useStudioSession } from "./useStudioSession";
+import { computed, onBeforeUnmount, ref, watch } from 'vue';
+import { studioRequest, useStudioSession } from './useStudioSession';
 
-export type WorkspaceTab = "作品" | "上传" | "收藏" | "回收站";
+export type WorkspaceTab = '作品' | '上传' | '收藏' | '回收站';
 export interface WorkspaceItem {
   id: string;
   title?: string;
@@ -15,17 +15,18 @@ export interface WorkspaceItem {
   content?: { width: number; height: number; coverAssetId?: string };
   thumbnail?: string;
 }
+/** 我的作品、文件夹与回收站状态；预览使用临时 URL，切换或卸载时释放。 */
 export function useMyWorkspace() {
   const { user } = useStudioSession();
-  const tab = ref<WorkspaceTab>("作品"),
-    keyword = ref(""),
+  const tab = ref<WorkspaceTab>('作品'),
+    keyword = ref(''),
     page = ref(1);
   const items = ref<WorkspaceItem[]>([]),
     total = ref(0),
     busy = ref(false),
-    error = ref("");
-  const sort = ref("recent");
-  const folderId = ref("");
+    error = ref('');
+  const sort = ref('recent');
+  const folderId = ref('');
   let generation = 0;
   const blobs = new Set<string>();
   function clearImages() {
@@ -34,14 +35,14 @@ export function useMyWorkspace() {
   }
   const visible = computed(() => {
     const rows =
-      tab.value === "收藏"
+      tab.value === '收藏'
         ? items.value.filter((item) =>
-            (item.title || "").includes(keyword.value)
+            (item.title || '').includes(keyword.value),
           )
         : [...items.value];
-    if (sort.value === "name")
+    if (sort.value === 'name')
       return [...rows].sort((a, b) =>
-        (a.title || a.name || "").localeCompare(b.title || b.name || "", "zh")
+        (a.title || a.name || '').localeCompare(b.title || b.name || '', 'zh'),
       );
     return rows;
   });
@@ -50,20 +51,20 @@ export function useMyWorkspace() {
     clearImages();
     items.value = [];
     total.value = 0;
-    error.value = "";
+    error.value = '';
     if (!user.value) {
       busy.value = false;
       return;
     }
     busy.value = true;
     const path =
-      tab.value === "作品" && folderId.value
+      tab.value === '作品' && folderId.value
         ? `/folders/${folderId.value}/designs`
         : {
-            作品: "/designs",
-            上传: "/assets",
-            收藏: "/favorites",
-            回收站: "/trash",
+            作品: '/designs',
+            上传: '/assets',
+            收藏: '/favorites',
+            回收站: '/trash',
           }[tab.value];
     try {
       const data = await studioRequest<{
@@ -71,8 +72,8 @@ export function useMyWorkspace() {
         total: number;
       }>(
         `${path}?page=${page.value}&pageSize=24&keyword=${encodeURIComponent(
-          keyword.value
-        )}${tab.value === "上传" ? "&scope=mine&kind=image" : ""}`
+          keyword.value,
+        )}${tab.value === '上传' ? '&scope=mine&kind=image' : ''}`,
       );
       if (current !== generation) return;
       items.value = data.items;
@@ -80,18 +81,18 @@ export function useMyWorkspace() {
       await Promise.all(
         items.value.map(async (item) => {
           const assetID =
-            tab.value === "上传" ? item.id : item.content?.coverAssetId;
+            tab.value === '上传' ? item.id : item.content?.coverAssetId;
           try {
-            let url = "";
+            let url = '';
             if (assetID)
               url = (
                 await studioRequest<{ url: string }>(
                   `/assets/${assetID}/access-url`,
-                  { method: "POST" }
+                  { method: 'POST' },
                 )
               ).url;
-            else if (item.cover?.startsWith("/api/v1/")) url = item.cover;
-            if (!url || !url.startsWith("/api/v1/")) return;
+            else if (item.cover?.startsWith('/api/v1/')) url = item.cover;
+            if (!url || !url.startsWith('/api/v1/')) return;
             const response = await fetch(url);
             if (!response.ok) return;
             const blob = await response.blob();
@@ -102,7 +103,7 @@ export function useMyWorkspace() {
           } catch {
             /* A missing thumbnail does not hide the file. */
           }
-        })
+        }),
       );
     } catch (e) {
       if (current === generation) error.value = (e as Error).message;
@@ -116,42 +117,42 @@ export function useMyWorkspace() {
   }
   async function upload(file: File) {
     if (
-      !["image/png", "image/jpeg", "image/webp"].includes(file.type) ||
+      !['image/png', 'image/jpeg', 'image/webp'].includes(file.type) ||
       file.size > 20 * 1024 * 1024
     )
-      throw new Error("请选择 20 MB 以内的 PNG、JPG 或 WebP 图片");
+      throw new Error('请选择 20 MB 以内的 PNG、JPG 或 WebP 图片');
     const body = new FormData();
-    body.append("file", file);
-    body.append("kind", "image");
-    await studioRequest("/assets", { method: "POST", body });
-    keyword.value = "";
-    if (tab.value === "上传" && page.value === 1) await load();
+    body.append('file', file);
+    body.append('kind', 'image');
+    await studioRequest('/assets', { method: 'POST', body });
+    keyword.value = '';
+    if (tab.value === '上传' && page.value === 1) await load();
     else {
-      tab.value = "上传";
+      tab.value = '上传';
       page.value = 1;
     }
   }
   async function mutate(
     item: WorkspaceItem,
-    action: "delete" | "restore" | "rename",
-    title?: string
+    action: 'delete' | 'restore' | 'rename',
+    title?: string,
   ) {
     let path: string,
-      method = "DELETE",
+      method = 'DELETE',
       body: string | undefined;
-    if (tab.value === "上传") path = `/assets/${item.id}`;
-    else if (tab.value === "收藏") path = `/favorites/${item.id}`;
+    if (tab.value === '上传') path = `/assets/${item.id}`;
+    else if (tab.value === '收藏') path = `/favorites/${item.id}`;
     else {
       path = `${
-        tab.value === "回收站" && action === "delete" ? "/trash" : "/designs"
+        tab.value === '回收站' && action === 'delete' ? '/trash' : '/designs'
       }/${item.id}`;
       body = JSON.stringify({ version: item.version });
-      if (action === "restore") {
-        path += "/restore";
-        method = "POST";
+      if (action === 'restore') {
+        path += '/restore';
+        method = 'POST';
       }
-      if (action === "rename") {
-        method = "PATCH";
+      if (action === 'rename') {
+        method = 'PATCH';
         body = JSON.stringify({ version: item.version, title });
       }
     }
@@ -163,7 +164,7 @@ export function useMyWorkspace() {
     page.value = 1;
   });
   watch(tab, () => {
-    keyword.value = "";
+    keyword.value = '';
     page.value = 1;
   });
   watch(
@@ -171,7 +172,7 @@ export function useMyWorkspace() {
     () => {
       void load();
     },
-    { immediate: true }
+    { immediate: true },
   );
   onBeforeUnmount(() => {
     generation++;

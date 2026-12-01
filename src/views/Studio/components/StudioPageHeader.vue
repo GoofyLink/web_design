@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import StudioIcon from "./StudioIcon.vue";
+import StudioIcon from './StudioIcon.vue';
 </script>
 
 <template>

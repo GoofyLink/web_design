@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, reactive, ref } from "vue";
+import { computed, onBeforeUnmount, reactive, ref } from 'vue';
 import {
   NButton,
   NSelect,
@@ -7,24 +7,24 @@ import {
   NSlider,
   NSwitch,
   NProgress,
-} from "naive-ui";
-import JSZip from "jszip";
-import { downloadBlob } from "../toolImages";
-import type { BatchOptions } from "../batchGeometry";
+} from 'naive-ui';
+import JSZip from 'jszip';
+import { downloadBlob } from '../toolImages';
+import type { BatchOptions } from '../batchGeometry';
 const files = ref<File[]>([]),
   busy = ref(false),
   packing = ref(false),
-  error = ref(""),
-  progress = ref("");
+  error = ref(''),
+  progress = ref('');
 const options = reactive<BatchOptions>({
-  mode: "longest",
+  mode: 'longest',
   width: 1920,
   height: 1080,
   percent: 100,
   upscale: false,
-  format: "jpg",
+  format: 'jpg',
   quality: 90,
-  background: "#ffffff",
+  background: '#ffffff',
   transparent: true,
 });
 interface Result {
@@ -39,23 +39,23 @@ interface Result {
 }
 const results = ref<Result[]>([]);
 const modes = [
-  { label: "保持原尺寸", value: "original" },
-  { label: "限制最长边", value: "longest" },
-  { label: "指定宽度 · 等比例", value: "width" },
-  { label: "指定高度 · 等比例", value: "height" },
-  { label: "按百分比缩放", value: "percent" },
-  { label: "固定宽高 · 完整图片留白", value: "contain" },
-  { label: "固定宽高 · 居中裁剪", value: "cover" },
-  { label: "固定宽高 · 拉伸", value: "stretch" },
+  { label: '保持原尺寸', value: 'original' },
+  { label: '限制最长边', value: 'longest' },
+  { label: '指定宽度 · 等比例', value: 'width' },
+  { label: '指定高度 · 等比例', value: 'height' },
+  { label: '按百分比缩放', value: 'percent' },
+  { label: '固定宽高 · 完整图片留白', value: 'contain' },
+  { label: '固定宽高 · 居中裁剪', value: 'cover' },
+  { label: '固定宽高 · 拉伸', value: 'stretch' },
 ];
-const formats = ["jpg", "png", "webp", "avif", "bmp", "tiff"].map((value) => ({
+const formats = ['jpg', 'png', 'webp', 'avif', 'bmp', 'tiff'].map((value) => ({
   label: value.toUpperCase(),
   value,
 }));
 const fixed = computed(() =>
-  ["contain", "cover", "stretch"].includes(options.mode)
+  ['contain', 'cover', 'stretch'].includes(options.mode),
 );
-const lossy = computed(() => ["jpg", "webp", "avif"].includes(options.format));
+const lossy = computed(() => ['jpg', 'webp', 'avif'].includes(options.format));
 const successes = computed(() => results.value.filter((r) => r.blob));
 const locked = computed(() => busy.value || packing.value);
 let worker: Worker | undefined,
@@ -68,40 +68,40 @@ function size(n: number) {
 function choose(event: Event) {
   const input = event.target as HTMLInputElement,
     selected = Array.from(input.files || []);
-  input.value = "";
+  input.value = '';
   if (!selected.length) return;
   if (
     selected.length > 30 ||
     selected.reduce((n, f) => n + f.size, 0) > 200 * 1024 * 1024
   ) {
-    error.value = "一次最多 30 张，总大小不超过 200 MB";
+    error.value = '一次最多 30 张，总大小不超过 200 MB';
     return;
   }
   files.value = selected;
   results.value = [];
-  error.value = "";
-  progress.value = "";
+  error.value = '';
+  progress.value = '';
 }
 function cancel() {
   worker?.terminate();
   worker = undefined;
-  rejectPending?.(Error("已取消"));
+  rejectPending?.(Error('已取消'));
   rejectPending = undefined;
 }
 onBeforeUnmount(cancel);
 function convert(
   file: File,
-  snapshot: BatchOptions
-): Promise<Omit<Result, "name" | "sourceSize">> {
-  return new Promise<Omit<Result, "name" | "sourceSize">>((resolve, reject) => {
-    worker = new Worker(new URL("../batchImages.worker.ts", import.meta.url), {
-      type: "module",
+  snapshot: BatchOptions,
+): Promise<Omit<Result, 'name' | 'sourceSize'>> {
+  return new Promise<Omit<Result, 'name' | 'sourceSize'>>((resolve, reject) => {
+    worker = new Worker(new URL('../batchImages.worker.ts', import.meta.url), {
+      type: 'module',
     });
     rejectPending = reject;
     worker.onmessage = (e) => resolve(e.data);
     worker.onerror = (e) => {
       e.preventDefault();
-      reject(Error("图片处理失败，请检查图片或更换格式"));
+      reject(Error('图片处理失败，请检查图片或更换格式'));
     };
     worker.postMessage({ file, options: snapshot });
   }).finally(() => {
@@ -113,7 +113,7 @@ function convert(
 async function process() {
   busy.value = true;
   results.value = [];
-  error.value = "";
+  error.value = '';
   const snapshot = { ...options };
   let bytes = 0;
   try {
@@ -126,15 +126,15 @@ async function process() {
         bytes += result.blob.size;
         if (bytes > 300 * 1024 * 1024)
           throw Error(
-            "处理结果已达 300 MB，请先下载已有结果，再分批处理剩余图片"
+            '处理结果已达 300 MB，请先下载已有结果，再分批处理剩余图片',
           );
       }
       results.value.push({
         ...result,
         sourceSize: file.size,
         name: `${index + 1}-${file.name
-          .replace(/\.[^.]+$/, "")
-          .replace(/[\\/:*?"<>|]/g, "_")}.${snapshot.format}`,
+          .replace(/\.[^.]+$/, '')
+          .replace(/[\\/:*?"<>|]/g, '_')}.${snapshot.format}`,
       });
     }
     progress.value = `处理完成：${successes.value.length} 张成功，${
@@ -150,13 +150,13 @@ async function process() {
 }
 async function downloadAll() {
   packing.value = true;
-  error.value = "";
+  error.value = '';
   try {
     const zip = new JSZip();
     successes.value.forEach((r) => zip.file(r.name, r.blob!));
     downloadBlob(
-      await zip.generateAsync({ type: "blob" }),
-      "绘作-批量图片.zip"
+      await zip.generateAsync({ type: 'blob' }),
+      '绘作-批量图片.zip',
     );
   } catch (e) {
     error.value = (e as Error).message;
@@ -196,8 +196,8 @@ async function downloadAll() {
         <p class="note">
           {{
             lossy
-              ? "质量越高，细节越清晰，文件通常越大。AVIF 编码需要更长时间。"
-              : "PNG 无损压缩；BMP / TIFF 为未压缩输出，文件可能明显变大。"
+              ? '质量越高，细节越清晰，文件通常越大。AVIF 编码需要更长时间。'
+              : 'PNG 无损压缩；BMP / TIFF 为未压缩输出，文件可能明显变大。'
           }}
         </p>
         <h3>02 <span>调整尺寸</span></h3>
@@ -210,7 +210,7 @@ async function downloadAll() {
         /></label>
         <div class="dimensions">
           <label v-if="fixed || ['longest', 'width'].includes(options.mode)"
-            >{{ options.mode === "longest" ? "最长边 / px" : "宽度 / px"
+            >{{ options.mode === 'longest' ? '最长边 / px' : '宽度 / px'
             }}<NInputNumber
               v-model:value="options.width"
               :min="1"
@@ -267,11 +267,11 @@ async function downloadAll() {
         /></label>
         <p class="note">
           {{
-            options.mode === "stretch"
-              ? "拉伸会改变图片比例，可能导致变形。"
-              : options.mode === "cover"
-              ? "居中裁剪超出画布的区域；关闭放大时，小图不足的区域会留白。"
-              : "默认不放大小图。固定宽高时，图片居中放置；每张最多 4000 万像素。"
+            options.mode === 'stretch'
+              ? '拉伸会改变图片比例，可能导致变形。'
+              : options.mode === 'cover'
+              ? '居中裁剪超出画布的区域；关闭放大时，小图不足的区域会留白。'
+              : '默认不放大小图。固定宽高时，图片居中放置；每张最多 4000 万像素。'
           }}
         </p>
         <h3>03 <span>背景设置</span></h3>
@@ -299,7 +299,7 @@ async function downloadAll() {
           :disabled="locked || !files.length"
           @click="process"
           >开始批量处理{{
-            files.length ? ` · ${files.length} 张` : ""
+            files.length ? ` · ${files.length} 张` : ''
           }}</NButton
         >
         <NButton v-if="busy" block @click="cancel"
@@ -310,7 +310,7 @@ async function downloadAll() {
         <label class="batch-drop" :class="{ disabled: locked }"
           ><span class="upload-symbol">＋</span
           ><strong>{{
-            files.length ? "重新选择图片" : "选择需要处理的图片"
+            files.length ? '重新选择图片' : '选择需要处理的图片'
           }}</strong
           ><span>支持 JPG、PNG、WebP、AVIF、BMP、TIFF、GIF</span
           ><small>最多 30 张 / 合计 200 MB / 单张 20 MB</small
@@ -342,7 +342,7 @@ async function downloadAll() {
           >
         </div>
         <p role="status" class="batch-status">
-          {{ progress || "添加图片后，选择左侧参数即可开始。" }}
+          {{ progress || '添加图片后，选择左侧参数即可开始。' }}
         </p>
         <NProgress
           v-if="busy"
@@ -353,7 +353,7 @@ async function downloadAll() {
         <ul class="batch-items">
           <li v-for="(file, index) in files" :key="index">
             <span class="file-number">{{
-              String(index + 1).padStart(2, "0")
+              String(index + 1).padStart(2, '0')
             }}</span>
             <div class="file-info">
               <strong :title="file.name">{{ file.name }}</strong

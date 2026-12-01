@@ -56,11 +56,11 @@
   padding: 5px 10px;
   font-size: 13px;
 }
-.job-card-title [data-status="succeeded"] {
+.job-card-title [data-status='succeeded'] {
   background: #e5f6ed;
   color: #21724a;
 }
-.job-card-title [data-status="failed"],
+.job-card-title [data-status='failed'],
 .job-error {
   color: #b33c4b;
 }

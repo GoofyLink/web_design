@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { DesignTemplate } from "../data";
+import type { DesignTemplate } from '../data';
 defineProps<{ item: DesignTemplate; compact?: boolean }>();
 </script>
 <template>
@@ -128,7 +128,7 @@ defineProps<{ item: DesignTemplate; compact?: boolean }>();
   isolation: isolate;
 }
 .poster-art::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: 12px;
   border: 1px solid currentColor;
@@ -146,7 +146,7 @@ defineProps<{ item: DesignTemplate; compact?: boolean }>();
 }
 .poster-title {
   white-space: pre-line;
-  font-family: "STSong", "SimSun", serif;
+  font-family: 'STSong', 'SimSun', serif;
   font-size: clamp(22px, 2.9vw, 52px);
   line-height: 1.17;
   font-weight: 900;

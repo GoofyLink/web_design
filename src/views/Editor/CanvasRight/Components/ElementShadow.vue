@@ -2,7 +2,7 @@
   <div class="element-shadow">
     <div class="row">
       <div style="flex: 2">
-        <b>{{ $t("style.enableShadow") }}：</b>
+        <b>{{ $t('style.enableShadow') }}：</b>
       </div>
       <div class="switch-wrapper" style="flex: 3">
         <el-switch v-model="openShadow" @change="toggleShadow()"></el-switch>
@@ -11,7 +11,7 @@
     <template v-if="props.hasShadow">
       <el-row>
         <el-col :span="7" class="slider-name"
-          >{{ $t("style.horizontalShadow") }}：</el-col
+          >{{ $t('style.horizontalShadow') }}：</el-col
         >
         <el-col :span="3"></el-col>
         <el-col :span="10">
@@ -27,7 +27,7 @@
       </el-row>
       <el-row>
         <el-col :span="7" class="slider-name"
-          >{{ $t("style.verticalShadow") }}：</el-col
+          >{{ $t('style.verticalShadow') }}：</el-col
         >
         <el-col :span="3"></el-col>
         <el-col :span="10">
@@ -43,7 +43,7 @@
       </el-row>
       <el-row>
         <el-col :span="7" class="slider-name"
-          >{{ $t("style.fuzzyDistance") }}：</el-col
+          >{{ $t('style.fuzzyDistance') }}：</el-col
         >
         <el-col :span="3"></el-col>
         <el-col :span="10">
@@ -59,7 +59,7 @@
       </el-row>
       <el-row>
         <el-col :span="7" class="slider-name"
-          >{{ $t("style.shadowColor") }}：</el-col
+          >{{ $t('style.shadowColor') }}：</el-col
         >
         <el-col :span="3"></el-col>
         <el-col :span="14">
@@ -79,12 +79,12 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, ref } from "vue";
-import { storeToRefs } from "pinia";
-import { useMainStore } from "@/store";
-import * as fabric from "fabric";
-import useCanvas from "@/views/Canvas/useCanvas";
-import { CanvasElement } from "@/types/canvas";
+import { computed, ref } from 'vue';
+import { storeToRefs } from 'pinia';
+import { useMainStore } from '@/store';
+import * as fabric from 'fabric';
+import useCanvas from '@/views/Canvas/useCanvas';
+import { CanvasElement } from '@/types/canvas';
 
 const props = defineProps({
   hasShadow: {
@@ -99,7 +99,7 @@ const { canvasObject } = storeToRefs(useMainStore());
 const offsetX = ref<number | undefined>(1);
 const offsetY = ref<number | undefined>(1);
 const blur = ref<number | undefined>(5);
-const shadowColor = ref("#000000");
+const shadowColor = ref('#000000');
 
 const handleElement = computed(() => canvasObject.value as CanvasElement);
 // const hasShadow = computed(() => {

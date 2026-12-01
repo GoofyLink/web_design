@@ -15,20 +15,18 @@
 </template>
 
 <script lang="ts" setup>
-import useI18n from '@/hooks/useI18n'
-import { NConfigProvider } from 'naive-ui'
-import { studioTheme } from '@/views/Studio/studioTheme'
+import useI18n from '@/hooks/useI18n';
+import { NConfigProvider } from 'naive-ui';
+import { studioTheme } from '@/views/Studio/studioTheme';
 
-const { messages }= useI18n()
-const locale = computed(() => messages.value)
+const { messages } = useI18n();
+const locale = computed(() => messages.value);
 
 // 在主入口监听PWA注册事件
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   window.deferredPrompt = e;
-})
-
-
+});
 </script>
 
 <style lang="scss">

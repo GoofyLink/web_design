@@ -1,4 +1,4 @@
-import { shallowRef } from "vue";
+import { shallowRef } from 'vue';
 import {
   Canvas,
   FabricImage,
@@ -6,7 +6,7 @@ import {
   Textbox,
   Shadow,
   filters,
-} from "fabric";
+} from 'fabric';
 export type EditableObject = FabricObject & {
   editorId?: string;
   editorLocked?: boolean;
@@ -57,11 +57,18 @@ export interface SelectionInfo {
   shadowX: number;
   shadowY: number;
 }
+/**
+ * 把 Fabric 选区和图层映射为属性面板状态，不持有作品保存接口。
+ * @param getCanvas 获取当前画布，允许初始化前返回 undefined。
+ * @param changed 修改后同步脏状态和撤销历史，由作品编辑器提供。
+ * @param blocked 判断是否应阻止修改，例如正在保存或尚未就绪。
+ * @param report 向页面报告不可执行的编辑操作。
+ */
 export function useCanvasEditing(
   getCanvas: () => Canvas | undefined,
   changed: () => void,
   blocked: () => boolean,
-  report: (message: string) => void
+  report: (message: string) => void,
 ) {
   const selected = shallowRef<SelectionInfo>();
   const selectionCount = shallowRef(0);
@@ -86,10 +93,10 @@ export function useCanvasEditing(
           name:
             obj.editorName ||
             (obj instanceof Textbox
-              ? obj.text.slice(0, 18) || "文字"
+              ? obj.text.slice(0, 18) || '文字'
               : obj instanceof FabricImage
               ? `图片 ${index + 1}`
-              : obj.type === "rect"
+              : obj.type === 'rect'
               ? `矩形 ${index + 1}`
               : `图层 ${index + 1}`),
           kind: obj.type,
@@ -99,7 +106,7 @@ export function useCanvasEditing(
         };
       })
       .reverse();
-    if (!active || active.isType("ActiveSelection") || active.editorLocked) {
+    if (!active || active.isType('ActiveSelection') || active.editorLocked) {
       selected.value = undefined;
       return;
     }
@@ -109,12 +116,12 @@ export function useCanvasEditing(
     selected.value = {
       id: identify(active),
       kind: image
-        ? "image"
+        ? 'image'
         : text
-        ? "text"
-        : active.isType("Group")
-        ? "group"
-        : "shape",
+        ? 'text'
+        : active.isType('Group')
+        ? 'group'
+        : 'shape',
       x: Math.round(active.left),
       y: Math.round(active.top),
       width: Math.round(active.width * Math.abs(active.scaleX)),
@@ -123,15 +130,15 @@ export function useCanvasEditing(
       opacity: Math.round(active.opacity * 100),
       flipX: active.flipX,
       flipY: active.flipY,
-      text: text?.text || "",
+      text: text?.text || '',
       fontSize: text?.fontSize || 32,
-      fill: typeof active.fill === "string" ? active.fill : "#202536",
-      bold: text?.fontWeight === "bold" || text?.fontWeight === 700,
-      italic: text?.fontStyle === "italic",
+      fill: typeof active.fill === 'string' ? active.fill : '#202536',
+      bold: text?.fontWeight === 'bold' || text?.fontWeight === 700,
+      italic: text?.fontStyle === 'italic',
       underline: text?.underline || false,
       lineHeight: text?.lineHeight || 1.16,
       charSpacing: text?.charSpacing || 0,
-      align: text?.textAlign || "left",
+      align: text?.textAlign || 'left',
       cropX: image?.cropX || 0,
       cropY: image?.cropY || 0,
       cropWidth: image?.width || 0,
@@ -141,34 +148,34 @@ export function useCanvasEditing(
       brightness: Math.round(
         Number(
           (
-            image?.filters.find((f) => f.type === "Brightness") as
+            image?.filters.find((f) => f.type === 'Brightness') as
               | InstanceType<typeof filters.Brightness>
               | undefined
-          )?.brightness || 0
-        ) * 100
+          )?.brightness || 0,
+        ) * 100,
       ),
       contrast: Math.round(
         Number(
           (
-            image?.filters.find((f) => f.type === "Contrast") as
+            image?.filters.find((f) => f.type === 'Contrast') as
               | InstanceType<typeof filters.Contrast>
               | undefined
-          )?.contrast || 0
-        ) * 100
+          )?.contrast || 0,
+        ) * 100,
       ),
       saturation: Math.round(
         Number(
           (
-            image?.filters.find((f) => f.type === "Saturation") as
+            image?.filters.find((f) => f.type === 'Saturation') as
               | InstanceType<typeof filters.Saturation>
               | undefined
-          )?.saturation || 0
-        ) * 100
+          )?.saturation || 0,
+        ) * 100,
       ),
-      stroke: typeof active.stroke === "string" ? active.stroke : "#202536",
+      stroke: typeof active.stroke === 'string' ? active.stroke : '#202536',
       strokeWidth: active.stroke ? active.strokeWidth : 0,
       shadowEnabled: !!active.shadow,
-      shadowColor: active.shadow?.color || "#000000",
+      shadowColor: active.shadow?.color || '#000000',
       shadowBlur: active.shadow?.blur || 0,
       shadowX: active.shadow?.offsetX || 0,
       shadowY: active.shadow?.offsetY || 0,
@@ -182,7 +189,7 @@ export function useCanvasEditing(
       !obj ||
       blocked() ||
       obj.editorLocked ||
-      obj.isType("ActiveSelection")
+      obj.isType('ActiveSelection')
     )
       return;
     try {
@@ -198,87 +205,87 @@ export function useCanvasEditing(
   function update(
     field: string,
     value: string | number | boolean,
-    ratio = true
+    ratio = true,
   ) {
     mutate((obj) => {
       const n = Number(value);
       if (
         [
-          "x",
-          "y",
-          "width",
-          "height",
-          "angle",
-          "opacity",
-          "fontSize",
-          "lineHeight",
-          "charSpacing",
+          'x',
+          'y',
+          'width',
+          'height',
+          'angle',
+          'opacity',
+          'fontSize',
+          'lineHeight',
+          'charSpacing',
         ].includes(field) &&
         !Number.isFinite(n)
       )
-        throw Error("请输入有效数值");
-      if (field === "width" || field === "height") {
-        if (n < 1 || n > 32768) throw Error("元素宽高须为 1–32768");
-        const key = field === "width" ? "scaleX" : "scaleY",
-          base = field === "width" ? obj.width : obj.height;
+        throw Error('请输入有效数值');
+      if (field === 'width' || field === 'height') {
+        if (n < 1 || n > 32768) throw Error('元素宽高须为 1–32768');
+        const key = field === 'width' ? 'scaleX' : 'scaleY',
+          base = field === 'width' ? obj.width : obj.height;
         const scale = n / Math.max(1, base),
           factor = scale / obj[key];
         obj.set(key, scale);
         if (ratio)
           obj.set(
-            field === "width" ? "scaleY" : "scaleX",
-            obj[field === "width" ? "scaleY" : "scaleX"] * factor
+            field === 'width' ? 'scaleY' : 'scaleX',
+            obj[field === 'width' ? 'scaleY' : 'scaleX'] * factor,
           );
-      } else if (field === "x" || field === "y") {
-        if (Math.abs(n) > 100000) throw Error("坐标超出范围");
-        obj.set(field === "x" ? "left" : "top", n);
-      } else if (field === "angle") obj.rotate(((n % 360) + 360) % 360);
-      else if (field === "opacity")
-        obj.set("opacity", Math.min(100, Math.max(0, n)) / 100);
-      else if (field === "fill") obj.set("fill", String(value));
+      } else if (field === 'x' || field === 'y') {
+        if (Math.abs(n) > 100000) throw Error('坐标超出范围');
+        obj.set(field === 'x' ? 'left' : 'top', n);
+      } else if (field === 'angle') obj.rotate(((n % 360) + 360) % 360);
+      else if (field === 'opacity')
+        obj.set('opacity', Math.min(100, Math.max(0, n)) / 100);
+      else if (field === 'fill') obj.set('fill', String(value));
       else if (obj instanceof Textbox) {
-        if (field === "text") {
-          if (String(value).length > 10000) throw Error("文字最多 10000 字");
-          obj.set("text", String(value));
-        } else if (field === "fontSize") {
-          if (n < 1 || n > 1000) throw Error("字号须为 1–1000");
-          obj.set("fontSize", n);
-        } else if (field === "bold")
-          obj.set("fontWeight", value ? "bold" : "normal");
-        else if (field === "italic")
-          obj.set("fontStyle", value ? "italic" : "normal");
-        else if (field === "underline") obj.set("underline", Boolean(value));
-        else if (field === "lineHeight") {
-          if (n < 0.5 || n > 5) throw Error("行距须为 0.5–5 倍");
-          obj.set("lineHeight", n);
-        } else if (field === "charSpacing") {
+        if (field === 'text') {
+          if (String(value).length > 10000) throw Error('文字最多 10000 字');
+          obj.set('text', String(value));
+        } else if (field === 'fontSize') {
+          if (n < 1 || n > 1000) throw Error('字号须为 1–1000');
+          obj.set('fontSize', n);
+        } else if (field === 'bold')
+          obj.set('fontWeight', value ? 'bold' : 'normal');
+        else if (field === 'italic')
+          obj.set('fontStyle', value ? 'italic' : 'normal');
+        else if (field === 'underline') obj.set('underline', Boolean(value));
+        else if (field === 'lineHeight') {
+          if (n < 0.5 || n > 5) throw Error('行距须为 0.5–5 倍');
+          obj.set('lineHeight', n);
+        } else if (field === 'charSpacing') {
           if (n < -200 || n > 2000)
-            throw Error("字距须为 -200–2000（千分之一 em）");
-          obj.set("charSpacing", n);
-        } else if (field === "align") obj.set("textAlign", String(value));
+            throw Error('字距须为 -200–2000（千分之一 em）');
+          obj.set('charSpacing', n);
+        } else if (field === 'align') obj.set('textAlign', String(value));
       }
     });
   }
-  function flip(axis: "X" | "Y") {
+  function flip(axis: 'X' | 'Y') {
     mutate((obj) =>
       obj.set(
-        axis === "X" ? "flipX" : "flipY",
-        !obj[axis === "X" ? "flipX" : "flipY"]
-      )
+        axis === 'X' ? 'flipX' : 'flipY',
+        !obj[axis === 'X' ? 'flipX' : 'flipY'],
+      ),
     );
   }
   function adjustImage(
-    field: "brightness" | "contrast" | "saturation",
-    value: number
+    field: 'brightness' | 'contrast' | 'saturation',
+    value: number,
   ) {
     mutate((obj) => {
       if (!(obj instanceof FabricImage)) return;
       if (!Number.isFinite(value) || value < -100 || value > 100)
-        throw Error("调整值须为 -100–100");
+        throw Error('调整值须为 -100–100');
       const Filter =
-        field === "brightness"
+        field === 'brightness'
           ? filters.Brightness
-          : field === "contrast"
+          : field === 'contrast'
           ? filters.Contrast
           : filters.Saturation;
       obj.filters = obj.filters.filter((item) => item.type !== Filter.type);
@@ -290,7 +297,7 @@ export function useCanvasEditing(
     mutate((obj) => {
       if (!(obj instanceof FabricImage)) return;
       obj.filters = obj.filters.filter(
-        (item) => !["Brightness", "Contrast", "Saturation"].includes(item.type)
+        (item) => !['Brightness', 'Contrast', 'Saturation'].includes(item.type),
       );
       obj.applyFilters();
     });
@@ -300,35 +307,35 @@ export function useCanvasEditing(
   }
   function appearance(field: string, value: string | number | boolean) {
     mutate((obj) => {
-      if (field === "stroke" || field === "shadowColor") {
+      if (field === 'stroke' || field === 'shadowColor') {
         if (!/^#[0-9a-f]{6}$/i.test(String(value)))
-          throw Error("请选择有效颜色");
-      } else if (field !== "shadowEnabled") {
+          throw Error('请选择有效颜色');
+      } else if (field !== 'shadowEnabled') {
         const n = Number(value);
-        const min = field === "shadowX" || field === "shadowY" ? -200 : 0;
+        const min = field === 'shadowX' || field === 'shadowY' ? -200 : 0;
         if (!Number.isFinite(n) || n < min || n > 200)
-          throw Error("效果参数超出范围");
+          throw Error('效果参数超出范围');
       }
-      if (field === "stroke") obj.set("stroke", String(value));
-      else if (field === "strokeWidth")
+      if (field === 'stroke') obj.set('stroke', String(value));
+      else if (field === 'strokeWidth')
         obj.set({
           strokeWidth: Number(value),
-          stroke: obj.stroke || "#202536",
+          stroke: obj.stroke || '#202536',
           strokeUniform: true,
         });
       else {
         const old = obj.shadow;
         const shadow = new Shadow({
-          color: old?.color || "#000000",
+          color: old?.color || '#000000',
           blur: old?.blur ?? 12,
           offsetX: old?.offsetX ?? 4,
           offsetY: old?.offsetY ?? 4,
         });
-        if (field === "shadowColor") shadow.color = String(value);
-        if (field === "shadowBlur") shadow.blur = Number(value);
-        if (field === "shadowX") shadow.offsetX = Number(value);
-        if (field === "shadowY") shadow.offsetY = Number(value);
-        obj.set("shadow", field === "shadowEnabled" && !value ? null : shadow);
+        if (field === 'shadowColor') shadow.color = String(value);
+        if (field === 'shadowBlur') shadow.blur = Number(value);
+        if (field === 'shadowX') shadow.offsetX = Number(value);
+        if (field === 'shadowY') shadow.offsetY = Number(value);
+        obj.set('shadow', field === 'shadowEnabled' && !value ? null : shadow);
       }
     });
   }
@@ -345,17 +352,17 @@ export function useCanvasEditing(
     mutate((obj) => {
       if (!(obj instanceof FabricImage)) return;
       obj.filters = obj.filters.filter(
-        (f) => !["Brightness", "Contrast", "Saturation"].includes(f.type)
+        (f) => !['Brightness', 'Contrast', 'Saturation'].includes(f.type),
       );
       if (values[0])
         obj.filters.push(
-          new filters.Brightness({ brightness: values[0] / 100 })
+          new filters.Brightness({ brightness: values[0] / 100 }),
         );
       if (values[1])
         obj.filters.push(new filters.Contrast({ contrast: values[1] / 100 }));
       if (values[2])
         obj.filters.push(
-          new filters.Saturation({ saturation: values[2] / 100 })
+          new filters.Saturation({ saturation: values[2] / 100 }),
         );
       obj.applyFilters();
     });
@@ -367,19 +374,19 @@ export function useCanvasEditing(
       const w = c.width / v[0],
         h = c.height / v[3];
       const dx =
-        direction === "left"
+        direction === 'left'
           ? -bounds.left
-          : direction === "centerX"
+          : direction === 'centerX'
           ? w / 2 - bounds.left - bounds.width / 2
-          : direction === "right"
+          : direction === 'right'
           ? w - bounds.left - bounds.width
           : 0;
       const dy =
-        direction === "top"
+        direction === 'top'
           ? -bounds.top
-          : direction === "centerY"
+          : direction === 'centerY'
           ? h / 2 - bounds.top - bounds.height / 2
-          : direction === "bottom"
+          : direction === 'bottom'
           ? h - bounds.top - bounds.height
           : 0;
       obj.set({ left: obj.left + dx, top: obj.top + dy });
@@ -395,18 +402,18 @@ export function useCanvasEditing(
     if (!obj || blocked()) return;
     const text = name.trim();
     if (!text || text.length > 80) {
-      report("图层名称须为 1–80 个字符");
+      report('图层名称须为 1–80 个字符');
       return;
     }
     obj.editorName = text;
     sync();
     changed();
   }
-  function order(direction: "up" | "down" | "top" | "bottom") {
+  function order(direction: 'up' | 'down' | 'top' | 'bottom') {
     mutate((obj, c) => {
-      if (direction === "up") c.bringObjectForward(obj);
-      else if (direction === "down") c.sendObjectBackwards(obj);
-      else if (direction === "top") c.bringObjectToFront(obj);
+      if (direction === 'up') c.bringObjectForward(obj);
+      else if (direction === 'down') c.sendObjectBackwards(obj);
+      else if (direction === 'top') c.bringObjectToFront(obj);
       else c.sendObjectToBack(obj);
     });
   }
@@ -425,15 +432,15 @@ export function useCanvasEditing(
         x + width > w ||
         y + height > h
       )
-        throw Error("裁剪范围必须位于原图以内，宽高至少为 1 像素");
+        throw Error('裁剪范围必须位于原图以内，宽高至少为 1 像素');
       const center = obj.getCenterPoint();
       obj.set({ cropX: x, cropY: y, width, height });
-      obj.setPositionByOrigin(center, "center", "center");
+      obj.setPositionByOrigin(center, 'center', 'center');
     });
   }
   function cropRatio(ratio: number) {
     const info = selected.value;
-    if (!info || info.kind !== "image") return;
+    if (!info || info.kind !== 'image') return;
     const w = info.originalWidth,
       h = info.originalHeight;
     const width = ratio === 0 ? w : Math.min(w, Math.round(h * ratio));
@@ -442,7 +449,7 @@ export function useCanvasEditing(
       Math.floor((w - width) / 2),
       Math.floor((h - height) / 2),
       width,
-      height
+      height,
     );
   }
   function select(id: string) {
@@ -454,14 +461,14 @@ export function useCanvasEditing(
         | undefined;
     if (!c || !obj || blocked()) return;
     if (!obj.visible || obj.editorLocked) {
-      report(obj.editorLocked ? "请先解锁此图层" : "请先显示此图层");
+      report(obj.editorLocked ? '请先解锁此图层' : '请先显示此图层');
       return;
     }
     c.setActiveObject(obj);
     c.requestRenderAll();
     sync();
   }
-  function toggle(id: string, key: "visible" | "locked") {
+  function toggle(id: string, key: 'visible' | 'locked') {
     const c = getCanvas(),
       obj = c
         ?.getObjects()
@@ -470,7 +477,7 @@ export function useCanvasEditing(
         | undefined;
     if (!c || !obj || blocked()) return;
     c.discardActiveObject();
-    if (key === "visible") obj.set("visible", !obj.visible);
+    if (key === 'visible') obj.set('visible', !obj.visible);
     else {
       obj.editorLocked = !obj.editorLocked;
       obj.set({ selectable: !obj.editorLocked, evented: !obj.editorLocked });

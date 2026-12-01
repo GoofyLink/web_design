@@ -6,7 +6,7 @@
   --ui-canvas: #f7f8fa;
   --ui-accent: #365cf5;
   --ui-soft: #edf2ff;
-  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
   font-size: 14px;
   line-height: 1.5;
   color: var(--ui-ink);
@@ -38,7 +38,14 @@
 }
 #app
   :is(.design-studio, .studio-tools, .image-editor, .studio-dialog)
-  :is(button, a, input:where(:not(.n-input__input-el)), textarea, select, summary):focus-visible {
+  :is(
+    button,
+    a,
+    input:where(:not(.n-input__input-el)),
+    textarea,
+    select,
+    summary
+  ):focus-visible {
   outline: 3px solid #9fb5ff;
   outline-offset: 3px;
 }
@@ -84,7 +91,7 @@
   ):hover:not(:disabled) {
   background: #2648d5 !important;
 }
-#app :is(.tool-error, .live-error, .job-error, .login-feedback[role="alert"]) {
+#app :is(.tool-error, .live-error, .job-error, .login-feedback[role='alert']) {
   color: #b42318;
 }
 #app :is(.tool-error, .live-error, .job-error):not(:empty) {
@@ -112,7 +119,7 @@
   border-radius: 11px;
 }
 #app .brand-mark::after {
-  content: "设计工作台";
+  content: '设计工作台';
   position: absolute;
   left: 54px;
   top: 11px;
@@ -646,7 +653,7 @@
   color: white;
   cursor: pointer;
 }
-#app .tool-file input[type="file"] {
+#app .tool-file input[type='file'] {
   position: absolute;
   inset: 0;
   opacity: 0;
@@ -660,7 +667,7 @@
   outline: 3px solid #9fb5ff;
   outline-offset: 3px;
 }
-#app .studio-tools input[type="file"]::file-selector-button {
+#app .studio-tools input[type='file']::file-selector-button {
   border: 1px solid #d0d5dd;
   border-radius: 7px;
   background: #fff;
@@ -695,9 +702,9 @@
 #app
   .studio-tools
   :is(
-    input:where(:not(.n-input__input-el)):not([type="file"]):not([type="range"]):not([type="checkbox"]):not(
-        [type="color"]
-      ),
+    input:where(:not(.n-input__input-el)):not([type='file']):not(
+        [type='range']
+      ):not([type='checkbox']):not([type='color']),
     select,
     textarea
   ) {
@@ -804,7 +811,12 @@
 }
 #app
   .studio-dialog
-  :is(input:where(:not(.n-input__input-el)):not([type="file"]):not([type="checkbox"]), select) {
+  :is(
+    input:where(:not(.n-input__input-el)):not([type='file']):not(
+        [type='checkbox']
+      ),
+    select
+  ) {
   border: 1px solid #d0d5dd;
   border-radius: 8px;
   padding: 11px 12px;
@@ -866,9 +878,9 @@
 }
 #app
   .image-editor
-  :is(input:where(:not(.n-input__input-el)), textarea, select):not([type="range"]):not([type="checkbox"]):not(
-    [type="color"]
-  ):not([type="file"]) {
+  :is(input:where(:not(.n-input__input-el)), textarea, select):not(
+    [type='range']
+  ):not([type='checkbox']):not([type='color']):not([type='file']) {
   border-color: #d0d5dd;
   border-radius: 7px;
   color: #344054;

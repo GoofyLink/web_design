@@ -1,22 +1,20 @@
-import type { 
+import type {
   Control,
   StaticCanvas,
   Canvas,
   IText,
   Point,
   Object as FabricObject,
-  Object as StaticFabricObject
+  Object as StaticFabricObject,
 } from 'fabric';
 // import type { FabricObjectSVGExportMixin } from 'fabric';
 import type { Group } from 'fabric';
 import type { TOriginX, TOriginY, TRadian } from './typedefs';
 import type { saveObjectTransform } from '@/utils/objectTransforms';
 
-
 // eslint-disable-next-line @typescript-eslint/no-empty-interface, @typescript-eslint/no-unused-vars
-export interface BaseFabricObject
-  extends StaticFabricObject {}
-    // FabricObjectSVGExportMixin {}
+export interface BaseFabricObject extends StaticFabricObject {}
+// FabricObjectSVGExportMixin {}
 
 export type ModifierKey = keyof Pick<
   MouseEvent | PointerEvent | TouchEvent,
@@ -31,7 +29,7 @@ export type TransformAction<T extends Transform = Transform, R = void> = (
   eventData: TPointerEvent,
   transform: T,
   x: number,
-  y: number
+  y: number,
 ) => R;
 
 /**
@@ -50,7 +48,7 @@ export type ControlActionHandler = TransformAction<Transform, any>;
 export type ControlCallback<R = void> = (
   eventData: TPointerEvent,
   control: Control,
-  fabricObject: FabricObject
+  fabricObject: FabricObject,
 ) => R;
 
 export type ControlCursorCallback = ControlCallback<string>;
@@ -121,7 +119,7 @@ export type ModifiedEvent<E extends Event = TPointerEvent> = TEvent<E> & {
 type ModificationEventsSpec<
   Prefix extends string = '',
   Modification = BasicTransformEvent,
-  Modified = ModifiedEvent | never
+  Modified = ModifiedEvent | never,
 > = Record<`${Prefix}${TModificationEvents}`, Modification> &
   Record<`${Prefix}modified`, Modified>;
 

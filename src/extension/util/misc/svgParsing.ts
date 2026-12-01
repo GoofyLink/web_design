@@ -1,11 +1,5 @@
-
 import { DEFAULT_SVG_FONT_SIZE, NONE } from '../../constants';
-import type {
-  TBBox,
-  TMat2D,
-  SVGElementName,
-  SupportedSVGUnit,
-} from 'fabric';
+import type { TBBox, TMat2D, SVGElementName, SupportedSVGUnit } from 'fabric';
 import { config, Color } from 'fabric';
 import { toFixed } from './toFixed';
 
@@ -106,11 +100,11 @@ const parseAlign = (align: string): MinMidMax[] => {
  * @return {Object} an object containing align and meetOrSlice attribute
  */
 export const parsePreserveAspectRatioAttribute = (
-  attribute: string
+  attribute: string,
 ): TPreserveArParsed => {
   const [firstPart, secondPart] = attribute.trim().split(' ') as [
     MinMidMax,
-    MeetOrSlice | undefined
+    MeetOrSlice | undefined,
   ];
   const [alignX, alignY] = parseAlign(firstPart);
   return {
@@ -161,11 +155,11 @@ export const colorPropToSVG = (prop: string, value?: any) => {
 export const createSVGRect = (
   color: string,
   { left, top, width, height }: TBBox,
-  precision = config.NUM_FRACTION_DIGITS
+  precision = config.NUM_FRACTION_DIGITS,
 ) => {
   const svgColor = colorPropToSVG('fill', color);
   const [x, y, w, h] = [left, top, width, height].map((value) =>
-    toFixed(value, precision)
+    toFixed(value, precision),
   );
   return `<rect ${svgColor} x="${x}" y="${y}" width="${w}" height="${h}"></rect>`;
 };

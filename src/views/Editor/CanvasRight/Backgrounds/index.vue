@@ -69,7 +69,7 @@
           <el-button
             class="full-row"
             @click="generateShadingBackgroundRandom"
-            >{{ $t("style.randomShape") }}</el-button
+            >{{ $t('style.randomShape') }}</el-button
           >
         </el-col>
       </el-row>
@@ -107,7 +107,7 @@
       </div>
       <el-row>
         <el-col :span="7" class="slider-name"
-          >{{ $t("style.opacity") }}：</el-col
+          >{{ $t('style.opacity') }}：</el-col
         >
         <el-col :span="13">
           <el-slider
@@ -123,7 +123,7 @@
       </el-row>
       <el-row v-if="background.gradientType === 'linear'">
         <el-col :span="7" class="slider-name"
-          >{{ $t("style.gradientAngle") }}：</el-col
+          >{{ $t('style.gradientAngle') }}：</el-col
         >
         <el-col :span="13">
           <el-slider
@@ -139,7 +139,7 @@
       </el-row>
       <el-row class="mb-10" v-if="background.gradientType === 'linear'">
         <el-col :span="7" class="slider-name"
-          >{{ $t("style.horizontalPosition") }}：</el-col
+          >{{ $t('style.horizontalPosition') }}：</el-col
         >
         <el-col :span="13">
           <el-slider
@@ -155,7 +155,7 @@
       </el-row>
       <el-row class="mb-10" v-else>
         <el-col :span="7" class="slider-name"
-          >{{ $t("style.verticalPosition") }}：</el-col
+          >{{ $t('style.verticalPosition') }}：</el-col
         >
         <el-col :span="13">
           <el-slider
@@ -192,7 +192,7 @@
     <div class="mb-10" v-if="background.fillType === 3">
       <el-row>
         <el-col :span="4" class="slider-name"
-          >{{ $t("style.strength") }}：</el-col
+          >{{ $t('style.strength') }}：</el-col
         >
         <el-col :span="16">
           <el-slider
@@ -208,7 +208,7 @@
       </el-row>
       <el-row>
         <el-col :span="4" class="slider-name"
-          >{{ $t("style.variance") }}：</el-col
+          >{{ $t('style.variance') }}：</el-col
         >
         <el-col :span="16">
           <el-slider
@@ -223,7 +223,7 @@
         <el-col :span="4" class="slider-num">{{ gridVarianceRef }}</el-col>
       </el-row>
       <el-row class="mb-10">
-        <el-col :span="4" class="slider-name">{{ $t("style.size") }}：</el-col>
+        <el-col :span="4" class="slider-name">{{ $t('style.size') }}：</el-col>
         <el-col :span="16">
           <el-slider
             class="common-slider"
@@ -238,16 +238,16 @@
       </el-row>
       <el-row class="mb-10">
         <el-button class="full-row" @click="generateGridBackgroundRandom">{{
-          $t("style.randomGeneration")
+          $t('style.randomGeneration')
         }}</el-button>
       </el-row>
       <el-row class="mb-10">
         <el-radio-group class="full-ratio" v-model="isGridLibData">
           <el-radio-button :label="true">{{
-            $t("style.colorSelect")
+            $t('style.colorSelect')
           }}</el-radio-button>
           <el-radio-button :label="false">{{
-            $t("style.customize")
+            $t('style.customize')
           }}</el-radio-button>
         </el-radio-group>
       </el-row>
@@ -299,7 +299,7 @@
     <div class="mb-10" v-if="background.fillType === 4">
       <el-row>
         <el-col :span="7" class="slider-name"
-          >{{ $t("style.graphScale") }}：</el-col
+          >{{ $t('style.graphScale') }}：</el-col
         >
         <el-col :span="13">
           <el-slider
@@ -317,7 +317,7 @@
       </el-row>
       <el-row>
         <el-col :span="7" class="slider-name"
-          >{{ $t("style.horizontalPosition") }}：</el-col
+          >{{ $t('style.horizontalPosition') }}：</el-col
         >
         <el-col :span="13">
           <el-slider
@@ -335,7 +335,7 @@
       </el-row>
       <el-row>
         <el-col :span="7" class="slider-name"
-          >{{ $t("style.verticalPosition") }}：</el-col
+          >{{ $t('style.verticalPosition') }}：</el-col
         >
         <el-col :span="13">
           <el-slider
@@ -359,7 +359,7 @@
         "
       >
         <el-col :span="7" class="slider-name"
-          >{{ $t("style.lineThickness") }}：</el-col
+          >{{ $t('style.lineThickness') }}：</el-col
         >
         <el-col :span="13">
           <el-slider
@@ -378,7 +378,7 @@
 
       <el-row v-if="shadingColorLib.maxSpacing[0] > 0">
         <el-col :span="7" class="slider-name"
-          >{{ $t("style.verticalSpace") }}：</el-col
+          >{{ $t('style.verticalSpace') }}：</el-col
         >
         <el-col :span="13">
           <el-slider
@@ -397,7 +397,7 @@
 
       <el-row v-if="shadingColorLib.maxSpacing[1] > 0">
         <el-col :span="7" class="slider-name"
-          >{{ $t("style.horizontalSpace") }}：</el-col
+          >{{ $t('style.horizontalSpace') }}：</el-col
         >
         <el-col :span="13">
           <el-slider
@@ -416,7 +416,7 @@
 
       <el-row>
         <el-col :span="7" class="slider-name"
-          >{{ $t("style.rotationAngle") }}：</el-col
+          >{{ $t('style.rotationAngle') }}：</el-col
         >
         <el-col :span="13">
           <el-slider
@@ -434,7 +434,7 @@
       </el-row>
       <el-row>
         <el-col :span="7" class="slider-name"
-          >{{ $t("style.colorNumber") }}：</el-col
+          >{{ $t('style.colorNumber') }}：</el-col
         >
         <el-col :span="13">
           <el-slider
@@ -482,7 +482,7 @@
               item.width,
               item.height,
               item.path,
-              item.mode
+              item.mode,
             )}&quot;)`,
           }"
           @click="changeShadingElement(item)"
@@ -500,37 +500,37 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, computed, watch, onMounted } from "vue";
-import { useMainStore, useTemplatesStore } from "@/store";
-import { storeToRefs } from "pinia";
-import { debounce } from "lodash-es";
-import { Gradient, Pattern, Image, util } from "fabric";
+import { ref, computed, watch, onMounted } from 'vue';
+import { useMainStore, useTemplatesStore } from '@/store';
+import { storeToRefs } from 'pinia';
+import { debounce } from 'lodash-es';
+import { Gradient, Pattern, Image, util } from 'fabric';
 import {
   TransparentFill,
   BackgroundFillMode,
   BackgroundFillImageMode,
   BackgroundFillGridMode,
   BackgroundFillGradientMode,
-} from "@/configs/background";
-import { GridColorLibs } from "@/configs/colorGrid";
-import { GradientColorLibs } from "@/configs/colorGradient";
+} from '@/configs/background';
+import { GridColorLibs } from '@/configs/colorGrid';
+import { GradientColorLibs } from '@/configs/colorGradient';
 import {
   ShadingLigntColors,
   ShadingColorLibInit,
   ShadingBackgroudInit,
-} from "@/configs/colorShading";
-import { GradientCoords } from "@/types/elements";
-import { ShadingBackground, ShadingColorLib } from "@/types/elements";
-import { WorkSpaceDrawType, propertiesToInclude } from "@/configs/canvas";
-import { ImageElement, WorkSpaceElement } from "@/types/canvas";
-import { getRandomNum } from "@/utils/common";
-import { getImageDataURL } from "@/utils/image";
-import { getColorShading } from "@/api/color";
-import trianglify from "@/plugins/trianglify/trianglify";
-import useCanvas from "@/views/Canvas/useCanvas";
-import GridFill from "./GridFill.vue";
-import GradientFill from "./GradientFill.vue";
-import useHandleBackground from "@/hooks/useHandleBackground";
+} from '@/configs/colorShading';
+import { GradientCoords } from '@/types/elements';
+import { ShadingBackground, ShadingColorLib } from '@/types/elements';
+import { WorkSpaceDrawType, propertiesToInclude } from '@/configs/canvas';
+import { ImageElement, WorkSpaceElement } from '@/types/canvas';
+import { getRandomNum } from '@/utils/common';
+import { getImageDataURL } from '@/utils/image';
+import { getColorShading } from '@/api/color';
+import trianglify from '@/plugins/trianglify/trianglify';
+import useCanvas from '@/views/Canvas/useCanvas';
+import GridFill from './GridFill.vue';
+import GradientFill from './GradientFill.vue';
+import useHandleBackground from '@/hooks/useHandleBackground';
 
 const templatesStore = useTemplatesStore();
 const { setBackgroudImage } = useHandleBackground();
@@ -543,11 +543,11 @@ const gradientOffsetX = ref(0);
 const gradientOffsetY = ref(0);
 
 // 网格 预定义 参数
-const RECENT_GRIDS = "RECENT_GRIDS";
+const RECENT_GRIDS = 'RECENT_GRIDS';
 const gridColorRecent = ref<[string[]]>([[]]);
 const isGridLibData = ref(true);
-const gridColorMode = ref<"interpolateLinear" | "sparkle" | "shadows">(
-  "sparkle"
+const gridColorMode = ref<'interpolateLinear' | 'sparkle' | 'shadows'>(
+  'sparkle',
 );
 const gridSizeRef = ref(0.15);
 const gridColorsRef = ref<string[]>(GridColorLibs[0].color);
@@ -573,14 +573,14 @@ const background = computed(() => {
     return {
       fillType: 0,
       fill: TransparentFill,
-      backgroundColor: "#fff",
+      backgroundColor: '#fff',
     } as WorkSpaceElement;
   }
   if (!currentTemplate.value.workSpace) {
     return {
       fillType: 0,
       fill: TransparentFill,
-      backgroundColor: "#fff",
+      backgroundColor: '#fff',
     } as WorkSpaceElement;
   }
   return currentTemplate.value.workSpace;
@@ -589,7 +589,7 @@ const background = computed(() => {
 // 设置背景图片隐藏
 const removeBackgroundElement = () => {
   const [canvas] = useCanvas();
-  canvas.set("backgroundImage", null);
+  canvas.set('backgroundImage', null);
   canvas.renderAll();
 };
 
@@ -600,7 +600,7 @@ const changeBackgroundType = (type: number) => {
     const templateBackground: WorkSpaceElement = {
       ...background.value,
       fillType: type,
-      fill: background.value.color || "#fff",
+      fill: background.value.color || '#fff',
     };
     removeBackgroundElement();
     updateBackground(templateBackground);
@@ -610,9 +610,9 @@ const changeBackgroundType = (type: number) => {
     const templateBackground: WorkSpaceElement = {
       ...background.value,
       fillType: type,
-      fill: "#fff",
-      imageURL: background.value.imageURL || "",
-      imageSize: background.value.imageSize || "cover",
+      fill: '#fff',
+      imageURL: background.value.imageURL || '',
+      imageSize: background.value.imageSize || 'cover',
     };
     removeBackgroundElement();
     updateBackground(templateBackground);
@@ -626,7 +626,7 @@ const changeBackgroundType = (type: number) => {
       ...background.value,
       fillType: type,
       backgroundColor: TransparentFill,
-      gaidImageURL: background.value.gaidImageURL || "",
+      gaidImageURL: background.value.gaidImageURL || '',
     };
     updateBackground(templateBackground);
     generateGridBackground();
@@ -637,7 +637,7 @@ const changeBackgroundType = (type: number) => {
       ...background.value,
       fillType: type,
       backgroundColor: TransparentFill,
-      shadingImageURL: background.value.shadingImageURL || "",
+      shadingImageURL: background.value.shadingImageURL || '',
     };
     removeBackgroundElement();
     updateBackground(templateBackground);
@@ -648,7 +648,7 @@ const changeBackgroundType = (type: number) => {
     const templateBackground: WorkSpaceElement = {
       ...background.value,
       fillType: 2,
-      gradientType: background.value.gradientType || "linear",
+      gradientType: background.value.gradientType || 'linear',
       gradientColor:
         background.value.gradientColor || GradientColorLibs[0].colors,
       gradientName: background.value.gradientName || GradientColorLibs[0].name,
@@ -661,25 +661,32 @@ const changeBackgroundType = (type: number) => {
 // 设置背景
 const updateBackground = (props: Partial<WorkSpaceElement>) => {
   const [canvas] = useCanvas();
-  const workSpaceDraw = canvas.getObjects().filter((item) => item.id === WorkSpaceDrawType)[0];
+  const workSpaceDraw = canvas
+    .getObjects()
+    .filter((item) => item.id === WorkSpaceDrawType)[0];
   if (!workSpaceDraw) return;
   workSpaceDraw.set({ ...props });
   if (props.fill instanceof Pattern) {
-    props.fill = props.fill.toObject() as Pattern
+    props.fill = props.fill.toObject() as Pattern;
   }
-  templatesStore.updateWorkSpace({ workSpace: { ...background.value, ...props }});
+  templatesStore.updateWorkSpace({
+    workSpace: { ...background.value, ...props },
+  });
   const workProps = workSpaceDraw.toObject(propertiesToInclude as any[]);
-  templatesStore.updateElement({ id: workSpaceDraw.id, props: { ...workProps, ...props }});
+  templatesStore.updateElement({
+    id: workSpaceDraw.id,
+    props: { ...workProps, ...props },
+  });
   canvas.renderAll();
 };
 
 // 修改上传背景
 const changeBackgroundImage = async (imageURL: string) => {
-  if (background.value.imageSize === "repeat") {
+  if (background.value.imageSize === 'repeat') {
     const backgroundImage = await util.loadImage(imageURL);
     const workSpacePattern = new Pattern({
       source: backgroundImage,
-      repeat: "repeat",
+      repeat: 'repeat',
     });
     updateBackground({ fill: workSpacePattern, imageURL });
   } else {
@@ -706,7 +713,7 @@ const changeImageSize = () => {
 // 修改渐变名字
 const changeGradientName = (gradientName: string) => {
   const gradientColorLib = GradientColorLibs.filter(
-    (item) => item.name === gradientName
+    (item) => item.name === gradientName,
   )[0];
   if (gradientColorLib) {
     background.value.gradientName = gradientName;
@@ -742,7 +749,7 @@ const generateGradientBackground = () => {
   const height = workSpaceDraw.height;
   if (!width || !height) return;
   let coords: GradientCoords = { x1: 0, y1: 0, x2: width, y2: 0 };
-  if (background.value.gradientType !== "linear") {
+  if (background.value.gradientType !== 'linear') {
     coords = {
       r1: 0,
       r2: height / 2,
@@ -771,12 +778,12 @@ const updateGridColorRecentCache = debounce(
     const maxLength = 10;
     if (gridColorRecent.value.length > maxLength) {
       gridColorRecent.value = gridColorRecent.value.slice(0, maxLength) as [
-        string[]
+        string[],
       ];
     }
   },
   300,
-  { trailing: true }
+  { trailing: true },
 );
 
 // 保存缓存最近添加的网格
@@ -786,7 +793,7 @@ watch(
     const recentGridCache = JSON.stringify(gridColorRecent.value);
     localStorage.setItem(RECENT_GRIDS, recentGridCache);
   },
-  { deep: true }
+  { deep: true },
 );
 
 // 修改网格图片强度
@@ -815,7 +822,7 @@ const generateGridBackgroundRandom = () => {
 
 // 随机颜色生成网格
 const generateGridBackgroundRandColor = () => {
-  generateGridBackground("random");
+  generateGridBackground('random');
 };
 
 // 显示网格自定义
@@ -840,7 +847,7 @@ const changeGridColor = (colors: string[]) => {
 };
 
 const changeGridColorMode = (
-  mode: "interpolateLinear" | "sparkle" | "shadows"
+  mode: 'interpolateLinear' | 'sparkle' | 'shadows',
 ) => {
   gridColorMode.value = mode;
   generateGridBackground();
@@ -848,11 +855,11 @@ const changeGridColorMode = (
 
 // 获取网格图片颜色模式
 const getGridColorFunction = () => {
-  if (gridColorMode.value === "interpolateLinear") {
+  if (gridColorMode.value === 'interpolateLinear') {
     return trianglify.colorFunctions.interpolateLinear(gridStrengthRef.value);
-  } else if (gridColorMode.value === "sparkle") {
+  } else if (gridColorMode.value === 'sparkle') {
     return trianglify.colorFunctions.sparkle(gridStrengthRef.value);
-  } else if (gridColorMode.value === "shadows") {
+  } else if (gridColorMode.value === 'shadows') {
     return trianglify.colorFunctions.shadows(gridStrengthRef.value);
   }
   return trianglify.colorFunctions.sparkle(gridStrengthRef.value);
@@ -866,9 +873,9 @@ const generateGridBackground = async (status?: string) => {
     .filter((item) => item.id === WorkSpaceDrawType)[0];
   if (!workSpaceDraw || !workSpaceDraw.width) return;
   const gridColors =
-    gridColorsRef.value && gridColorsRef.value.length > 0 && status !== "random"
+    gridColorsRef.value && gridColorsRef.value.length > 0 && status !== 'random'
       ? gridColorsRef.value
-      : "random";
+      : 'random';
   const defaultOptions = {
     width: workSpaceDraw.width,
     height: workSpaceDraw.height,
@@ -876,10 +883,10 @@ const generateGridBackground = async (status?: string) => {
     variance: gridVarianceRef.value,
     seed: null,
     xColors: gridColors,
-    yColors: "match",
+    yColors: 'match',
     fill: true,
     palette: trianglify.utils.colorbrewer,
-    colorSpace: "lab",
+    colorSpace: 'lab',
     colorFunction: getGridColorFunction(),
     strokeWidth: 0,
     points: null,
@@ -887,17 +894,23 @@ const generateGridBackground = async (status?: string) => {
   const trianglifier = trianglify(defaultOptions);
   const canvasBackground = trianglifier.toSVG(undefined, undefined);
   const serialize = new XMLSerializer();
-  const imageURL = `data:image/svg+xml;base64,${btoa(serialize.serializeToString(canvasBackground))}`;
-  const backgroundImage = await Image.fromURL(imageURL, {crossOrigin: "anonymous"}, {
-    left: workSpaceDraw.left,
-    top: workSpaceDraw.top,
-    angle: workSpaceDraw.angle,
-    scaleX: workSpaceDraw.scaleX,
-    scaleY: workSpaceDraw.scaleY,
-    width: workSpaceDraw.width,
-    height: workSpaceDraw.height,
-  });
-  canvas.set("backgroundImage", backgroundImage);
+  const imageURL = `data:image/svg+xml;base64,${btoa(
+    serialize.serializeToString(canvasBackground),
+  )}`;
+  const backgroundImage = await Image.fromURL(
+    imageURL,
+    { crossOrigin: 'anonymous' },
+    {
+      left: workSpaceDraw.left,
+      top: workSpaceDraw.top,
+      angle: workSpaceDraw.angle,
+      scaleX: workSpaceDraw.scaleX,
+      scaleY: workSpaceDraw.scaleY,
+      width: workSpaceDraw.width,
+      height: workSpaceDraw.height,
+    },
+  );
+  canvas.set('backgroundImage', backgroundImage);
   templatesStore.setBackgroundImage(backgroundImage.toObject());
   updateBackground({ fill: TransparentFill, gaidImageURL: imageURL });
 };
@@ -907,14 +920,14 @@ const shadingSvgPattern = (
   width: number,
   height: number,
   path: string,
-  mode: string
+  mode: string,
 ) => {
-  let strokeGroup = "";
-  for (let i = 0; i < path.split("~").length; i++) {
+  let strokeGroup = '';
+  for (let i = 0; i < path.split('~').length; i++) {
     const svgColor = ShadingLigntColors[i + 1];
     let strokeFill = `stroke-width='1' stroke='${svgColor}' fill='none'`;
-    if (mode === "fill") strokeFill = `stroke='none' fill='${svgColor}'`;
-    strokeGroup += path.split("~")[i].replace("/>", ` ${strokeFill}/>`);
+    if (mode === 'fill') strokeFill = `stroke='none' fill='${svgColor}'`;
+    strokeGroup += path.split('~')[i].replace('/>', ` ${strokeFill}/>`);
   }
   const patternData =
     "<svg width='100%' height='100%' xmlns='http://www.w3.org/2000/svg'><defs>" +
@@ -942,7 +955,7 @@ const multiStroke = (
   maxColors: number,
   mode: string,
   path: string,
-  item: ShadingBackground
+  item: ShadingBackground,
 ) => {
   const colors = item.colors;
   const colorCounts = item.colorCounts;
@@ -950,8 +963,8 @@ const multiStroke = (
   const spacing = item.spacing;
   const stroke = item.stroke;
   let defColor = colors[index + 1];
-  let strokeFill = "",
-    joinMode = "";
+  let strokeFill = '',
+    joinMode = '';
   if (vHeight === 0 && maxColors > 2) {
     if (colorCounts === 3 && maxColors === 4 && index === 2)
       defColor = colors[1];
@@ -963,21 +976,21 @@ const multiStroke = (
       defColor = colors[1];
     else if (colorCounts === 2) defColor = colors[1];
   }
-  if (mode === "stroke-join") {
+  if (mode === 'stroke-join') {
     strokeFill = " stroke='" + defColor + "' fill='none'";
     joinMode =
       join === 2
         ? "stroke-linejoin='round' stroke-linecap='round' "
         : "stroke-linecap='square' ";
-  } else if (mode === "stroke") {
+  } else if (mode === 'stroke') {
     strokeFill = " stroke='" + defColor + "' fill='none'";
   } else {
     strokeFill = " stroke='none' fill='" + defColor + "'";
   }
   return path
-    .split("~")
+    .split('~')
     [index].replace(
-      "/>",
+      '/>',
       " transform='translate(" +
         spacing[0] / 2 +
         ",0)' " +
@@ -986,9 +999,9 @@ const multiStroke = (
         stroke +
         "'" +
         strokeFill +
-        "/>"
+        '/>',
     )
-    .replace("transform='translate(0,0)' ", " ");
+    .replace("transform='translate(0,0)' ", ' ');
 };
 
 // 底纹样式背景生成
@@ -999,7 +1012,7 @@ const generateShadingBackground = async () => {
     .filter((item) => item.id === WorkSpaceDrawType)[0];
   if (!workSpaceDraw) return;
   const item = shadingColorLib.value;
-  const maxColors = item.path.split("~").length + 1;
+  const maxColors = item.path.split('~').length + 1;
   const width = item.width;
   const height = item.height;
   const vHeight = item.vHeight;
@@ -1012,7 +1025,7 @@ const generateShadingBackground = async () => {
     shadingBackground.value.spacing[1];
   const imageWidth = workSpaceDraw.width,
     imageHeight = workSpaceDraw.height;
-  let strokeGroup = "";
+  let strokeGroup = '';
   for (let i = 0; i < maxColors - 1; i++) {
     strokeGroup += multiStroke(
       i,
@@ -1020,7 +1033,7 @@ const generateShadingBackground = async () => {
       maxColors,
       mode,
       path,
-      shadingBackground.value
+      shadingBackground.value,
     );
   }
   const translateX =
@@ -1043,7 +1056,11 @@ const generateShadingBackground = async () => {
     </svg>
   `;
   const imageURL = `data:image/svg+xml;base64,${btoa(svg)}`;
-  const backgroundImage = await Image.fromURL(imageURL, {crossOrigin: "anonymous"}, {});
+  const backgroundImage = await Image.fromURL(
+    imageURL,
+    { crossOrigin: 'anonymous' },
+    {},
+  );
   const left = workSpaceDraw.left,
     top = workSpaceDraw.top,
     angle = workSpaceDraw.angle,
@@ -1059,7 +1076,7 @@ const generateShadingBackground = async () => {
     height: imageHeight,
   });
 
-  canvas.set("backgroundImage", backgroundImage);
+  canvas.set('backgroundImage', backgroundImage);
   updateBackground({ shadingImageURL: imageURL, fill: TransparentFill });
   templatesStore.setBackgroundImage(backgroundImage.toObject());
 };

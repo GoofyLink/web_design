@@ -1,22 +1,26 @@
-import { computed, onBeforeUnmount, shallowRef, watch } from "vue";
-import { onBeforeRouteLeave, onBeforeRouteUpdate } from "vue-router";
-import { canvasBlob, decodeImage, downloadBlob } from "./toolImages";
+import { computed, onBeforeUnmount, shallowRef, watch } from 'vue';
+import { onBeforeRouteLeave, onBeforeRouteUpdate } from 'vue-router';
+import { canvasBlob, decodeImage, downloadBlob } from './toolImages';
 
+/**
+ * 在独立蒙版上擦除、恢复和撤销，原图不直接改写。
+ * 预览通过 destination-in 合成透明度，羽化和背景在显示/导出时应用。
+ */
 export function usePortraitCutout() {
   const canvas = shallowRef<HTMLCanvasElement>(),
     loaded = shallowRef(false),
     busy = shallowRef(false);
-  const error = shallowRef(""),
-    status = shallowRef(""),
+  const error = shallowRef(''),
+    status = shallowRef(''),
     brush = shallowRef(40),
     hardness = shallowRef(75);
-  const tool = shallowRef<"erase" | "restore">("erase"),
-    view = shallowRef<"result" | "original">("result");
-  const background = shallowRef("transparent"),
+  const tool = shallowRef<'erase' | 'restore'>('erase'),
+    view = shallowRef<'result' | 'original'>('result');
+  const background = shallowRef('transparent'),
     zoom = shallowRef(100),
     feather = shallowRef(0);
-  const dimensions = shallowRef(""),
-    name = shallowRef("图片"),
+  const dimensions = shallowRef(''),
+    name = shallowRef('图片'),
     dirty = shallowRef(false),
     drawing = shallowRef(false);
   const historyIndex = shallowRef(0),
@@ -31,7 +35,7 @@ export function usePortraitCutout() {
     previous: { x: number; y: number } | undefined,
     disposed = false,
     frame = 0;
-  const ctx = () => mask!.getContext("2d", { willReadFrequently: true })!;
+  const ctx = () => mask!.getContext('2d', { willReadFrequently: true })!;
   function render() {
     const c = canvas.value;
     if (!c || !image || !mask) return;
@@ -39,12 +43,12 @@ export function usePortraitCutout() {
       c.width = image.width;
       c.height = image.height;
     }
-    const context = c.getContext("2d")!;
+    const context = c.getContext('2d')!;
     context.clearRect(0, 0, c.width, c.height);
     context.drawImage(image, 0, 0);
-    if (view.value === "result") {
+    if (view.value === 'result') {
       context.save();
-      context.globalCompositeOperation = "destination-in";
+      context.globalCompositeOperation = 'destination-in';
       if (feather.value) context.filter = `blur(${feather.value}px)`;
       context.drawImage(mask, 0, 0);
       context.restore();
@@ -66,7 +70,7 @@ export function usePortraitCutout() {
     snapshots.push(alpha);
     const limit = Math.max(
       2,
-      Math.min(20, Math.floor((32 * 1024 * 1024) / alpha.length))
+      Math.min(20, Math.floor((32 * 1024 * 1024) / alpha.length)),
     );
     if (snapshots.length > limit) snapshots.shift();
     historyLength.value = snapshots.length;
@@ -88,21 +92,21 @@ export function usePortraitCutout() {
     ctx().putImageData(pixels, 0, 0);
     historyIndex.value = index;
     dirty.value = true;
-    view.value = "result";
+    view.value = 'result';
     render();
   }
   async function choose(event: Event) {
     const input = event.target as HTMLInputElement,
       file = input.files?.[0];
-    input.value = "";
+    input.value = '';
     if (
       !file ||
       busy.value ||
-      (dirty.value && !confirm("更换图片会丢失未下载的结果，继续吗？"))
+      (dirty.value && !confirm('更换图片会丢失未下载的结果，继续吗？'))
     )
       return;
     busy.value = true;
-    error.value = "";
+    error.value = '';
     try {
       const bitmap = await decodeImage(file);
       if (disposed) {
@@ -112,28 +116,28 @@ export function usePortraitCutout() {
       original?.close();
       original = bitmap;
       const scale = Math.min(1, 2048 / Math.max(bitmap.width, bitmap.height));
-      image = document.createElement("canvas");
+      image = document.createElement('canvas');
       image.width = Math.max(1, Math.round(bitmap.width * scale));
       image.height = Math.max(1, Math.round(bitmap.height * scale));
       image
-        .getContext("2d")!
+        .getContext('2d')!
         .drawImage(bitmap, 0, 0, image.width, image.height);
-      mask = document.createElement("canvas");
+      mask = document.createElement('canvas');
       mask.width = image.width;
       mask.height = image.height;
-      ctx().fillStyle = "white";
+      ctx().fillStyle = 'white';
       ctx().fillRect(0, 0, mask.width, mask.height);
       snapshots = [];
       historyIndex.value = 0;
       save();
       loaded.value = true;
       dirty.value = false;
-      name.value = file.name.replace(/\.[^.]+$/, "");
+      name.value = file.name.replace(/\.[^.]+$/, '');
       dimensions.value = `${bitmap.width} × ${bitmap.height}`;
       zoom.value = 100;
-      view.value = "result";
+      view.value = 'result';
       feather.value = 0;
-      status.value = "图片已就绪，点击“自动抠人像”开始，也可手动擦除。";
+      status.value = '图片已就绪，点击“自动抠人像”开始，也可手动擦除。';
       render();
     } catch (e) {
       error.value = (e as Error).message;
@@ -144,23 +148,23 @@ export function usePortraitCutout() {
   async function automatic() {
     if (!image || !mask || busy.value || drawing.value) return;
     busy.value = true;
-    error.value = "";
-    status.value = "正在加载本地模型并识别人像…";
+    error.value = '';
+    status.value = '正在加载本地模型并识别人像…';
     try {
       await new Promise((resolve) => setTimeout(resolve, 30));
-      const { portraitMask } = await import("./portraitSegmentation");
+      const { portraitMask } = await import('./portraitSegmentation');
       const result = await portraitMask(image);
       if (disposed) return;
       ctx().clearRect(0, 0, mask.width, mask.height);
       ctx().drawImage(result, 0, 0, mask.width, mask.height);
       save();
-      view.value = "result";
+      view.value = 'result';
       dirty.value = true;
       render();
-      status.value = "自动抠图完成。可放大检查发丝与衣物边缘，用恢复笔刷修补。";
+      status.value = '自动抠图完成。可放大检查发丝与衣物边缘，用恢复笔刷修补。';
     } catch (e) {
       error.value = `${(e as Error).message}。自动抠图不可用时仍可手动修边。`;
-      status.value = "自动抠图未完成，已有结果已保留。";
+      status.value = '自动抠图未完成，已有结果已保留。';
     } finally {
       busy.value = false;
     }
@@ -177,7 +181,7 @@ export function usePortraitCutout() {
       radius = brush.value / 2;
     context.save();
     context.globalCompositeOperation =
-      tool.value === "erase" ? "destination-out" : "source-over";
+      tool.value === 'erase' ? 'destination-out' : 'source-over';
     if (hardness.value < 100) {
       const gradient = context.createRadialGradient(
         x,
@@ -185,12 +189,12 @@ export function usePortraitCutout() {
         (radius * hardness.value) / 100,
         x,
         y,
-        radius
+        radius,
       );
-      gradient.addColorStop(0, "rgba(255,255,255,1)");
-      gradient.addColorStop(1, "rgba(255,255,255,0)");
+      gradient.addColorStop(0, 'rgba(255,255,255,1)');
+      gradient.addColorStop(1, 'rgba(255,255,255,0)');
       context.fillStyle = gradient;
-    } else context.fillStyle = "white";
+    } else context.fillStyle = 'white';
     context.beginPath();
     context.arc(x, y, radius, 0, Math.PI * 2);
     context.fill();
@@ -210,13 +214,13 @@ export function usePortraitCutout() {
       steps = Math.max(
         1,
         Math.ceil(
-          Math.hypot(p.x - from.x, p.y - from.y) / Math.max(1, brush.value / 8)
-        )
+          Math.hypot(p.x - from.x, p.y - from.y) / Math.max(1, brush.value / 8),
+        ),
       );
     for (let i = 1; i <= steps; i++)
       stamp(
         from.x + ((p.x - from.x) * i) / steps,
-        from.y + ((p.y - from.y) * i) / steps
+        from.y + ((p.y - from.y) * i) / steps,
       );
     previous = p;
     dirty.value = true;
@@ -226,7 +230,7 @@ export function usePortraitCutout() {
     if (
       !loaded.value ||
       busy.value ||
-      view.value === "original" ||
+      view.value === 'original' ||
       e.button !== 0 ||
       drawing.value
     )
@@ -245,27 +249,27 @@ export function usePortraitCutout() {
   }
   function reset() {
     if (!mask || busy.value) return;
-    if (!confirm("恢复原图并清除当前抠图效果？此操作可撤销。")) return;
+    if (!confirm('恢复原图并清除当前抠图效果？此操作可撤销。')) return;
     ctx().clearRect(0, 0, mask.width, mask.height);
-    ctx().fillStyle = "white";
+    ctx().fillStyle = 'white';
     ctx().fillRect(0, 0, mask.width, mask.height);
     save();
     dirty.value = true;
-    view.value = "result";
+    view.value = 'result';
     render();
   }
   async function download(withBackground = false) {
     if (!original || !mask || busy.value || drawing.value) return;
     busy.value = true;
-    error.value = "";
+    error.value = '';
     try {
-      const output = document.createElement("canvas");
+      const output = document.createElement('canvas');
       output.width = original.width;
       output.height = original.height;
-      const context = output.getContext("2d")!;
+      const context = output.getContext('2d')!;
       context.drawImage(original, 0, 0);
       context.save();
-      context.globalCompositeOperation = "destination-in";
+      context.globalCompositeOperation = 'destination-in';
       if (feather.value)
         context.filter = `blur(${
           (feather.value * original.width) / mask.width
@@ -273,17 +277,17 @@ export function usePortraitCutout() {
       context.drawImage(mask, 0, 0, output.width, output.height);
       context.restore();
       if (withBackground) {
-        context.globalCompositeOperation = "destination-over";
+        context.globalCompositeOperation = 'destination-over';
         context.fillStyle =
-          background.value === "transparent" ? "#ffffff" : background.value;
+          background.value === 'transparent' ? '#ffffff' : background.value;
         context.fillRect(0, 0, output.width, output.height);
       }
       downloadBlob(
         await canvasBlob(output),
-        `${name.value}-${withBackground ? "换底" : "透明"}.png`
+        `${name.value}-${withBackground ? '换底' : '透明'}.png`,
       );
       dirty.value = false;
-      status.value = "已导出 PNG，保留原图尺寸。";
+      status.value = '已导出 PNG，保留原图尺寸。';
       output.width = output.height = 1;
     } catch (e) {
       error.value = (e as Error).message;
@@ -298,22 +302,22 @@ export function usePortraitCutout() {
     if (loaded.value) dirty.value = true;
   });
   const canLeave = () =>
-    !busy.value && (!dirty.value || confirm("抠图结果尚未下载，确定离开？"));
+    !busy.value && (!dirty.value || confirm('抠图结果尚未下载，确定离开？'));
   onBeforeRouteLeave(canLeave);
   onBeforeRouteUpdate(canLeave);
   function beforeUnload(e: BeforeUnloadEvent) {
     if (dirty.value || busy.value) {
       e.preventDefault();
-      e.returnValue = "";
+      e.returnValue = '';
     }
   }
-  window.addEventListener("beforeunload", beforeUnload);
+  window.addEventListener('beforeunload', beforeUnload);
   onBeforeUnmount(() => {
     disposed = true;
     cancelAnimationFrame(frame);
     original?.close();
     snapshots = [];
-    window.removeEventListener("beforeunload", beforeUnload);
+    window.removeEventListener('beforeunload', beforeUnload);
   });
   return {
     canvas,

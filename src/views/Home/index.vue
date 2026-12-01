@@ -4,24 +4,30 @@
       <el-header class="border-b-[1px] items-center flex">
         <el-row class="justify-between items-center">
           <el-col :span="4" class="h-[50px]">
-            <img src="@/assets/logo.svg" alt="" class="h-full">
+            <img src="@/assets/logo.svg" alt="" class="h-full" />
           </el-col>
           <el-col :span="6" class="flex justify-end col-user">
             <div v-if="username" class="cursor-pointer">
               <el-tag>{{ username }}</el-tag>
             </div>
             <div v-else>
-              <el-button type="primary" @click="handleLoginDialog(true)">登陆/注册</el-button>
+              <el-button type="primary" @click="handleLoginDialog(true)"
+                >登陆/注册</el-button
+              >
             </div>
           </el-col>
         </el-row>
       </el-header>
       <el-container>
         <el-aside width="216px">
-          <el-menu active-text-color="#000" default-active="1" class="pt-[20px] h-lvh">
+          <el-menu
+            active-text-color="#000"
+            default-active="1"
+            class="pt-[20px] h-lvh"
+          >
             <el-menu-item index="1">
               <span class="flex w-[30px] justify-center">
-                <IconNavigation/>
+                <IconNavigation />
               </span>
               <span>为你推荐</span>
             </el-menu-item>
@@ -33,7 +39,7 @@
             </el-menu-item>
             <el-menu-item index="3">
               <span class="flex w-[30px] justify-center">
-                <IconViewList/>
+                <IconViewList />
               </span>
               <span>模版空间</span>
             </el-menu-item>
@@ -46,9 +52,24 @@
           <el-row class="mt-[40px]">
             <b class="text-[20px]">今日推荐</b>
           </el-row>
-          <TransitionGroup :name="resultReactive.move ? 'group' : ''" tag="div" class="waterfall-box" id="homeWaterfall">
-            <div class="waterfall-item" v-for="(item, index) in resultReactive.items" :key="item.id">
-              <img class="pic" :src="item.preview" alt="" :ref="(e: any) => setItemStyle(e, index)" @click="changeTemplate(item.id)">
+          <TransitionGroup
+            :name="resultReactive.move ? 'group' : ''"
+            tag="div"
+            class="waterfall-box"
+            id="homeWaterfall"
+          >
+            <div
+              class="waterfall-item"
+              v-for="(item, index) in resultReactive.items"
+              :key="item.id"
+            >
+              <img
+                class="pic"
+                :src="item.preview"
+                alt=""
+                :ref="(e: any) => setItemStyle(e, index)"
+                @click="changeTemplate(item.id)"
+              />
               <div class="title">{{ item.title }}</div>
               <div class="content ellipsis_2">{{ item.text }}</div>
             </div>
@@ -64,18 +85,18 @@
 import MainSearch from './components/MainSearch.vue';
 import MainScene from './components/MainScene.vue';
 import MainTools from './components/MainTools.vue';
-import { getTemplateInfoPages } from '@/api/template'
-import { TemplateItem } from '@/api/template/types'
-import { throttle } from 'lodash-es'
-import { PageSize } from "@/configs/size"
-import { useRouter } from 'vue-router'
+import { getTemplateInfoPages } from '@/api/template';
+import { TemplateItem } from '@/api/template/types';
+import { throttle } from 'lodash-es';
+import { PageSize } from '@/configs/size';
+import { useRouter } from 'vue-router';
 import { useUserStore } from '@/store';
 import { storeToRefs } from 'pinia';
 
-const router = useRouter()
-const userStore = useUserStore()
-const loginVisible = ref(false)
-const { loginStatus, username } = storeToRefs(userStore)
+const router = useRouter();
+const userStore = useUserStore();
+const loginVisible = ref(false);
+const { loginStatus, username } = storeToRefs(userStore);
 const resultReactive = reactive({
   loading: false,
   page: 1,
@@ -86,19 +107,21 @@ const resultReactive = reactive({
 });
 
 const handleScroll = throttle(async () => {
-  const mainElement = document.getElementById('main') as HTMLElement
-  const scrollHeight = mainElement.scrollHeight, scrollTop = mainElement.scrollTop, clientHeight = mainElement.clientHeight
+  const mainElement = document.getElementById('main') as HTMLElement;
+  const scrollHeight = mainElement.scrollHeight,
+    scrollTop = mainElement.scrollTop,
+    clientHeight = mainElement.clientHeight;
   if (scrollHeight - (scrollTop + clientHeight) <= 200) {
     if (resultReactive.page < resultReactive.totalPage) {
-      resultReactive.page += 1
-      await getTemplateItems()
+      resultReactive.page += 1;
+      await getTemplateItems();
     }
   }
-}, 300)
+}, 300);
 
 const handleLoginDialog = (status: boolean) => {
-  loginVisible.value = status
-}
+  loginVisible.value = status;
+};
 
 const setItemStyle = (img: HTMLImageElement, index: number) => {
   if (!img) return;
@@ -108,82 +131,77 @@ const setItemStyle = (img: HTMLImageElement, index: number) => {
     const gapRows = index >= resultReactive.column ? 8 : 0;
     const rows = Math.ceil(item.clientHeight / 2) + gapRows;
     item.style.gridRowEnd = `span ${rows}`;
-  }
+  };
   update();
   img.onload = update;
-  img.onerror = function() {
+  img.onerror = function () {
     img.src = new URL(`/src/assets/images/loading.gif`, import.meta.url).href;
     update();
   };
-}
+};
 
 const loadTemplateImage = async () => {
-  resultReactive.items.forEach(item => {
-    const itemImages = item.images
+  resultReactive.items.forEach((item) => {
+    const itemImages = item.images;
     if (itemImages && JSON.parse(itemImages)) {
-      const images = JSON.parse(itemImages) as string[]
-      images.forEach(ele => {
-        const img = new Image()
-        img.crossOrigin = 'anonymous'
-        img.src = ele
-      })
+      const images = JSON.parse(itemImages) as string[];
+      images.forEach((ele) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.src = ele;
+      });
     }
-  })
-}
+  });
+};
 
 const getTemplateItems = async () => {
-  const pageParams = { page: resultReactive.page, size: PageSize }
-  const result = await getTemplateInfoPages(pageParams)
+  const pageParams = { page: resultReactive.page, size: PageSize };
+  const result = await getTemplateInfoPages(pageParams);
   if (result.data && result.data.code === 200) {
-    resultReactive.page = result.data.data.page
-    resultReactive.totalPage = result.data.data.total_pages
-    resultReactive.items = resultReactive.items.concat(result.data.data.items)
+    resultReactive.page = result.data.data.page;
+    resultReactive.totalPage = result.data.data.total_pages;
+    resultReactive.items = resultReactive.items.concat(result.data.data.items);
     // await loadTemplateImage()
   }
-}
+};
 
 const changeTemplate = (pk: number) => {
   const { href } = router.resolve({
     path: '/',
     query: {
-      template: pk
-    }
-  })
-  window.open(href, '_blank')
-}
+      template: pk,
+    },
+  });
+  window.open(href, '_blank');
+};
 
 let observer: ResizeObserver;
 
 onMounted(() => {
   // getData(true);
-  getTemplateItems()
+  getTemplateItems();
   const el = document.getElementById('homeWaterfall') as HTMLElement;
   observer = new ResizeObserver((entries) => {
     const rect = entries[0].contentRect;
     if (rect.width > 1200) {
       resultReactive.column = 6;
-    } 
-    else if (rect.width > 900) {
+    } else if (rect.width > 900) {
       resultReactive.column = 5;
-    } 
-    else if (rect.width > 600) {
+    } else if (rect.width > 600) {
       resultReactive.column = 4;
-    }
-    else if (rect.width > 300) {
+    } else if (rect.width > 300) {
       resultReactive.column = 3;
-    }
-    else if (rect.width > 200) {
+    } else if (rect.width > 200) {
       resultReactive.column = 2;
     }
-    el.style.setProperty("--column", resultReactive.column.toString());
+    el.style.setProperty('--column', resultReactive.column.toString());
   });
   observer.observe(el);
 });
 
 onUnmounted(() => {
   observer.disconnect();
-})
-
+});
 </script>
 
 <style lang="scss" scoped>
@@ -206,7 +224,7 @@ onUnmounted(() => {
 .group-move,
 .group-enter-active,
 .group-leave-active {
-  transition: .8s all;
+  transition: 0.8s all;
 }
 
 .group-enter-from,
@@ -231,7 +249,7 @@ onUnmounted(() => {
     margin-bottom: 20px;
     border-radius: 10px;
     overflow: hidden;
-    box-shadow: 0px 0px 12px rgba(0, 0, 0, .12);
+    box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.12);
     padding: 10px;
     .pic {
       display: block;

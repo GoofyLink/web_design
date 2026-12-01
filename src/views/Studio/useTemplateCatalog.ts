@@ -1,6 +1,6 @@
-import { onMounted, ref, shallowRef, watch } from "vue";
-import { useRouter } from "vue-router";
-import { studioRequest, useStudioSession } from "./useStudioSession";
+import { onMounted, ref, shallowRef, watch } from 'vue';
+import { useRouter } from 'vue-router';
+import { studioRequest, useStudioSession } from './useStudioSession';
 export interface PublicTemplate {
   id: string;
   title: string;
@@ -20,6 +20,7 @@ export interface CatalogTopic {
   description: string;
   templates?: PublicTemplate[];
 }
+/** 模板搜索与专题浏览；收藏、套用模板等写入操作在登录后继续执行。 */
 export function useTemplateCatalog(props: { category: string; query: string }) {
   const router = useRouter(),
     session = useStudioSession();
@@ -30,12 +31,12 @@ export function useTemplateCatalog(props: { category: string; query: string }) {
     topic = shallowRef<CatalogTopic>();
   const page = shallowRef(1),
     total = shallowRef(0),
-    sort = shallowRef("latest"),
-    ratio = shallowRef(""),
+    sort = shallowRef('latest'),
+    ratio = shallowRef(''),
     busy = shallowRef(false),
     acting = shallowRef(false),
-    error = shallowRef(""),
-    notice = shallowRef(""),
+    error = shallowRef(''),
+    notice = shallowRef(''),
     login = shallowRef(false);
   let generation = 0,
     pending: (() => Promise<void>) | undefined;
@@ -44,31 +45,37 @@ export function useTemplateCatalog(props: { category: string; query: string }) {
   async function hydrateTopics(values: CatalogTopic[]) {
     const current = ++topicGeneration;
     topics.value = values;
-    const cards = await Promise.all(values.map(async (item) => {
-      try {
-        const result = await studioRequest<CatalogTopic>("/topics/" + item.id);
-        return { ...item, templates: result.templates || [] };
-      } catch { return item; }
-    }));
+    const cards = await Promise.all(
+      values.map(async (item) => {
+        try {
+          const result = await studioRequest<CatalogTopic>(
+            '/topics/' + item.id,
+          );
+          return { ...item, templates: result.templates || [] };
+        } catch {
+          return item;
+        }
+      }),
+    );
     if (current === topicGeneration) topics.value = cards;
   }
   const topicsPage = shallowRef(1),
     topicsTotal = shallowRef(0),
-    topicsSlot = shallowRef("");
+    topicsSlot = shallowRef('');
   async function browseTopics(reset = false) {
     if (reset) topicsPage.value = 1;
-    error.value = "";
+    error.value = '';
     try {
       const result = await studioRequest<{
         items: CatalogTopic[];
         total: number;
       }>(
-        "/topics?" +
+        '/topics?' +
           new URLSearchParams({
             page: String(topicsPage.value),
-            pageSize: "12",
+            pageSize: '12',
             slot: topicsSlot.value,
-          })
+          }),
       );
       void hydrateTopics(result.items);
       topicsTotal.value = result.total;
@@ -79,11 +86,11 @@ export function useTemplateCatalog(props: { category: string; query: string }) {
   async function load() {
     const current = ++generation;
     busy.value = true;
-    error.value = "";
+    error.value = '';
     try {
       if (topic.value) {
         const result = await studioRequest<CatalogTopic>(
-          "/topics/" + topic.value.id
+          '/topics/' + topic.value.id,
         );
         if (current === generation) {
           topic.value = result;
@@ -93,10 +100,10 @@ export function useTemplateCatalog(props: { category: string; query: string }) {
         return;
       }
       const categoryId =
-        categories.value.find((c) => c.name === props.category)?.id || "";
+        categories.value.find((c) => c.name === props.category)?.id || '';
       const params = new URLSearchParams({
         page: String(page.value),
-        pageSize: "24",
+        pageSize: '24',
         keyword: props.query,
         categoryId,
         sort: sort.value,
@@ -105,7 +112,7 @@ export function useTemplateCatalog(props: { category: string; query: string }) {
       const result = await studioRequest<{
         items: PublicTemplate[];
         total: number;
-      }>("/templates?" + params);
+      }>('/templates?' + params);
       if (current === generation) {
         items.value = result.items;
         total.value = result.total;
@@ -118,12 +125,12 @@ export function useTemplateCatalog(props: { category: string; query: string }) {
   }
   async function preview(item: PublicTemplate) {
     if (acting.value) return;
-    error.value = "";
-    notice.value = "";
+    error.value = '';
+    notice.value = '';
     acting.value = true;
     try {
       detail.value = await studioRequest<PublicTemplate>(
-        "/templates/" + item.id
+        '/templates/' + item.id,
       );
     } catch (e) {
       error.value = (e as Error).message;
@@ -134,7 +141,7 @@ export function useTemplateCatalog(props: { category: string; query: string }) {
   async function authorized(action: () => Promise<void>) {
     if (acting.value) return;
     acting.value = true;
-    error.value = "";
+    error.value = '';
     try {
       await session.init();
       if (!session.user.value) {
@@ -155,10 +162,10 @@ export function useTemplateCatalog(props: { category: string; query: string }) {
   }
   async function editTemplate(item: PublicTemplate) {
     if (acting.value) return;
-    notice.value = "";
+    notice.value = '';
     await authorized(async () => {
       acting.value = true;
-      error.value = "";
+      error.value = '';
       try {
         let key = keys.get(item.id);
         if (!key) {
@@ -166,14 +173,14 @@ export function useTemplateCatalog(props: { category: string; query: string }) {
           keys.set(item.id, key);
         }
         const result = await studioRequest<{ id: string }>(
-          "/templates/" + item.id + "/use",
+          '/templates/' + item.id + '/use',
           {
-            method: "POST",
-            headers: { "Idempotency-Key": key },
+            method: 'POST',
+            headers: { 'Idempotency-Key': key },
             body: JSON.stringify({ title: item.title }),
-          }
+          },
         );
-        await router.push("/design/" + result.id);
+        await router.push('/design/' + result.id);
       } catch (e) {
         error.value = (e as Error).message;
       } finally {
@@ -186,12 +193,12 @@ export function useTemplateCatalog(props: { category: string; query: string }) {
     if (!item || acting.value) return;
     await authorized(async () => {
       acting.value = true;
-      error.value = "";
+      error.value = '';
       try {
-        await studioRequest("/favorites/" + item.id, {
-          method: add ? "PUT" : "DELETE",
+        await studioRequest('/favorites/' + item.id, {
+          method: add ? 'PUT' : 'DELETE',
         });
-        notice.value = add ? "已加入我的收藏" : "已取消收藏";
+        notice.value = add ? '已加入我的收藏' : '已取消收藏';
       } catch (e) {
         error.value = (e as Error).message;
       } finally {
@@ -220,7 +227,7 @@ export function useTemplateCatalog(props: { category: string; query: string }) {
       topic.value = undefined;
       if (page.value !== 1) page.value = 1;
       else void load();
-    }
+    },
   );
   watch(page, () => void load());
   onMounted(async () => {
@@ -229,7 +236,7 @@ export function useTemplateCatalog(props: { category: string; query: string }) {
       const home = await studioRequest<{
         categories: CatalogCategory[];
         topics: { items: CatalogTopic[] };
-      }>("/home");
+      }>('/home');
       categories.value = home.categories;
       void hydrateTopics(home.topics.items);
       await load();

@@ -1,38 +1,38 @@
 <script setup lang="ts">
-import { ref, onMounted } from "vue";
-import { NButton } from "naive-ui";
-import { studioRequest } from "../useStudioSession";
-const categories = ref(["全部分类"]);
+import { ref, onMounted } from 'vue';
+import { NButton } from 'naive-ui';
+import { studioRequest } from '../useStudioSession';
+const categories = ref(['全部分类']);
 onMounted(async () => {
   try {
     categories.value = [
-      "全部分类",
-      ...(await studioRequest<{ name: string }[]>("/categories")).map(
-        (c) => c.name
+      '全部分类',
+      ...(await studioRequest<{ name: string }[]>('/categories')).map(
+        (c) => c.name,
       ),
     ];
   } catch {
     /* Catalog displays the API error and retry action. */
   }
 });
-import AiEntry from "./AiEntry.vue";
-import "../ai.css";
-import StudioIcon from "./StudioIcon.vue";
+import AiEntry from './AiEntry.vue';
+import '../ai.css';
+import StudioIcon from './StudioIcon.vue';
 defineProps<{ category: string }>();
 const emit = defineEmits<{
-  (e: "search", value: string): void;
-  (e: "category", value: string): void;
-  (e: "tool", value: string): void;
+  (e: 'search', value: string): void;
+  (e: 'category', value: string): void;
+  (e: 'tool', value: string): void;
 }>();
-const query = ref("");
-const mode = ref("search");
+const query = ref('');
+const mode = ref('search');
 const tools = [
-  { name: "自由创作", icon: "plus", color: "blue", tip: "从空白画布开始" },
-  { name: "图片编辑", icon: "image", color: "orange", tip: "让图片更出彩" },
-  { name: "图片裁剪", icon: "crop", color: "green", tip: "调整构图与尺寸" },
-  { name: "人像抠图", icon: "cut", color: "violet", tip: "轻松替换背景" },
-  { name: "批量处理", icon: "layers", color: "rose", tip: "让创作更高效" },
-  { name: "全部工具", icon: "grid", color: "gray", tip: "探索更多可能" },
+  { name: '自由创作', icon: 'plus', color: 'blue', tip: '从空白画布开始' },
+  { name: '图片编辑', icon: 'image', color: 'orange', tip: '让图片更出彩' },
+  { name: '图片裁剪', icon: 'crop', color: 'green', tip: '调整构图与尺寸' },
+  { name: '人像抠图', icon: 'cut', color: 'violet', tip: '轻松替换背景' },
+  { name: '批量处理', icon: 'layers', color: 'rose', tip: '让创作更高效' },
+  { name: '全部工具', icon: 'grid', color: 'gray', tip: '探索更多可能' },
 ];
 </script>
 <template>
@@ -70,7 +70,13 @@ const tools = [
         @click="emit('tool', '图片编辑')"
       >
         <StudioIcon name="image" :size="21" /></button
-      ><NButton class="search-submit" type="primary" attr-type="submit" size="large">搜索</NButton>
+      ><NButton
+        class="search-submit"
+        type="primary"
+        attr-type="submit"
+        size="large"
+        >搜索</NButton
+      >
     </form>
     <div class="hero-categories">
       <button

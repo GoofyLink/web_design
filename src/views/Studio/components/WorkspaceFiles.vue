@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { WorkspaceItem, WorkspaceTab } from "../useMyWorkspace";
-import StudioIcon from "./StudioIcon.vue";
-import { useAutoAnimate } from "@formkit/auto-animate/vue";
+import type { WorkspaceItem, WorkspaceTab } from '../useMyWorkspace';
+import StudioIcon from './StudioIcon.vue';
+import { useAutoAnimate } from '@formkit/auto-animate/vue';
 const [fileGrid] = useAutoAnimate({ duration: 180 });
 defineProps<{
   items: WorkspaceItem[];
@@ -10,15 +10,15 @@ defineProps<{
   busy: boolean;
 }>();
 defineEmits<{
-  (e: "preview", item: WorkspaceItem): void;
+  (e: 'preview', item: WorkspaceItem): void;
   (
-    e: "action",
+    e: 'action',
     item: WorkspaceItem,
-    action: "delete" | "restore" | "rename" | "copy" | "move"
+    action: 'delete' | 'restore' | 'rename' | 'copy' | 'move',
   ): void;
 }>();
 const date = (value?: string) =>
-  value ? new Date(value).toLocaleDateString("zh-CN") : "已收藏";
+  value ? new Date(value).toLocaleDateString('zh-CN') : '已收藏';
 </script>
 <template>
   <div ref="fileGrid" class="my-file-grid" :class="{ 'is-list': list }">
@@ -31,7 +31,7 @@ const date = (value?: string) =>
       >
         <span class="file-open-label"
           ><StudioIcon name="image" :size="16" />{{
-            tab === "作品" ? "继续编辑" : "查看详情"
+            tab === '作品' ? '继续编辑' : '查看详情'
           }}</span
         >
         <img v-if="item.thumbnail" :src="item.thumbnail" alt="" />
@@ -39,7 +39,7 @@ const date = (value?: string) =>
           <StudioIcon name="image" :size="38" /><span>{{
             item.content
               ? `${item.content.width} × ${item.content.height}`
-              : "图片设计"
+              : '图片设计'
           }}</span>
         </div>
       </button>
@@ -48,7 +48,7 @@ const date = (value?: string) =>
         <p>
           {{ date(item.updatedAt || item.createdAt)
           }}<span>{{
-            tab === "上传" ? "图片素材" : tab === "收藏" ? "模板" : "设计作品"
+            tab === '上传' ? '图片素材' : tab === '收藏' ? '模板' : '设计作品'
           }}</span>
         </p>
       </div>
@@ -85,7 +85,7 @@ const date = (value?: string) =>
           @click="$emit('action', item, 'delete')"
         >
           {{
-            tab === "收藏" ? "取消收藏" : tab === "回收站" ? "永久删除" : "删除"
+            tab === '收藏' ? '取消收藏' : tab === '回收站' ? '永久删除' : '删除'
           }}
         </button>
       </div>

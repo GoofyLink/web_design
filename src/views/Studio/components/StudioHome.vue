@@ -1,16 +1,16 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from "vue";
-import { NButton, NInput } from "naive-ui";
-import StudioSidebar from "./StudioSidebar.vue";
-import StudioHero from "./StudioHero.vue";
-import LiveCatalog from "./LiveCatalog.vue";
-import StudioDialog from "./StudioDialog.vue";
-import LoginPanel from "./LoginPanel.vue";
-import "../studio.css";
-import { useRoute, useRouter } from "vue-router";
-import { useStudioSession } from "../useStudioSession";
-import CreateDesign from "./CreateDesign.vue";
-import MyWorkspace from "./MyWorkspace.vue";
+import { computed, onMounted, ref } from 'vue';
+import { NButton, NInput } from 'naive-ui';
+import StudioSidebar from './StudioSidebar.vue';
+import StudioHero from './StudioHero.vue';
+import LiveCatalog from './LiveCatalog.vue';
+import StudioDialog from './StudioDialog.vue';
+import LoginPanel from './LoginPanel.vue';
+import '../studio.css';
+import { useRoute, useRouter } from 'vue-router';
+import { useStudioSession } from '../useStudioSession';
+import CreateDesign from './CreateDesign.vue';
+import MyWorkspace from './MyWorkspace.vue';
 const route = useRoute(),
   router = useRouter();
 const session = useStudioSession();
@@ -23,24 +23,30 @@ async function logout() {
     await session.logout();
   } catch (error) {
     notice.value = (error as Error).message;
-    modal.value = "账号提示";
+    modal.value = '账号提示';
   }
 }
 function loggedIn() {
   close();
-  void router.push("/my");
+  void router.push('/my');
 }
 
-const active = computed(() => route.path === "/my" ? "我的" : route.query.view === "discover" ? "发现" : "创作");
-const category = ref("全部分类");
-const query = ref("");
-const modal = ref("");
-const notice = ref("");
+const active = computed(() =>
+  route.path === '/my'
+    ? '我的'
+    : route.query.view === 'discover'
+    ? '发现'
+    : '创作',
+);
+const category = ref('全部分类');
+const query = ref('');
+const modal = ref('');
+const notice = ref('');
 function gallery() {
   requestAnimationFrame(() =>
     document
-      .getElementById("template-gallery")
-      ?.scrollIntoView({ behavior: "smooth" })
+      .getElementById('template-gallery')
+      ?.scrollIntoView({ behavior: 'smooth' }),
   );
 }
 function search(value: string) {
@@ -52,32 +58,34 @@ function chooseCategory(value: string) {
   gallery();
 }
 async function navigate(value: string) {
-  if (value === "我的") {
-    await router.push("/my");
+  if (value === '我的') {
+    await router.push('/my');
     return;
   }
-  await router.push(value === "发现" ? { path: "/", query: { view: "discover" } } : "/");
-  if (value === "发现") gallery();
+  await router.push(
+    value === '发现' ? { path: '/', query: { view: 'discover' } } : '/',
+  );
+  if (value === '发现') gallery();
   else
     document
-      .querySelector(".studio-main")
-      ?.scrollTo({ top: 0, behavior: "smooth" });
+      .querySelector('.studio-main')
+      ?.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function tool(value: string) {
-  notice.value = "";
+  notice.value = '';
   const paths: Record<string, string> = {
-    自由创作: "create",
-    图片编辑: "edit",
-    图片裁剪: "crop",
-    人像抠图: "cutout",
-    批量处理: "batch",
-    全部工具: "all",
+    自由创作: 'create',
+    图片编辑: 'edit',
+    图片裁剪: 'crop',
+    人像抠图: 'cutout',
+    批量处理: 'batch',
+    全部工具: 'all',
   };
-  if (paths[value]) void router.push("/tools/" + paths[value]);
+  if (paths[value]) void router.push('/tools/' + paths[value]);
 }
 function close() {
-  modal.value = "";
-  notice.value = "";
+  modal.value = '';
+  notice.value = '';
 }
 </script>
 <template>
@@ -122,7 +130,19 @@ function close() {
         @category="chooseCategory"
         @tool="tool"
       />
-      <form v-if="active === '发现'" class="discover-search" @submit.prevent="search(query)"><NInput v-model:value="query" size="large" clearable placeholder="搜索图片模板，找到创作灵感" aria-label="搜索模板" /><NButton type="primary" attr-type="submit">搜索</NButton></form>
+      <form
+        v-if="active === '发现'"
+        class="discover-search"
+        @submit.prevent="search(query)"
+      >
+        <NInput
+          v-model:value="query"
+          size="large"
+          clearable
+          placeholder="搜索图片模板，找到创作灵感"
+          aria-label="搜索模板"
+        /><NButton type="primary" attr-type="submit">搜索</NButton>
+      </form>
       <div v-if="active !== '我的'" class="studio-content">
         <LiveCatalog :category="category" :query="query" />
       </div>

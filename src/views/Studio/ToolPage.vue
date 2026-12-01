@@ -1,49 +1,49 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from "vue";
-import { useRoute } from "vue-router";
-import CreateDesign from "./components/CreateDesign.vue";
-import StudioPageHeader from "./components/StudioPageHeader.vue";
-import StudioIcon from "./components/StudioIcon.vue";
-import ImageToolUpload from "./components/ImageToolUpload.vue";
-import BackgroundEraser from "./components/BackgroundEraser.vue";
-import BatchImages from "./components/BatchImages.vue";
-import StudioDialog from "./components/StudioDialog.vue";
-import LoginPanel from "./components/LoginPanel.vue";
-import { useStudioSession } from "./useStudioSession";
-import "./studio.css";
-import "./tools.css";
+import { computed, onMounted, ref } from 'vue';
+import { useRoute } from 'vue-router';
+import CreateDesign from './components/CreateDesign.vue';
+import StudioPageHeader from './components/StudioPageHeader.vue';
+import StudioIcon from './components/StudioIcon.vue';
+import ImageToolUpload from './components/ImageToolUpload.vue';
+import BackgroundEraser from './components/BackgroundEraser.vue';
+import BatchImages from './components/BatchImages.vue';
+import StudioDialog from './components/StudioDialog.vue';
+import LoginPanel from './components/LoginPanel.vue';
+import { useStudioSession } from './useStudioSession';
+import './studio.css';
+import './tools.css';
 const route = useRoute();
 const login = ref(false);
 const entries = [
   {
-    id: "create",
-    name: "自由创作",
-    mark: "plus",
-    detail: "新增画布、导入图片或打开本地设计",
+    id: 'create',
+    name: '自由创作',
+    mark: 'plus',
+    detail: '新增画布、导入图片或打开本地设计',
   },
   {
-    id: "edit",
-    name: "图片编辑",
-    mark: "image",
-    detail: "调整图片，添加文字与图形，管理图层",
+    id: 'edit',
+    name: '图片编辑',
+    mark: 'image',
+    detail: '调整图片，添加文字与图形，管理图层',
   },
   {
-    id: "crop",
-    name: "图片裁剪",
-    mark: "crop",
-    detail: "按比例或精确尺寸裁剪图片",
+    id: 'crop',
+    name: '图片裁剪',
+    mark: 'crop',
+    detail: '按比例或精确尺寸裁剪图片',
   },
   {
-    id: "cutout",
-    name: "人像抠图",
-    mark: "cut",
-    detail: "自动识别人像、精细修边与背景换色",
+    id: 'cutout',
+    name: '人像抠图',
+    mark: 'cut',
+    detail: '自动识别人像、精细修边与背景换色',
   },
   {
-    id: "batch",
-    name: "批量处理",
-    mark: "layers",
-    detail: "多图等比缩放、格式转换与 ZIP 下载",
+    id: 'batch',
+    name: '批量处理',
+    mark: 'layers',
+    detail: '多图等比缩放、格式转换与 ZIP 下载',
   },
 ];
 const current = computed(() => entries.find((e) => e.id === route.params.tool));
@@ -64,8 +64,8 @@ onMounted(() => void useStudioSession().init());
       >
     </nav>
     <section class="tools-heading">
-      <h1>{{ current?.name || "为你的图片，找到合适的工具" }}</h1>
-      <p>{{ current?.detail || "从创作到导出，选择适合你的图片工具。" }}</p>
+      <h1>{{ current?.name || '为你的图片，找到合适的工具' }}</h1>
+      <p>{{ current?.detail || '从创作到导出，选择适合你的图片工具。' }}</p>
     </section>
     <div v-if="!current" class="tools-directory">
       <RouterLink
