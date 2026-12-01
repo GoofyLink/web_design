@@ -1,3 +1,6 @@
+/**
+ * @file 旧版抠图模块的画板 DOM类型契约。
+ */
 import {
   InitTransformedDrawBaseConfig,
   PositionRange,

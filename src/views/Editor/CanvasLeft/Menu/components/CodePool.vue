@@ -60,6 +60,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器二维码和条码面板，连接相关素材或编辑操作。
+ */
+
 import { ref } from 'vue';
 import { QRCodeType } from '@/types/canvas';
 import { QRCodeStyleLibs } from '@/configs/codeStyles';

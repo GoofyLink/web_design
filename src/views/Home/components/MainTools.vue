@@ -60,6 +60,10 @@
 </template>
 
 <script setup lang="ts">
+/**
+ * @file 旧首页工具展示区域，展示项不等同于当前 Studio 已接入的工具能力。
+ */
+
 import { HomeTools, HomeMaterials } from '@/configs/home';
 </script>
 

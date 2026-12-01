@@ -1,3 +1,6 @@
+/**
+ * @file 初始化旧版抠图画板尺寸、图像和绘制上下文。
+ */
 import { EventType, UPDATE_BOARDRECT_DEBOUNCE_TIME } from '../constants';
 import { resizeCanvas } from '../helpers/domHelper';
 import { computeBoardRect } from '../helpers/initCompute';

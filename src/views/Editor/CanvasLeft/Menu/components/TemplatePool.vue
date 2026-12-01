@@ -41,6 +41,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器模板面板，连接相关素材或编辑操作。
+ */
+
 import { Search } from '@element-plus/icons-vue';
 import { onMounted, ref } from 'vue';
 import { getTemplateDetailPages } from '@/api/template';

@@ -1,3 +1,6 @@
+/**
+ * @file 图片裁剪控制点的拖动处理，转换显示坐标与原图裁剪参数。
+ */
 import * as fabric from 'fabric';
 import { normalizePoint } from '../../controls/util';
 

@@ -1,3 +1,6 @@
+/**
+ * @file 管理空白画布、导入图片和本地文件三种创建路径，读取后台推荐尺寸并提交作品。
+ */
 import { computed, onMounted, onBeforeUnmount, ref, shallowRef } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
 import type { PsdImportMode } from './psdImportTypes';
@@ -8,6 +11,7 @@ import {
   imageContent,
   readLocalDesign,
 } from './designDocument';
+/** 后台配置的推荐画布尺寸，宽高均以像素计。 */
 export interface CanvasPreset {
   id: string;
   name: string;
@@ -47,6 +51,7 @@ export function useCreateDesign() {
       ),
     ),
   );
+  /** 读取后台启用的画布预设并处理加载错误，供创建弹层选择。 */
   async function loadPresets() {
     loading.value = true;
     presetError.value = '';
@@ -65,6 +70,7 @@ export function useCreateDesign() {
     }
   }
   onMounted(loadPresets);
+  /** 打开文件选择器，按当前创建方式限制文件类型。 */
   function choose(p: CanvasPreset) {
     width.value = p.width;
     height.value = p.height;
@@ -72,6 +78,7 @@ export function useCreateDesign() {
     error.value = '';
     progress.value = '';
   }
+  /** 验证并接收待导入文件，识别 PSD 以展示对应导入方式。 */
   function selectFile(event: Event) {
     file.value = (event.target as HTMLInputElement).files?.[0];
     error.value = '';
@@ -86,6 +93,7 @@ export function useCreateDesign() {
         content: Awaited<ReturnType<typeof imageContent>>;
       }
     | undefined;
+  /** 根据空白、图片或本地文件模式创建作品，携带幂等键并在成功后跳转。 */
   async function submit() {
     if (busy.value) return;
     busy.value = true;

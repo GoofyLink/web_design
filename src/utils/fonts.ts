@@ -1,3 +1,6 @@
+/**
+ * @file 检测浏览器可用字体并加载文字渲染所需字体资源。
+ */
 import { SystemFont } from '@/types/common';
 
 /**

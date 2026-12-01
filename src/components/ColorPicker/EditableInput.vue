@@ -9,6 +9,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 颜色数值输入框，将编辑结果传回选择器。
+ */
+
 import { computed, PropType } from 'vue';
 import tinycolor, { ColorFormats } from 'tinycolor2';
 

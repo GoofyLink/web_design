@@ -1,3 +1,6 @@
+/**
+ * @file 样式检查规则，覆盖 CSS 及 Vue 样式语法。
+ */
 // https://stylelint.io/user-guide/rules/list
 
 module.exports = {

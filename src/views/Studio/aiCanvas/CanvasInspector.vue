@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file AI 画布的属性编辑面板，通过事件交给父级修改画布，避免自行保存作品。
+ */
+
 import {
   NButton,
   NInput,

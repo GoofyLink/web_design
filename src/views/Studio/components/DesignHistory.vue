@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 查询作品历史，预览或恢复旧版本，并提供历史文档本地备份。
+ */
+
 import { onMounted, ref } from 'vue';
 import { studioRequest } from '../useStudioSession';
 import type { DesignContent } from '../designDocument';
@@ -11,6 +15,7 @@ const props = defineProps<{
   restore: (id: string) => Promise<boolean>;
 }>();
 const emit = defineEmits<{ close: [] }>();
+/** 历史摘要或详情，列表省略 content，选中后单独加载文档。 */
 interface History {
   id: string;
   version: number;
@@ -21,6 +26,7 @@ const rows = ref<History[]>([]),
   selected = ref<History>(),
   error = ref(''),
   loading = ref(false);
+/** 读取当前作品的历史版本列表。 */
 async function load() {
   loading.value = true;
   try {
@@ -33,6 +39,7 @@ async function load() {
     loading.value = false;
   }
 }
+/** 按作品与历史 ID 查询完整快照，避免用摘要直接恢复或导出。 */
 async function detail(id: string) {
   error.value = '';
   loading.value = true;
@@ -46,11 +53,13 @@ async function detail(id: string) {
     loading.value = false;
   }
 }
+/** 确认覆盖当前编辑后调用父级恢复流程，成功时关闭历史面板。 */
 async function restore(id: string) {
   if (!confirm('将历史内容恢复为一个新版本？当前未保存的编辑会被替换。'))
     return;
   if (await props.restore(id)) emit('close');
 }
+/** 将选中历史内容导出为本站 JSON 格式，延迟释放下载对象 URL。 */
 function local() {
   if (!selected.value?.content) return;
   const url = URL.createObjectURL(

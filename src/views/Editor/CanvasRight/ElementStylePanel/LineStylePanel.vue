@@ -62,6 +62,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器线段对象专用属性面板。
+ */
+
 import { useMainStore, useTemplatesStore } from '@/store';
 import useCanvas from '@/views/Canvas/useCanvas';
 import { Polyline } from '@/extension/object/Polyline';

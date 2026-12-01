@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 单图编辑页面，组合调整、滤镜、模板和文字面板，批量处理不在本页面内。
+ */
+
 import { onMounted, ref } from 'vue';
 import { onBeforeRouteLeave, onBeforeRouteUpdate, useRoute } from 'vue-router';
 import {
@@ -65,6 +69,7 @@ const tabs = [
   { id: 'templates', label: '模板', icon: GridOutline },
   { id: 'text', label: '文字', icon: TextOutline },
 ];
+/** 把归一化选区转换为原图像素范围，并依据旋转角度更新输出包围盒尺寸。 */
 function crop(value: PhotoSettings['crop']) {
   const w = Math.max(1, Math.round(originalSize.value.width * value.w)),
     h = Math.max(1, Math.round(originalSize.value.height * value.h));
@@ -82,10 +87,12 @@ function crop(value: PhotoSettings['crop']) {
   editor.apply();
   cropOpen.value = false;
 }
+/** 切换工具前应用当前预览，避免离开调整面板后状态与历史不一致。 */
 function switchTab(value: string) {
   editor.apply();
   tab.value = value;
 }
+/** 处理中阻止退出，存在未保存修改时请求离开确认。 */
 function leave() {
   return (
     !busy.value &&

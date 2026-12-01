@@ -1,3 +1,6 @@
+/**
+ * @file 导出类型、素材面板、字体与效果等跨组件类型。
+ */
 export type ExportTypes = 'image' | 'pdf' | 'psd' | 'json' | 'svg' | '';
 export type PoolType =
   | 'editor'

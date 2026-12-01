@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 我的工作区界面，组合文件夹、作品预览、素材上传和操作确认弹窗。
+ */
+
 import { useRouter } from 'vue-router';
 import { ref } from 'vue';
 import { NButton } from 'naive-ui';
@@ -41,6 +45,7 @@ const list = ref(false),
 const selected = ref<WorkspaceItem>(),
   operation = ref(''),
   newTitle = ref('');
+/** 根据工作区条目类型进入作品操作或素材预览。 */
 function select(item: WorkspaceItem, action: string) {
   if (action === 'preview' && tab.value === '作品') {
     void router.push(`/design/${item.id}`);
@@ -53,6 +58,7 @@ function select(item: WorkspaceItem, action: string) {
   newTitle.value = item.title || '';
   feedback.value = '';
 }
+/** 从收藏模板或预览素材幂等创建个人作品，完成后进入编辑器。 */
 async function createFromPreview() {
   if (!selected.value || working.value) return;
   working.value = true;
@@ -102,6 +108,7 @@ async function createFromPreview() {
     working.value = false;
   }
 }
+/** 执行当前待确认的工作区操作，并更新弹窗与列表状态。 */
 async function confirm() {
   if (!selected.value || working.value) return;
   working.value = true;
@@ -138,6 +145,7 @@ async function confirm() {
     working.value = false;
   }
 }
+/** 接收素材上传选择并交给工作区上传逻辑。 */
 async function selectFile(event: Event) {
   const input = event.target as HTMLInputElement,
     file = input.files?.[0];
@@ -154,6 +162,7 @@ async function selectFile(event: Event) {
     input.value = '';
   }
 }
+/** 打开工作区上传文件选择入口。 */
 function requestUpload() {
   if (!user.value) emit('login');
   else uploadInput.value?.click();

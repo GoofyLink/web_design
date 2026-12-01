@@ -77,6 +77,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧版双画板抠图界面，展示原图及蒙版处理结果。
+ */
+
 import {
   ref,
   onMounted,

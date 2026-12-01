@@ -36,6 +36,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器路径形状预设素材，选择后创建对应画布对象。
+ */
+
 import { PathShapeLibs } from '@/configs/shape';
 import { PathPoolItem } from '@/types/elements';
 const emit = defineEmits<{

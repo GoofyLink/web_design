@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 首页搜索与图片工具入口，将搜索及创建意图交给首页容器。
+ */
+
 import { ref, onMounted } from 'vue';
 import { NButton } from 'naive-ui';
 import { studioRequest } from '../useStudioSession';

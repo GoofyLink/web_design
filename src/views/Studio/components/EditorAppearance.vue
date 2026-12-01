@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 描边与阴影表单，将参数变更交给编辑器统一校验和记入历史。
+ */
+
 import { NButton, NSwitch } from 'naive-ui';
 import type { SelectionInfo } from '../useCanvasEditing';
 defineProps<{ selected: SelectionInfo; disabled: boolean }>();

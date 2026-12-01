@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 加载当前用户头像并管理临时预览地址，支持无头像时的默认展示。
+ */
+
 import { onBeforeUnmount, shallowRef, watch } from 'vue';
 import { studioRequest } from '../useStudioSession';
 const props = defineProps<{ path: string }>();

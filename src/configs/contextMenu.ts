@@ -1,3 +1,6 @@
+/**
+ * @file 旧编辑器画布及缩略图右键菜单项，操作连接到对应编辑 hook。
+ */
 import { ContextMenu } from '@/components/Contextmenu/types';
 import { ElementNames, AlignCommand, LayerCommand } from '@/types/elements';
 import { storeToRefs } from 'pinia';

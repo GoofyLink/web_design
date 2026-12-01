@@ -1,3 +1,6 @@
+/**
+ * @file 绘制旧编辑器悬停边界的辅助覆盖层。
+ */
 import {
   Object as FabricObject,
   CanvasEvents,

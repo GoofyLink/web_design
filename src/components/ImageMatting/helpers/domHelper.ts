@@ -1,3 +1,6 @@
+/**
+ * @file 创建画板 DOM、二维上下文及图像对象的辅助函数。
+ */
 import {
   DEFAULT_IMAGE_SMOOTH_CHOICE,
   GLOBAL_COMPOSITE_OPERATION_DESTINATION_IN,

@@ -1,3 +1,6 @@
+/**
+ * @file 旧模板服务分页、模板摘要及文档结果结构。
+ */
 export interface ItemInfo {
   id: number;
   title: string;

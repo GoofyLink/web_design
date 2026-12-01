@@ -1,3 +1,8 @@
+/**
+ * @file 首页示例卡片和场景元数据；真实模板内容由模板目录接口加载。
+ */
+
+/** 首页示例卡片展示模型，区别于后端真实模板的完整数据。 */
 export interface DesignTemplate {
   id: number;
   title: string;

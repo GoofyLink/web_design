@@ -1,3 +1,6 @@
+/**
+ * @file 根据笔刷大小和工具状态更新旧版抠图鼠标指示。
+ */
 import {
   ERASE_POINT_INNER_COLOR,
   ERASE_POINT_OUTER_COLOR,

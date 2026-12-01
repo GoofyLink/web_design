@@ -1,3 +1,6 @@
+/**
+ * @file 管理单张图片的自动蒙版、手动擦除恢复、历史记录和透明背景导出。
+ */
 import { computed, onBeforeUnmount, shallowRef, watch } from 'vue';
 import { onBeforeRouteLeave, onBeforeRouteUpdate } from 'vue-router';
 import { canvasBlob, decodeImage, downloadBlob } from './toolImages';
@@ -35,7 +38,9 @@ export function usePortraitCutout() {
     previous: { x: number; y: number } | undefined,
     disposed = false,
     frame = 0;
+  /** 读取蒙版的二维上下文，开启频繁像素读取提示以适配历史快照操作。 */
   const ctx = () => mask!.getContext('2d', { willReadFrequently: true })!;
+  /** 绘制原图或应用蒙版后的结果，羽化仅用于结果合成。 */
   function render() {
     const c = canvas.value;
     if (!c || !image || !mask) return;
@@ -54,6 +59,7 @@ export function usePortraitCutout() {
       context.restore();
     }
   }
+  /** 把连续笔刷移动合并到下一帧，避免每个指针事件都重绘整张图片。 */
   function scheduleRender() {
     if (!frame)
       frame = requestAnimationFrame(() => {
@@ -61,6 +67,7 @@ export function usePortraitCutout() {
         render();
       });
   }
+  /** 仅记录蒙版 Alpha 通道；按图片大小限制历史条数以控制内存。 */
   function save() {
     if (!mask) return;
     const data = ctx().getImageData(0, 0, mask.width, mask.height).data;
@@ -76,6 +83,7 @@ export function usePortraitCutout() {
     historyLength.value = snapshots.length;
     historyIndex.value = snapshots.length - 1;
   }
+  /** 移动历史游标并还原蒙版透明度，不改变原始图像。 */
   function history(direction: number) {
     if (busy.value || drawing.value || !mask) return;
     const index = historyIndex.value + direction;
@@ -95,6 +103,7 @@ export function usePortraitCutout() {
     view.value = 'result';
     render();
   }
+  /** 解码原图并生成最大边长 2048 的交互画布，同时保留原始位图供高清导出。 */
   async function choose(event: Event) {
     const input = event.target as HTMLInputElement,
       file = input.files?.[0];
@@ -145,6 +154,7 @@ export function usePortraitCutout() {
       busy.value = false;
     }
   }
+  /** 按需运行本地人像分割，成功后替换蒙版并记录历史，失败时保留现有结果。 */
   async function automatic() {
     if (!image || !mask || busy.value || drawing.value) return;
     busy.value = true;
@@ -169,6 +179,7 @@ export function usePortraitCutout() {
       busy.value = false;
     }
   }
+  /** 将屏幕指针坐标映射到蒙版像素坐标，兼容缩放显示。 */
   function point(e: PointerEvent) {
     const r = canvas.value!.getBoundingClientRect();
     return {
@@ -176,6 +187,7 @@ export function usePortraitCutout() {
       y: ((e.clientY - r.top) * mask!.height) / r.height,
     };
   }
+  /** 按工具类型擦除或恢复蒙版，使用径向渐变实现笔刷硬度。 */
   function stamp(x: number, y: number) {
     const context = ctx(),
       radius = brush.value / 2;
@@ -200,6 +212,7 @@ export function usePortraitCutout() {
     context.fill();
     context.restore();
   }
+  /** 沿指针移动路径插值绘制笔刷，防止快速移动时出现断点。 */
   function move(e: PointerEvent) {
     if (!mask || !canvas.value) return;
     const p = point(e),
@@ -226,6 +239,7 @@ export function usePortraitCutout() {
     dirty.value = true;
     scheduleRender();
   }
+  /** 开始一次有效笔刷操作并捕获指针，原图对比模式不允许绘制。 */
   function start(e: PointerEvent) {
     if (
       !loaded.value ||
@@ -240,6 +254,7 @@ export function usePortraitCutout() {
     canvas.value!.setPointerCapture(e.pointerId);
     move(e);
   }
+  /** 结束笔刷操作并只记录一次历史快照。 */
   function stop() {
     if (!drawing.value) return;
     drawing.value = false;
@@ -247,6 +262,7 @@ export function usePortraitCutout() {
     save();
     render();
   }
+  /** 恢复全不透明蒙版，作为可撤销操作保留在历史中。 */
   function reset() {
     if (!mask || busy.value) return;
     if (!confirm('恢复原图并清除当前抠图效果？此操作可撤销。')) return;
@@ -258,6 +274,7 @@ export function usePortraitCutout() {
     view.value = 'result';
     render();
   }
+  /** 把蒙版放大应用到原始分辨率图片，按需填充背景后导出 PNG。 */
   async function download(withBackground = false) {
     if (!original || !mask || busy.value || drawing.value) return;
     busy.value = true;
@@ -301,10 +318,12 @@ export function usePortraitCutout() {
   watch(feather, () => {
     if (loaded.value) dirty.value = true;
   });
+  /** 处理站内离开确认，阻止处理中退出并提示尚未下载的结果。 */
   const canLeave = () =>
     !busy.value && (!dirty.value || confirm('抠图结果尚未下载，确定离开？'));
   onBeforeRouteLeave(canLeave);
   onBeforeRouteUpdate(canLeave);
+  /** 存在未下载结果或正在处理时触发浏览器关闭确认。 */
   function beforeUnload(e: BeforeUnloadEvent) {
     if (dirty.value || busy.value) {
       e.preventDefault();

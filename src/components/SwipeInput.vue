@@ -12,6 +12,10 @@
   </el-input-number>
 </template>
 <script setup lang="ts">
+/**
+ * @file 支持标签拖动调整数值的输入组件，统一处理输入及拖动结果。
+ */
+
 import {
   usePointerSwipe,
   useVModel,

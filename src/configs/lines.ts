@@ -1,3 +1,6 @@
+/**
+ * @file 线段及路径样式预设，包含编辑器插入所需的几何信息。
+ */
 import { LinePoint } from '@/types/elements';
 import { XY } from 'fabric';
 

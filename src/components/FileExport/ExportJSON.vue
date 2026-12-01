@@ -13,6 +13,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器JSON 文档导出参数面板，通过导出 hook 执行下载或转换。
+ */
+
 import useCanvasExport from '@/hooks/useCanvasExport';
 
 const emit = defineEmits<{ (event: 'close'): void }>();

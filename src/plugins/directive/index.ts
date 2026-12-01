@@ -1,3 +1,6 @@
+/**
+ * @file 统一安装点击外部、右键菜单和图片拖放指令。
+ */
 import { App } from 'vue';
 import Contextmenu from './contextmenu';
 import ClickOutside from './clickOutside';

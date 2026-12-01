@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 通用作品编辑页面：组合资源、图层、属性和历史面板，编辑状态由 useDesignEditor 管理。
+ */
+
 import { onMounted, ref } from 'vue';
 import { onBeforeRouteLeave, useRoute } from 'vue-router';
 import { useDesignEditor } from './useDesignEditor';
@@ -80,12 +84,14 @@ onMounted(() => {
 onBeforeRouteLeave(
   () => !dirty.value || window.confirm('还有未保存的修改，确定离开？'),
 );
+/** 将文件交给统一图片导入流程，并重置文件输入值。 */
 function imageSelected(e: Event) {
   const input = e.target as HTMLInputElement;
   const file = input.files?.[0];
   if (file) void addImage(file);
   input.value = '';
 }
+/** 画布就绪且空闲时接收单张拖入图片。 */
 function dropped(e: DragEvent) {
   if (busy.value || !ready.value) return;
   const files = e.dataTransfer?.files;
@@ -96,6 +102,7 @@ function dropped(e: DragEvent) {
   void addImage(files[0]);
 }
 let drag: { x: number; y: number; left: number; top: number } | undefined;
+/** 手型模式下捕获主键指针并记录滚动起点。 */
 function panStart(e: PointerEvent) {
   if (tool.value !== 'hand' || !stage.value || busy.value || e.button !== 0)
     return;
@@ -108,6 +115,7 @@ function panStart(e: PointerEvent) {
   stage.value.setPointerCapture(e.pointerId);
   e.preventDefault();
 }
+/** 用指针位移更新工作区滚动位置，不移动作品对象。 */
 function panMove(e: PointerEvent) {
   if (!drag || !stage.value) return;
   stage.value.scrollLeft = drag.left - (e.clientX - drag.x);

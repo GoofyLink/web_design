@@ -1,6 +1,10 @@
+/**
+ * @file 加载模板分类及专题，处理登录后收藏、使用模板和并发请求的旧响应隔离。
+ */
 import { onMounted, ref, shallowRef, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { studioRequest, useStudioSession } from './useStudioSession';
+/** 前台模板摘要，不包含后台草稿和可编辑文档。 */
 export interface PublicTemplate {
   id: string;
   title: string;
@@ -10,10 +14,12 @@ export interface PublicTemplate {
   height?: number;
   cover: string;
 }
+/** 服务端公开模板分类的标识与名称。 */
 export interface CatalogCategory {
   id: string;
   name: string;
 }
+/** 运营专题摘要及可展示的模板列表。 */
 export interface CatalogTopic {
   id: string;
   title: string;
@@ -42,6 +48,7 @@ export function useTemplateCatalog(props: { category: string; query: string }) {
     pending: (() => Promise<void>) | undefined;
   const keys = new Map<string, string>();
   let topicGeneration = 0;
+  /** 补齐专题模板卡片，仅把最新一轮详情请求写回列表。 */
   async function hydrateTopics(values: CatalogTopic[]) {
     const current = ++topicGeneration;
     topics.value = values;
@@ -62,6 +69,7 @@ export function useTemplateCatalog(props: { category: string; query: string }) {
   const topicsPage = shallowRef(1),
     topicsTotal = shallowRef(0),
     topicsSlot = shallowRef('');
+  /** 按展示位置分页加载专题，并异步补齐各专题模板摘要。 */
   async function browseTopics(reset = false) {
     if (reset) topicsPage.value = 1;
     error.value = '';
@@ -83,6 +91,7 @@ export function useTemplateCatalog(props: { category: string; query: string }) {
       error.value = (e as Error).message;
     }
   }
+  /** 按筛选条件或当前专题查询模板，通过请求序号防止旧响应覆盖新列表。 */
   async function load() {
     const current = ++generation;
     busy.value = true;
@@ -123,6 +132,7 @@ export function useTemplateCatalog(props: { category: string; query: string }) {
       if (current === generation) busy.value = false;
     }
   }
+  /** 读取所选模板的公开详情并打开预览状态。 */
   async function preview(item: PublicTemplate) {
     if (acting.value) return;
     error.value = '';
@@ -138,6 +148,7 @@ export function useTemplateCatalog(props: { category: string; query: string }) {
       acting.value = false;
     }
   }
+  /** 在执行收藏或创建前恢复会话；未登录时暂存操作，等待登录成功继续。 */
   async function authorized(action: () => Promise<void>) {
     if (acting.value) return;
     acting.value = true;
@@ -156,10 +167,12 @@ export function useTemplateCatalog(props: { category: string; query: string }) {
       acting.value = false;
     }
   }
+  /** 使用当前详情模板创建可编辑的个人作品。 */
   async function useTemplate() {
     const item = detail.value;
     if (item) await editTemplate(item);
   }
+  /** 以稳定幂等键提交模板使用请求，成功后进入新作品编辑页。 */
   async function editTemplate(item: PublicTemplate) {
     if (acting.value) return;
     notice.value = '';
@@ -188,6 +201,7 @@ export function useTemplateCatalog(props: { category: string; query: string }) {
       }
     });
   }
+  /** 在登录后添加或移除模板收藏，由服务端检查模板可见性。 */
   async function favorite(add: boolean) {
     const item = detail.value;
     if (!item || acting.value) return;
@@ -206,16 +220,19 @@ export function useTemplateCatalog(props: { category: string; query: string }) {
       }
     });
   }
+  /** 关闭登录弹层并恢复之前暂存的操作。 */
   async function loggedIn() {
     login.value = false;
     const action = pending;
     pending = undefined;
     if (action) await authorized(action);
   }
+  /** 关闭登录弹层并清除待执行动作，避免下次登录误触旧操作。 */
   function cancelLogin() {
     login.value = false;
     pending = undefined;
   }
+  /** 切换专题并重置模板页码，再加载对应内容。 */
   function chooseTopic(value?: CatalogTopic) {
     topic.value = value;
     page.value = 1;

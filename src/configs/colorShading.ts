@@ -1,3 +1,6 @@
+/**
+ * @file 渐变底纹调色板和默认配色数据。
+ */
 export const ShadingColorLibs = [
   {
     title: 'Waves - 1',

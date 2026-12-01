@@ -1,3 +1,6 @@
+/**
+ * @file 旧编辑器工作区和辅助对象标识，序列化及导出时据此区分业务图层。
+ */
 export const WorkSpaceDrawType = 'WorkSpaceDrawType';
 export const WorkSpaceClipType = 'WorkSpaceClipType';
 export const WorkSpaceSafeType = 'WorkSpaceSafeType';

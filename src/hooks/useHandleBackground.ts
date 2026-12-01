@@ -1,3 +1,6 @@
+/**
+ * @file 管理工作区背景图的加载、填充方式和位置参数。
+ */
 import { useTemplatesStore } from '@/store';
 import { CanvasElement } from '@/types/canvas';
 import useCanvas from '@/views/Canvas/useCanvas';
@@ -6,6 +9,7 @@ import { Image } from 'fabric';
 import { storeToRefs } from 'pinia';
 import { WorkSpaceDrawType } from '@/configs/canvas';
 
+/** 返回工作区背景图的加载与填充参数操作。 */
 export default () => {
   const setWorkSpaceImage = () => {
     const templatesStore = useTemplatesStore();

@@ -1,3 +1,6 @@
+/**
+ * @file 旧服务的文件上传和服务端转换请求，与 Studio 素材 API 分开维护。
+ */
 import request from '@/utils/request';
 import { AxiosPromise } from 'axios';
 import { UploadResult, ExportData, ExportResult } from './types';

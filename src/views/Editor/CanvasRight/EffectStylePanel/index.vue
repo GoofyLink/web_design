@@ -166,6 +166,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器对象效果选择及参数面板。
+ */
+
 import {
   Image,
   Rect,

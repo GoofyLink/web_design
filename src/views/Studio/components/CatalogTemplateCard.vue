@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 展示服务端模板摘要，处理封面失败和动效偏好，并向父级发出选择事件。
+ */
+
 import { shallowRef, watch } from 'vue';
 import type { PublicTemplate } from '../useTemplateCatalog';
 import StudioIcon from './StudioIcon.vue';

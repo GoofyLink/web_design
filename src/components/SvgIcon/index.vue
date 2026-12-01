@@ -10,6 +10,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 统一渲染本地符号图标与外部 SVG 图标地址。
+ */
+
 import { computed } from 'vue';
 import { isExternal } from '@/utils/common';
 

@@ -1,3 +1,6 @@
+/**
+ * @file 管理旧编辑器选择对象、工具面板和界面状态，与 Studio 会话相互独立。
+ */
 import { Object as FabricObject } from 'fabric';
 import { customAlphabet } from 'nanoid';
 import { defineStore } from 'pinia';

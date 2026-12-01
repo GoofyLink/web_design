@@ -1,3 +1,6 @@
+/**
+ * @file AI 画布浏览器回归，使用内存 API 数据验证创建、编辑、保存重开及窄屏展示。
+ */
 // Browser integration with isolated in-memory API fixtures. No company data is touched.
 const {
   chromium,

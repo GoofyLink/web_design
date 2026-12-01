@@ -1,3 +1,6 @@
+/**
+ * @file 旧首页场景、工具及素材入口配置。
+ */
 export const HomeScenes = [
   {
     id: 0,

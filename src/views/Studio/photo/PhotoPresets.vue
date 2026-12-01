@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 展示滤镜或排版预设，按后台配置隐藏选项，并保留基础原图入口。
+ */
+
 import { computed, ref } from 'vue';
 import { NButton, NSelect, NSlider } from 'naive-ui';
 import { filters, layouts, type PhotoSettings } from './photoModel';

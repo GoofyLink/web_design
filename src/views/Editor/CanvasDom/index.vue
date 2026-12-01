@@ -1,3 +1,4 @@
+<!-- 旧编辑器画布 DOM 容器与关联交互层。 -->
 <template>
   <div>
     <div class="dom-barcode">

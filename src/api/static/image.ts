@@ -1,3 +1,6 @@
+/**
+ * @file 旧素材服务图片与插画的分页和分类请求。
+ */
 import request from '@/utils/request';
 import {
   QueryPgaes,
@@ -7,6 +10,7 @@ import {
 } from './types';
 import { AxiosPromise } from 'axios';
 
+/** 按分页及筛选参数查询旧图片素材服务。 */
 export function getImagePages(
   params?: QueryPgaes,
 ): AxiosPromise<ImagePageResult> {
@@ -17,6 +21,7 @@ export function getImagePages(
   });
 }
 
+/** 查询旧图片素材服务的分类列表。 */
 export function getImageCategory(
   params?: QueryCategory,
 ): AxiosPromise<ImageCategoryResult> {
@@ -27,6 +32,7 @@ export function getImageCategory(
   });
 }
 
+/** 按分页及筛选参数查询旧插画素材服务。 */
 export function getIllustrationPages(
   params?: QueryPgaes,
 ): AxiosPromise<ImagePageResult> {
@@ -37,6 +43,7 @@ export function getIllustrationPages(
   });
 }
 
+/** 查询旧插画素材服务的分类列表。 */
 export function getIllustrationCategory(
   params?: QueryCategory,
 ): AxiosPromise<ImageCategoryResult> {

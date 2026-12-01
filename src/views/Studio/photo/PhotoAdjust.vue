@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 单图调整面板：编辑尺寸、旋转、背景和色彩参数，通过事件预览或应用。
+ */
+
 import { computed, onMounted, ref } from 'vue';
 import {
   NButton,
@@ -67,9 +71,11 @@ const colors = [
   { key: 'temperature', label: '色温' },
   { key: 'tint', label: '色调' },
 ] as const;
+/** 创建新的设置对象并通知父级预览，不直接修改传入 props。 */
 function patch(values: Partial<PhotoSettings>) {
   emit('change', { ...props.settings, ...values });
 }
+/** 按像素更新宽或高，比例锁启用时同步计算另一边。 */
 function size(key: 'width' | 'height', value: number | null) {
   if (!value) return;
   const next = { ...props.settings, [key]: Math.round(value) };
@@ -81,13 +87,16 @@ function size(key: 'width' | 'height', value: number | null) {
   }
   emit('change', next);
 }
+/** 在当前角度上累加旋转并规范到 -180 至 180 度区间。 */
 function rotate(delta: number) {
   rotateTo(((props.settings.angle + delta + 540) % 360) - 180);
 }
+/** 按旋转前后包围盒比例调整输出尺寸，保持用户已有的缩放程度。 */
 function rotateTo(angle: number) {
   const s = props.settings;
   const w = props.originalSize.width * s.crop.w,
     h = props.originalSize.height * s.crop.h;
+  /** 计算裁剪后原图在指定角度下的轴对齐包围盒尺寸。 */
   const bounds = (a: number) => {
     const r = (a * Math.PI) / 180;
     return {

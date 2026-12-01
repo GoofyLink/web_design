@@ -17,6 +17,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 显示线段端点形状及方向的 SVG 标记。
+ */
+
 import { computed, PropType } from 'vue';
 
 const props = defineProps({

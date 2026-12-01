@@ -1,5 +1,9 @@
+/**
+ * @file 读取图片尺寸和文件内容，转换 URL、Blob 与像素/毫米单位。
+ */
 import { DefaultDPI, DefaultRatio } from '@/configs/size';
 
+/** 图片宽高信息，单位为像素。 */
 interface ImageSize {
   width: number;
   height: number;
@@ -50,8 +54,8 @@ export const getImageDataURL = (file: File): Promise<string> => {
 };
 
 /**
- * 读取图片文件的dataURL
- * @param file 图片文件
+ * 按文本读取文件内容，适用于 SVG、JSON 等文本文件。
+ * @param file 待读取的文件
  */
 export const getImageText = (file: File): Promise<string> => {
   return new Promise((resolve) => {
@@ -64,6 +68,7 @@ export const getImageText = (file: File): Promise<string> => {
   });
 };
 
+/** 识别可解析的绝对 HTTP(S) 地址，不包含 Blob URL 和相对路径。 */
 const isUrl = (src: string) => {
   try {
     const newUrl = new URL(src);
@@ -73,6 +78,7 @@ const isUrl = (src: string) => {
   }
 };
 
+/** 通过 XHR 读取图片 Blob 再转换为 Data URL，跨域请求受浏览器 CORS 限制。 */
 const toDataUrl = (url: string): Promise<string | ArrayBuffer | null> => {
   return new Promise(function (resolve) {
     var xhr = new XMLHttpRequest();
@@ -89,6 +95,7 @@ const toDataUrl = (url: string): Promise<string | ArrayBuffer | null> => {
   });
 };
 
+/** 将图片 Data URL 或 HTTP(S) 图片转为 Blob，空输入没有返回结果。 */
 export const src2blob = async (src: string) => {
   let dataURL = src;
   if (isUrl(src)) {
@@ -107,11 +114,13 @@ export const src2blob = async (src: string) => {
 };
 
 // px2mm
+/** 按固定 300 DPI 将像素转换为毫米，不读取图片内嵌 DPI。 */
 export const px2mm = (value: number) => {
   return (value / 300) * DefaultRatio;
 };
 
 // mm2px
+/** 按固定 300 DPI 将毫米转换为像素，与 px2mm 使用同一换算基准。 */
 export const mm2px = (value: number) => {
   return (value * 300) / DefaultRatio;
 };

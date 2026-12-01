@@ -1,3 +1,6 @@
+/**
+ * @file 颜色、图片 Base64、数字补位及设备检测工具。
+ */
 import { padStart } from 'lodash-es';
 /**
  * 1. 随机颜色

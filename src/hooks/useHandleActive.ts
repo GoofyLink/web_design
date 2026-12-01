@@ -1,3 +1,6 @@
+/**
+ * @file 连接旧编辑器属性输入与当前活动对象，处理控件值和 Fabric 属性转换。
+ */
 import { isDefined } from '@vueuse/core';
 import { ObjectRef, Textbox, Object as FabricObject, Rect } from 'fabric';
 import { clampAngle, toFixed } from '@/utils/common';
@@ -11,6 +14,7 @@ import type { WritableComputedRef } from 'vue';
 import NP from 'number-precision';
 import useCanvas from '@/views/Canvas/useCanvas';
 
+/** 返回选中对象属性的读取和更新入口，让表单值与画布对象保持一致。 */
 export default () => {
   const mainStore = useMainStore();
   const { unitMode } = storeToRefs(mainStore);

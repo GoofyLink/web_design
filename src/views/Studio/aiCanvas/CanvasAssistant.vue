@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file AI 画布描述面板：读取服务能力与推荐描述，向父页面提交排版意图。
+ */
+
 import { computed, onMounted, ref } from 'vue';
 import { useEditorSettings, type EditorSuggestion } from '../useEditorSettings';
 import { NButton, NInput, NSelect, NTag, NAlert, NIcon } from 'naive-ui';
@@ -20,6 +24,7 @@ const prompt = ref(''),
 const providers = ref<string[]>([]),
   configError = ref(''),
   loading = ref(false);
+/** 读取已配置的图片服务名称；配置请求失败不阻止本地排版。 */
 async function load() {
   loading.value = true;
   configError.value = '';
@@ -59,6 +64,7 @@ const defaultSuggestions: EditorSuggestion[] = [
 const suggestions = computed(
   () => editorSettings.value?.suggestions ?? defaultSuggestions,
 );
+/** 将后台推荐描述和布局填入表单，等待用户提交。 */
 function choose(s: EditorSuggestion) {
   prompt.value = s.prompt;
   layout.value = s.layout;

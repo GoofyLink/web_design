@@ -6,6 +6,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器路由容器，选择桌面或移动端布局。
+ */
+
 import Computer from '@/views/Editor/computer.vue';
 import Mobile from '@/views/Editor/mobile.vue';
 import useI18n from '@/hooks/useI18n';

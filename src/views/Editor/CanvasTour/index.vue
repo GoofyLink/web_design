@@ -49,6 +49,10 @@
 </template>
 
 <script setup>
+/**
+ * @file 旧编辑器界面引导步骤与提示。
+ */
+
 import { ref } from 'vue';
 import { localStorage } from '@/utils/storage';
 

@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 图片工具入口，根据路由选择创建、编辑、裁剪、抠图或批量工具。
+ */
+
 import { computed, onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import CreateDesign from './components/CreateDesign.vue';

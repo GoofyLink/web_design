@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 浏览器本地批量图片处理界面，管理队列、取消、逐项结果和 ZIP 下载。
+ */
+
 import { computed, onBeforeUnmount, reactive, ref } from 'vue';
 import {
   NButton,
@@ -27,6 +31,7 @@ const options = reactive<BatchOptions>({
   background: '#ffffff',
   transparent: true,
 });
+/** 单张图片处理结果，保留原尺寸、输出尺寸或失败原因供队列展示。 */
 interface Result {
   name: string;
   blob?: Blob;
@@ -60,11 +65,13 @@ const successes = computed(() => results.value.filter((r) => r.blob));
 const locked = computed(() => busy.value || packing.value);
 let worker: Worker | undefined,
   rejectPending: ((error: Error) => void) | undefined;
+/** 将字节大小转成界面可读的 KB 或 MB。 */
 function size(n: number) {
   return n < 1024 * 1024
     ? `${(n / 1024).toFixed(1)} KB`
     : `${(n / 1024 / 1024).toFixed(2)} MB`;
 }
+/** 接收文件集合并限制数量和总字节数，选择新文件后清空旧结果。 */
 function choose(event: Event) {
   const input = event.target as HTMLInputElement,
     selected = Array.from(input.files || []);
@@ -82,6 +89,7 @@ function choose(event: Event) {
   error.value = '';
   progress.value = '';
 }
+/** 终止当前 Worker 并拒绝等待中的 Promise，使队列能退出等待。 */
 function cancel() {
   worker?.terminate();
   worker = undefined;
@@ -89,6 +97,7 @@ function cancel() {
   rejectPending = undefined;
 }
 onBeforeUnmount(cancel);
+/** 为单张图片创建 Worker，完成或失败后统一终止并清理待取消回调。 */
 function convert(
   file: File,
   snapshot: BatchOptions,
@@ -110,6 +119,7 @@ function convert(
     rejectPending = undefined;
   });
 }
+/** 使用同一参数快照串行处理图片，控制结果总大小，失败或取消后保留已有成功项。 */
 async function process() {
   busy.value = true;
   results.value = [];
@@ -148,6 +158,7 @@ async function process() {
     busy.value = false;
   }
 }
+/** 仅把成功结果加入 ZIP，并复用 Blob 下载入口。 */
 async function downloadAll() {
   packing.value = true;
   error.value = '';

@@ -1,3 +1,6 @@
+/**
+ * @file 二维码与条码的样式选项和预览资源映射。
+ */
 export const QRCodeStyleLibs = [
   { name: 'A1', index: 0 },
   { name: 'A2', index: 1 },

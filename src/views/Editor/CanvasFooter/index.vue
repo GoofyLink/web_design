@@ -18,6 +18,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器底栏，提供缩放和文件导出等操作入口。
+ */
+
 import { ref, watch } from 'vue';
 import useCanvas from '@/views/Canvas/useCanvas';
 import useHandleElement from '@/hooks/useHandleElement';

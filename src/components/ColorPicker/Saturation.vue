@@ -20,6 +20,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 饱和度与明度二维选择区域。
+ */
+
 import { computed, onUnmounted, PropType, ref } from 'vue';
 import tinycolor, { ColorFormats } from 'tinycolor2';
 import { throttle, clamp } from 'lodash-es';

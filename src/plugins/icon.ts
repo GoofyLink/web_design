@@ -1,3 +1,6 @@
+/**
+ * @file 集中注册编辑器使用的图标组件。
+ */
 // https://iconpark.bytedance.com/official
 
 import { App } from 'vue';

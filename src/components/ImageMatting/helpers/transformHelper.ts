@@ -1,3 +1,6 @@
+/**
+ * @file 应用旧版抠图画板缩放和平移参数。
+ */
 import {
   ZOOM_OUT_COEFFICIENT,
   ZOOM_IN_COEFFICIENT,

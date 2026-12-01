@@ -1,3 +1,6 @@
+/**
+ * @file Studio 对参考设计布局的细节覆盖，顺序位于基础主题之后。
+ */
 /* Reference direction: narrow rail, image-first gallery and quiet workspace controls. */
 #app > .n-config-provider {
   height: 100%;

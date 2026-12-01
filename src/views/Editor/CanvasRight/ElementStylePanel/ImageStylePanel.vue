@@ -110,6 +110,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器图片对象专用属性面板。
+ */
+
 import { ref, computed } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useMainStore, useTemplatesStore } from '@/store';

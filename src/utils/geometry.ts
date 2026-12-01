@@ -1,3 +1,6 @@
+/**
+ * @file 角度顺序及扇形包围盒计算，供弧形文字等几何对象使用。
+ */
 import { Point } from 'fabric';
 
 export function AngularDiffSigned(theta1: number, theta2: number) {

@@ -1,3 +1,6 @@
+/**
+ * @file 为旧版抠图画板安装绘制和视口变换监听。
+ */
 import { transformedDrawImage } from '../helpers/domHelper';
 import { initDrawingListeners } from '../helpers/initDrawingListeners';
 import {

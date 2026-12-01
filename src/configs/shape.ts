@@ -1,3 +1,6 @@
+/**
+ * @file 基础图形的 SVG 路径和尺寸计算公式。
+ */
 import { ShapePathFormulasKeys, PathListItem } from '@/types/elements';
 
 export const SHAPE_PATH_FORMULAS = {

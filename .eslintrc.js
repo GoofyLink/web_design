@@ -1,3 +1,6 @@
+/**
+ * @file 项目 ESLint 规则入口，配合 TypeScript、Vue 与 Prettier 检查源码。
+ */
 module.exports = {
   root: true,
   env: {

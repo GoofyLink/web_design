@@ -50,6 +50,10 @@
   </div>
 </template>
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器右侧属性面板，根据选区类型选择编辑控件。
+ */
+
 import { computed, watch } from 'vue';
 import { RightStates, ElementNames } from '@/types/elements';
 import { storeToRefs } from 'pinia';

@@ -1,12 +1,17 @@
+/**
+ * @file 识别剪贴板模板或元素结构，必要时按普通文字插入旧编辑器。
+ */
 import { pasteCustomClipboardString } from '@/utils/clipboard';
 import useHandleCreate from '@/hooks/useHandleCreate';
 import useAddTemplateElement from '@/hooks/useAddTemplateElement';
 
+/** 限制本次粘贴只处理页面或元素，避免目标区域接收错误结构。 */
 interface PasteTextClipboardDataOptions {
   onlySlide?: boolean;
   onlyElements?: boolean;
 }
 
+/** 返回统一粘贴入口，区分旧版模板、元素结构及普通文字。 */
 export default () => {
   const { createTextElement } = useHandleCreate();
   const { addElementsFromData, addTemplatesFromData } = useAddTemplateElement();

@@ -54,6 +54,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 移动端多页面缩略图列表。
+ */
+
 import useLoadTemplates from '@/hooks/useLoadTemplates';
 import useHandleTemplate from '@/hooks/useHandleTemplate';
 import ThumbnailTemplate from './components/Template.vue';

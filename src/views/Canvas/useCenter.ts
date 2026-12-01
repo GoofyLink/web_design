@@ -1,3 +1,6 @@
+/**
+ * @file 根据对象或工作区边界计算居中位置，不改变文档画布尺寸。
+ */
 import useCanvas from './useCanvas';
 import { WorkSpaceDrawType, WorkSpaceThumbType } from '@/configs/canvas';
 import { CanvasElement } from '@/types/canvas';

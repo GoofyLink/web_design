@@ -34,6 +34,10 @@
   </div>
 </template>
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器帮助提示弹层。
+ */
+
 import { ref } from 'vue';
 const hasHelp = ref(false);
 const hasHotkey = ref(false);

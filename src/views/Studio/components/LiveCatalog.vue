@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 真实模板及专题目录视图，组合筛选、预览和登录后使用流程。
+ */
+
 import { useTemplateCatalog } from '../useTemplateCatalog';
 import CatalogTemplateCard from './CatalogTemplateCard.vue';
 import StudioDialog from './StudioDialog.vue';
@@ -32,6 +36,7 @@ const {
   loggedIn,
   chooseTopic,
 } = useTemplateCatalog(props);
+/** 筛选可展示的站内模板封面地址，避免把任意外部地址直接绑定到封面。 */
 const safeCover = (url: string) => (url?.startsWith('/api/v1/') ? url : '');
 </script>
 <template>

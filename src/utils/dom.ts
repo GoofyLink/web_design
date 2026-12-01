@@ -1,3 +1,6 @@
+/**
+ * @file 封装可释放的 DOM 事件监听句柄，便于组件退出时统一解绑。
+ */
 import { IDisposable } from '@/utils/lifecycle';
 
 class DomListener implements IDisposable {

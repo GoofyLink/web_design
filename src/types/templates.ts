@@ -1,3 +1,6 @@
+/**
+ * @file 模板瀑布流布局和分页展示的数据结构。
+ */
 import type { CSSProperties } from 'vue';
 
 export interface IVirtualWaterFallProps {

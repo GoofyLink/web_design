@@ -1,3 +1,6 @@
+/**
+ * @file 集中创建旧编辑器文字、图形、图片、条码等对象并加入当前画布。
+ */
 import { storeToRefs } from 'pinia';
 import { unref } from 'vue';
 import { useFabricStore, useTemplatesStore } from '@/store';
@@ -34,6 +37,7 @@ import useCenter from '@/views/Canvas/useCenter';
 import useCanvas from '@/views/Canvas/useCanvas';
 import useCanvasZindex from './useCanvasZindex';
 
+/** 返回文字、图形及媒体对象创建操作，统一插入当前旧编辑器画布。 */
 export default () => {
   const mainStore = useMainStore();
   const templatesStore = useTemplatesStore();

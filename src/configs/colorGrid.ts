@@ -1,3 +1,6 @@
+/**
+ * @file 网格背景颜色与自定义配色预设。
+ */
 export const GridColorLibs = [
   {
     title: 'OrRd',

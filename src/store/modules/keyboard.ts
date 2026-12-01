@@ -1,3 +1,6 @@
+/**
+ * @file 记录修饰键与空格键状态，供快捷键和画布拖动共同判断。
+ */
 import { CanvasElement, TextboxElement } from '@/types/canvas';
 import { ElementNames } from '@/types/elements';
 import useCommon from '@/views/Canvas/useCommon';

@@ -34,6 +34,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器桌面布局，组合顶部工具、素材区、画布和属性面板。
+ */
+
 import CanvasLeft from './CanvasLeft/index.vue';
 import CanvasHeader from './CanvasHeader/index.vue';
 import CanvasCenter from './CanvasCenter/index.vue';

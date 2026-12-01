@@ -41,6 +41,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 背景渐变填充参数面板。
+ */
+
 import { PropType } from 'vue';
 import { ColorStop } from '@/types/elements';
 

@@ -99,6 +99,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器位图导出参数面板，通过导出 hook 执行下载或转换。
+ */
+
 import { ref } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useTemplatesStore } from '@/store';

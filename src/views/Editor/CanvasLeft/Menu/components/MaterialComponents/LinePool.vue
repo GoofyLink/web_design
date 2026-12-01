@@ -53,6 +53,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器线段预设素材，选择后创建对应画布对象。
+ */
+
 import { PathLineLibs, LinePoolItem } from '@/configs/lines';
 
 const emit = defineEmits<{

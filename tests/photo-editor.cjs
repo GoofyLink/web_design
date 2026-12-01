@@ -1,3 +1,6 @@
+/**
+ * @file 单图编辑浏览器集成回归，依赖脚本指定的隔离 API 服务，不应连接公司业务库。
+ */
 // Run against the isolated API proxy, never the production database.
 const {
   chromium,

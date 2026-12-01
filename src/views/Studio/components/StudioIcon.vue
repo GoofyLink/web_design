@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 内置 SVG 路径图标集合，统一站点图标尺寸和描边风格。
+ */
+
 withDefaults(defineProps<{ name: string; size?: number }>(), { size: 22 });
 const paths: Record<string, string> = {
   undo: 'M8 4 3 9l5 5 M3 9h10a7 7 0 0 1 7 7v3',

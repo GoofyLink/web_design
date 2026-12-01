@@ -1,3 +1,6 @@
+/**
+ * @file 单图编辑的侧栏、画布、工具和响应式布局样式。
+ */
 .photo-editor {
   height: 100dvh;
   display: flex;

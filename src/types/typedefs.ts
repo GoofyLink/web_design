@@ -1,3 +1,6 @@
+/**
+ * @file 编辑器对象、填充、坐标和变换使用的基础类型别名。
+ */
 import { BaseFabricObject } from './EventTypeDefs';
 import type { Gradient, Pattern, Point, ImageFormat } from 'fabric';
 

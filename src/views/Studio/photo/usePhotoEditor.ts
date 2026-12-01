@@ -1,3 +1,6 @@
+/**
+ * @file 单图编辑状态与生命周期，分别管理原图、预览渲染、文字图层、历史和保存导出。
+ */
 import { computed, onBeforeUnmount, ref, shallowRef } from 'vue';
 import {
   Canvas,
@@ -78,15 +81,19 @@ export function usePhotoEditor(id: string) {
       p.reject(new Error('图片处理失败，请刷新后重试'));
     requests.clear();
   };
+  /** 复制可 JSON 序列化的设置，避免历史和 Worker 参数引用到后续修改。 */
   const copy = <T>(v: T): T => JSON.parse(JSON.stringify(v));
+  /** 筛选独立文字图层，区别于不可选中的照片底图。 */
   const textObjects = () =>
     canvas?.getObjects().filter((o) => o instanceof Textbox) || [];
+  /** 把编辑设置与文字图层序列化，作为历史去重及未保存检测的基准。 */
   function snapshot() {
     return JSON.stringify({
       settings: settings.value,
       texts: textObjects().map((o) => o.toObject()),
     });
   }
+  /** 记录新的设置和文字快照，限制历史数量与体积；还原时跳过重复记录。 */
   function changed() {
     if (suppress || !ready.value) return;
     const value = snapshot();
@@ -104,10 +111,12 @@ export function usePhotoEditor(id: string) {
     index.value = history.length - 1;
     count.value = history.length;
   }
+  /** 将选中的文本框映射为文字面板数据，未选中文字时清空面板选区。 */
   function sync() {
     const o = canvas.getActiveObject();
     selected.value = o instanceof Textbox ? o.toObject() : null;
   }
+  /** 把原图位图和设置发送给 Worker，按请求 ID 等待结果；退出后关闭新建位图。 */
   async function raster(s: PhotoSettings, limit: number) {
     const bitmap = await createImageBitmap(source);
     if (disposed) {
@@ -120,6 +129,7 @@ export function usePhotoEditor(id: string) {
       worker.postMessage({ id, bitmap, settings: copy(s), limit }, [bitmap]);
     });
   }
+  /** 按容器大小调整显示缩放，作品宽高仍使用设置中的像素尺寸。 */
   function fit(multiplier = 1) {
     if (!canvas || !host) return;
     const s = settings.value,
@@ -140,6 +150,7 @@ export function usePhotoEditor(id: string) {
     canvas.requestRenderAll();
   }
   // 连续拖动滑块可能产生乱序响应，generation 只允许最新预览写回画布。
+  /** 异步渲染低分辨率预览；旧请求或已关闭页面的结果立即释放，避免覆盖新设置。 */
   async function render() {
     const current = ++generation;
     rendering.value = true;
@@ -187,6 +198,7 @@ export function usePhotoEditor(id: string) {
       if (current === generation) rendering.value = false;
     }
   }
+  /** 更新待预览参数并防抖渲染，暂不提交历史记录。 */
   function preview(value: PhotoSettings) {
     if (!ready.value || busy.value) return;
     try {
@@ -201,6 +213,7 @@ export function usePhotoEditor(id: string) {
       error.value = (e as Error).message;
     }
   }
+  /** 按画布宽高变化同步缩放文字位置与比例。 */
   function resizeTexts(width: number, height: number) {
     const x = width / settings.value.width,
       y = height / settings.value.height;
@@ -216,9 +229,11 @@ export function usePhotoEditor(id: string) {
     }
     sync();
   }
+  /** 将当前预览参数提交为可撤销的一次修改。 */
   function apply() {
     changed();
   }
+  /** 退回当前历史项中的设置并重新渲染，取消尚未应用的调整。 */
   function cancel() {
     const previous = JSON.parse(history[index.value]);
     resizeTexts(previous.settings.width, previous.settings.height);
@@ -227,6 +242,7 @@ export function usePhotoEditor(id: string) {
     clearTimeout(timer);
     void render();
   }
+  /** 按历史游标还原设置与文字图层；还原期间阻止新的编辑和历史记录。 */
   async function restore(direction: number) {
     if (busy.value || !ready.value) return;
     const next = index.value + direction;
@@ -251,6 +267,7 @@ export function usePhotoEditor(id: string) {
       suppress = false;
     }
   }
+  /** 读取原图资源和已保存设置，创建画布及文字图层，并安装编辑监听。 */
   async function init(element: HTMLCanvasElement, container: HTMLElement) {
     busy.value = true;
     try {
@@ -317,6 +334,7 @@ export function usePhotoEditor(id: string) {
       busy.value = false;
     }
   }
+  /** 逐个生成低分辨率滤镜缩略图，每次使用后关闭位图以控制内存。 */
   async function makeThumbnails() {
     try {
       for (const f of filters) {
@@ -339,6 +357,7 @@ export function usePhotoEditor(id: string) {
       if (!disposed) error.value = '滤镜预览生成失败：' + (e as Error).message;
     }
   }
+  /** 按作品尺寸创建标题或正文文字对象，选中后允许继续编辑。 */
   function addText(style = 'title', text?: string, top?: number) {
     if (!ready.value || busy.value) return;
     const s = settings.value,
@@ -369,6 +388,7 @@ export function usePhotoEditor(id: string) {
     changed();
     canvas.requestRenderAll();
   }
+  /** 仅修改当前文本框，并同步坐标、属性面板与历史。 */
   function updateText(values: Record<string, any>) {
     const object = canvas?.getActiveObject();
     if (!(object instanceof Textbox) || busy.value) return;
@@ -378,6 +398,7 @@ export function usePhotoEditor(id: string) {
     sync();
     changed();
   }
+  /** 删除当前选中的文本框，不删除照片底图。 */
   function removeText() {
     const object = canvas?.getActiveObject();
     if (!(object instanceof Textbox) || busy.value) return;
@@ -386,6 +407,7 @@ export function usePhotoEditor(id: string) {
     sync();
     changed();
   }
+  /** 替换模板自带文字并更新背景布局，保留用户手动添加的其他文字。 */
   function template(layout: string) {
     if (busy.value || !ready.value) return;
     const preset = layouts.find((p) => p.id === layout)!;
@@ -412,6 +434,7 @@ export function usePhotoEditor(id: string) {
     changed();
     void render();
   }
+  /** 合成全尺寸照片和文字为 Blob；JPEG 使用白底，临时导出画布始终释放。 */
   async function composed(format = 'png', quality = 0.92) {
     const s = copy(settings.value),
       bitmap = await raster(s, 8192);
@@ -472,6 +495,7 @@ export function usePhotoEditor(id: string) {
           type: 'image/jpeg',
         }),
       );
+      /** 生成使用 assetId 的持久化图片节点，不把临时 Blob URL 写入作品。 */
       const node = (assetId: string, width: number, height: number) => ({
         type: 'Image',
         version: '6.7.1',
@@ -586,6 +610,7 @@ export function usePhotoEditor(id: string) {
       busy.value = false;
     }
   }
+  /** 未保存修改存在时提示离开，避免关闭窗口丢失调整。 */
   function unload(e: BeforeUnloadEvent) {
     if (dirty.value) {
       e.preventDefault();

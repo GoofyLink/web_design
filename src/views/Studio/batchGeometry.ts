@@ -1,3 +1,8 @@
+/**
+ * @file 计算批量图片的目标尺寸、裁剪和留边参数，并限制输出像素规模。
+ */
+
+/** 批量尺寸策略，区分边长限制、固定尺寸、比例缩放和原尺寸。 */
 export type SizeMode =
   | 'original'
   | 'longest'
@@ -7,7 +12,9 @@ export type SizeMode =
   | 'contain'
   | 'cover'
   | 'stretch';
+/** 批量编码格式标识，实际能力取决于浏览器或加载的编码器。 */
 export type OutputFormat = 'jpg' | 'png' | 'webp' | 'avif' | 'bmp' | 'tiff';
+/** 批量任务统一参数；尺寸为像素，质量与布局策略由 Worker 解释。 */
 export interface BatchOptions {
   mode: SizeMode;
   width: number;

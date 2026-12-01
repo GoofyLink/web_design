@@ -1,3 +1,6 @@
+/**
+ * @file 注册本地 SVG 图标组件，统一图标引用入口。
+ */
 /*
  * @Author: June
  * @Description:

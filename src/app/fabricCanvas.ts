@@ -1,3 +1,6 @@
+/**
+ * @file 旧编辑器 Fabric Canvas 扩展，连接画布实例与界面状态。
+ */
 import { useMainStore } from '@/store';
 import { check } from '@/utils/check';
 import { nonid } from '@/utils/common';

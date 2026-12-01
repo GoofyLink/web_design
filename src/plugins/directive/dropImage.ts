@@ -1,3 +1,6 @@
+/**
+ * @file 旧编辑器拖放图片和文件的导入入口，使用旧模板状态及上传接口。
+ */
 import { DirectiveBinding, ObjectDirective } from 'vue';
 import useCanvas from '@/views/Canvas/useCanvas';
 import { getImageDataURL, getImageText } from '@/utils/image';

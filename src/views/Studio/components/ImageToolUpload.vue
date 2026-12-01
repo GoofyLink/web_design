@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 单图工具上传入口，校验图片并在登录后创建作品、进入对应编辑页面。
+ */
+
 import { onBeforeUnmount, ref } from 'vue';
 import { onBeforeRouteLeave, onBeforeRouteUpdate, useRouter } from 'vue-router';
 import {
@@ -26,12 +30,14 @@ const dimensions = ref('');
 let content: DesignContent | undefined,
   key = crypto.randomUUID(),
   destination = '';
+/** 接收文件输入并复用统一校验入口。 */
 async function choose(event: Event) {
   const input = event.target as HTMLInputElement,
     selected = input.files?.[0];
   input.value = '';
   if (selected) await selectFile(selected);
 }
+/** 解码并校验选中图片，记录尺寸及预览状态，及时释放校验位图。 */
 async function selectFile(selected: File) {
   if (busy.value) return;
   busy.value = true;
@@ -52,6 +58,7 @@ async function selectFile(selected: File) {
     busy.value = false;
   }
 }
+/** 把拖入文件交给图片选择流程，沿用同一校验规则。 */
 function drop(event: DragEvent) {
   dragging.value = false;
   if (busy.value) return;
@@ -62,6 +69,7 @@ function drop(event: DragEvent) {
   }
   void selectFile(files[0]);
 }
+/** 完成登录检查和作品创建后进入对应图片工具页面。 */
 async function open() {
   if (!file.value || busy.value) return;
   busy.value = true;
@@ -93,10 +101,12 @@ async function open() {
     busy.value = false;
   }
 }
+/** 关闭登录弹层并继续之前的图片创建流程。 */
 function loggedIn() {
   login.value = false;
   void open();
 }
+/** 创建期间阻止离开；已有目标作品时允许成功后的路由跳转。 */
 const canLeave = () => !busy.value || !!destination;
 onBeforeRouteLeave(canLeave);
 onBeforeRouteUpdate(canLeave);

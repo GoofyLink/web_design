@@ -1,8 +1,12 @@
+/**
+ * @file 旧编辑器本地画板及历史快照数据库，清理失效的临时数据库记录。
+ */
 import Dexie from 'dexie';
 import { LocalStorageDiscardedKey } from '@/configs/canvas';
 import { databaseId } from '@/store';
 import { Snapshot } from '@/types/history';
 
+/** 本地画板图片记录，以字符串 ID 关联 Data URL 内容。 */
 export interface WritingBoardImg {
   id: string;
   dataURL: string;
@@ -18,6 +22,7 @@ const DatabaseNamePrefix = 'YFT';
 // 应用关闭时（关闭或刷新浏览器），会将其数据库ID记录在 localStorage 中，表示该ID指向的数据库已失效
 // 当应用初始化时，检查当前所有数据库，将被记录失效的数据库删除
 // 另外，距离初始化时间超过12小时的数据库也将被删除（这是为了防止出现因意外未被正确删除的库）
+/** 清理已标记失效或超过 12 小时的旧编辑器临时数据库，不操作服务端作品。 */
 export const deleteDiscardedDB = async () => {
   const now = new Date().getTime();
 
@@ -44,6 +49,7 @@ export const deleteDiscardedDB = async () => {
   localStorage.removeItem(LocalStorageDiscardedKey);
 };
 
+/** 为当前旧编辑器会话创建 IndexedDB，分别保存快照和画板图片。 */
 class DrawDB extends Dexie {
   public snapshots: Dexie.Table<Snapshot, number>;
   public writingBoardImgs: Dexie.Table<WritingBoardImg, number>;

@@ -499,6 +499,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 背景纯色或图片填充相关控件。
+ */
+
 import { ref, computed, watch, onMounted, onActivated } from 'vue';
 import { useMainStore, useTemplatesStore } from '@/store';
 import { storeToRefs } from 'pinia';

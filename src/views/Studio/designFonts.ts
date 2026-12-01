@@ -1,3 +1,6 @@
+/**
+ * @file 按字体资源申请访问票据并加载 FontFace，以资源 ID 缓存加载任务。
+ */
 import { studioRequest } from './useStudioSession';
 const fonts = new Map<string, Promise<string>>();
 /**

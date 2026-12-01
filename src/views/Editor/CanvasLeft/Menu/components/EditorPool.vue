@@ -180,6 +180,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器编辑工具面板，连接相关素材或编辑操作。
+ */
+
 import { ref } from 'vue';
 import { ShapePathFormulasKeys, PathListItem } from '@/types/elements';
 import {

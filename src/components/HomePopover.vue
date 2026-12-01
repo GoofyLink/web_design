@@ -40,6 +40,10 @@
   </div>
 </template>
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器主页及文件导入相关弹层入口。
+ */
+
 import { ref, watch } from 'vue';
 import useI18n from '@/hooks/useI18n';
 import useHandleTemplate from '@/hooks/useHandleTemplate';

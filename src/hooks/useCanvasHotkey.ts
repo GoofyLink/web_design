@@ -1,3 +1,6 @@
+/**
+ * @file 旧编辑器键盘及剪贴板事件，协调修饰键、选区操作与浏览器默认行为。
+ */
 import { storeToRefs } from 'pinia';
 import { useMainStore, useTemplatesStore, useKeyboardStore } from '@/store';
 import { KEYS } from '@/configs/hotkey';
@@ -13,6 +16,7 @@ import useHistorySnapshot from './useHistorySnapshot';
 import { CanvasElement, GroupElement } from '@/types/canvas';
 import { ElementNames } from '@/types/elements';
 
+/** 连接键盘状态与对象、页面操作，处理输入区和浏览器默认快捷键的冲突。 */
 export default () => {
   const mainStore = useMainStore();
   const keyboardStore = useKeyboardStore();

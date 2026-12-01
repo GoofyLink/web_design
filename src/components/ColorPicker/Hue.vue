@@ -13,6 +13,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 色相选择条，将指针位置映射为色相。
+ */
+
 import { computed, onUnmounted, PropType, ref, watch } from 'vue';
 import tinycolor, { ColorFormats } from 'tinycolor2';
 

@@ -1,3 +1,6 @@
+/**
+ * @file 绘制随画布缩放和平移变化的标尺、刻度及选区高亮。
+ */
 import { Keybinding } from './keybinding';
 import { Disposable } from '@/utils/lifecycle';
 import { computed, watchEffect } from 'vue';

@@ -1,3 +1,6 @@
+/**
+ * @file Fabric 控件、指针和变换事件的类型约定，沿用引擎交互模型。
+ */
 import type {
   Control,
   StaticCanvas,

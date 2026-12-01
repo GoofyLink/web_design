@@ -1,3 +1,6 @@
+/**
+ * @file 旧编辑器对象操作集合：复制粘贴、层级、组合、锁定、显隐及选择。
+ */
 import { propertiesToInclude, WorkSpaceCommonType } from '@/configs/canvas';
 import { KEYS } from '@/configs/hotkey';
 import { useFabricStore, useMainStore, useTemplatesStore } from '@/store';
@@ -12,6 +15,7 @@ import { nanoid } from 'nanoid';
 import { storeToRefs } from 'pinia';
 import useCanvasZindex from './useCanvasZindex';
 
+/** 返回选中对象的编辑与层级操作，结合模板状态和 Fabric 实例维护同步。 */
 export default () => {
   const templatesStore = useTemplatesStore();
   const mainStore = useMainStore();

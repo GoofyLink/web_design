@@ -1,8 +1,13 @@
 <script setup lang="ts">
+/**
+ * @file 分页检索公共或个人图片与字体资源，将选中资源交给编辑器插入。
+ */
+
 import { onMounted, shallowRef } from 'vue';
 import { studioRequest } from '../useStudioSession';
 defineProps<{ disabled: boolean; textSelected: boolean }>();
 const emit = defineEmits<{ image: [id: string]; font: [id: string] }>();
+/** 资源选择器使用的图片或字体摘要。 */
 interface Asset {
   id: string;
   name: string;
@@ -16,6 +21,7 @@ const items = shallowRef<Asset[]>([]),
   loading = shallowRef(false),
   error = shallowRef('');
 let sequence = 0;
+/** 分页读取公共图片或字体，并用序号丢弃切换筛选前的响应。 */
 async function load() {
   const current = ++sequence;
   loading.value = true;
@@ -39,6 +45,7 @@ async function load() {
     if (current === sequence) loading.value = false;
   }
 }
+/** 清空当前展示并重置页码后搜索资源。 */
 function search() {
   page.value = 1;
   items.value = [];

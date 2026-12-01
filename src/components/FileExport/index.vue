@@ -28,6 +28,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器导出弹窗，根据导出类型选择参数面板。
+ */
+
 import { computed, ref, watch } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useMainStore } from '@/store';

@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 选区快捷操作栏；仅发出复制、组合等操作事件，实际能力由父级校验。
+ */
+
 import { NButton } from 'naive-ui';
 import type { SelectionInfo } from '../useCanvasEditing';
 defineProps<{ selected?: SelectionInfo; count: number; disabled: boolean }>();

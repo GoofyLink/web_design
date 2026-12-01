@@ -1,3 +1,6 @@
+/**
+ * @file 处理触屏手势的平移与缩放，并限制缩放上下界。
+ */
 import { Point, Canvas } from 'fabric';
 import { debounce } from 'lodash-es';
 import { Disposable } from '@/utils/lifecycle';

@@ -1,3 +1,6 @@
+/**
+ * @file 通用编辑器 AI 入口及描述面板样式。
+ */
 .hero-mode-tabs {
   display: flex;
   justify-content: center;

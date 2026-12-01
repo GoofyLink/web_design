@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 基于 Naive UI 的统一弹窗外壳，集中控制可见性、标题和关闭事件。
+ */
+
 import { onMounted, ref } from 'vue';
 import StudioIcon from './StudioIcon.vue';
 defineProps<{ title: string; wide?: boolean }>();

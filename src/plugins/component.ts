@@ -1,3 +1,6 @@
+/**
+ * @file 注册旧编辑器共用组件，避免各个属性面板重复注册。
+ */
 import { App } from 'vue';
 
 import FileInput from '@/components/FileInput.vue';

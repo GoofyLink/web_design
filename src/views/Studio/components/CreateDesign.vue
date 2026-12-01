@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 创建设计弹层，组合三种创建方式及后台推荐画布尺寸。
+ */
+
 import { useCreateDesign } from '../useCreateDesign';
 import StudioIcon from './StudioIcon.vue';
 const emit = defineEmits<{ login: [] }>();

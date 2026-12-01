@@ -20,6 +20,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器选中对象的透明度控件，通过画布状态更新对象。
+ */
+
 import { ref } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useMainStore } from '@/store';

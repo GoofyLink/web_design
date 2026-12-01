@@ -25,6 +25,10 @@
 </template>
 
 <script name="Lang" lang="ts" setup>
+/**
+ * @file 旧编辑器语言选择入口，切换国际化消息。
+ */
+
 import useI18n from '@/hooks/useI18n';
 import { ref } from 'vue';
 import { LANG } from '@/configs/key';

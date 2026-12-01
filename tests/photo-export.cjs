@@ -1,3 +1,6 @@
+/**
+ * @file 使用内存 API 验证单图格式导出、预检、保存失败与导出结果上报。
+ */
 // Browser test with in-memory APIs: never writes company data.
 const {
   chromium,

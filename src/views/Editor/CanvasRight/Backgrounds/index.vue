@@ -500,6 +500,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器背景填充方式选择及参数界面。
+ */
+
 import { ref, computed, watch, onMounted } from 'vue';
 import { useMainStore, useTemplatesStore } from '@/store';
 import { storeToRefs } from 'pinia';

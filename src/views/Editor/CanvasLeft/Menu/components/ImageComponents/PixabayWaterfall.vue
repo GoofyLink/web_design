@@ -1,4 +1,8 @@
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器Pixabay 图片瀑布流展示与选择入口。
+ */
+
 // import { propTypes } from '@/utils/propTypes'
 // import { useDesign } from '@/hooks/web/useDesign'
 import { ImageHit } from '@/api/static/types';

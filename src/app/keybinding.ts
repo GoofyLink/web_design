@@ -1,3 +1,6 @@
+/**
+ * @file 注册并分发旧编辑器快捷键命令。
+ */
 import mousetrap, { ExtendedKeyboardEvent } from 'mousetrap';
 import { isArray, isFunction, isObject, isString } from 'lodash-es';
 import { createDecorator } from './instantiation/instantiation';

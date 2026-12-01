@@ -113,6 +113,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器顶部工具栏和项目操作入口。
+ */
+
 import { ref, computed } from 'vue';
 import { ElementNames } from '@/types/elements';
 import { storeToRefs } from 'pinia';

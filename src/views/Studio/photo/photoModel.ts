@@ -1,3 +1,8 @@
+/**
+ * @file 定义单图编辑参数、默认值和预设布局，供面板与渲染 Worker 共享。
+ */
+
+/** 可保存的单图调整参数，裁剪、颜色、旋转和排版统一用于预览与最终渲染。 */
 export interface PhotoSettings {
   width: number;
   height: number;
@@ -18,6 +23,7 @@ export interface PhotoSettings {
   background: string;
   layout: string;
 }
+/** 根据原图像素尺寸生成独立的默认参数，避免多个作品共享可变设置。 */
 export const defaults = (width: number, height: number): PhotoSettings => ({
   width,
   height,

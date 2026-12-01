@@ -1,3 +1,6 @@
+/**
+ * @file 监听元素外部点击；指令卸载时移除对应事件监听。
+ */
 import { Directive, DirectiveBinding } from 'vue';
 
 const clickListener = (

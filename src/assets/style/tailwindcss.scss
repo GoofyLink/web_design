@@ -1,3 +1,6 @@
+/**
+ * @file Tailwind 样式层入口，层顺序会影响基础样式和工具类优先级。
+ */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

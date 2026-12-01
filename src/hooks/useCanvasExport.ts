@@ -1,3 +1,6 @@
+/**
+ * @file 旧编辑器的图片、SVG、PDF、PSD 和 JSON 导出，与 Studio 导出预检流程分开维护。
+ */
 import { ref } from 'vue';
 import { saveAs } from 'file-saver';
 import { storeToRefs } from 'pinia';
@@ -17,6 +20,7 @@ import useCenter from '@/views/Canvas/useCenter';
 import { exportFile } from '@/api/file';
 import { ElementNames } from '@/types/elements';
 
+/** 返回旧编辑器导出操作及进行中状态；PDF/PSD 转换依赖旧服务接口。 */
 export default () => {
   const Exporting = ref(false);
   const { showClip, showSafe } = storeToRefs(useFabricStore());
@@ -24,6 +28,7 @@ export default () => {
     useTemplatesStore(),
   );
   // 导出图片
+  /** 按当前工作区导出位图，临时调整显示状态和视口后恢复编辑场景。 */
   const exportImage = (
     format: ImageFormat,
     quality: number,
@@ -91,6 +96,7 @@ export default () => {
     canvas.renderAll();
   };
 
+  /** 按工作区边界生成 SVG，导出期间隐藏参考线，结束后恢复展示。 */
   const getSVGData = () => {
     const [canvas] = useCanvas();
     const { left, top, width, height } = useCenter();
@@ -126,6 +132,7 @@ export default () => {
     return data;
   };
 
+  /** 序列化画布并补充工作区、缩放和页面尺寸，保留扩展属性。 */
   const getJSONData = () => {
     const [canvas] = useCanvas();
     const serializer = canvas.toObject(propertiesToInclude);
@@ -138,6 +145,7 @@ export default () => {
     return serializer;
   };
 
+  /** 隐藏工作区辅助对象后导出 SVG，再恢复裁切和安全区显示设置。 */
   const exportSVG = () => {
     const [canvas] = useCanvas();
     const ignoreObjects = canvas
@@ -160,15 +168,18 @@ export default () => {
   };
 
   // 导出PDF
+  /** 委托旧服务转换当前页或全部页面为 PDF，不在浏览器直接生成 PDF。 */
   const exportPDF = async (rangeType: string) => {
     convertFile('pdf', rangeType);
   };
 
   // 导出PSD
+  /** 委托旧服务转换为 PSD，与浏览器 PSD 导入实现无关。 */
   const exportPSD = async () => {
     convertFile('psd');
   };
 
+  /** 把页面 SVG 编码后提交旧导出服务，收到结果链接再触发下载。 */
   const convertFile = async (filetype: string, rangeType?: string) => {
     Exporting.value = true;
     const svgData: string[] = [];
@@ -230,6 +241,7 @@ export default () => {
   };
 
   // 导出json
+  /** 导出旧编辑器原生页面 JSON，不是 Studio 的 huizuo-design 文件封装。 */
   const exportJSON = () => {
     const serializer = getJSONData();
     const blob = new Blob([JSON.stringify(serializer)]);

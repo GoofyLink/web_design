@@ -1,3 +1,6 @@
+/**
+ * @file 旧素材服务字体、图片及分类请求响应结构。
+ */
 export interface QueryFont {
   size?: number;
   page?: number;

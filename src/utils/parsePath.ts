@@ -1,3 +1,6 @@
+/**
+ * @file 在路径命令数组、点位与 SVG 路径字符串之间转换。
+ */
 import { PathPoint } from '@/types/common';
 import { util } from 'fabric';
 

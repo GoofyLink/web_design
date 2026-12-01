@@ -1,5 +1,9 @@
 <!-- setup 无法设置组件名称，组件名称keepAlive必须 -->
 <script lang="ts">
+/**
+ * @file 找不到页面时的提示和导航入口。
+ */
+
 export default {
   name: 'Page404',
 };

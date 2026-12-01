@@ -1,3 +1,6 @@
+/**
+ * @file 图片裁剪形状、比例、滤镜及效果选项。
+ */
 export const ratioClipOptions = [
   {
     label: '纵横比（方形）',

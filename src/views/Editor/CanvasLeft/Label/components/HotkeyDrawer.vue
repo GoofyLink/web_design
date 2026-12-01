@@ -17,6 +17,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 展示旧编辑器快捷键约定。
+ */
+
 import { HOTKEY_DOC } from '@/configs/hotkey';
 const props = defineProps({
   hasHotkey: {

@@ -1,3 +1,6 @@
+/**
+ * @file 绘制图片裁剪控制点及交互提示。
+ */
 import { util } from 'fabric';
 
 const degreesToRadians = util.degreesToRadians;

@@ -14,6 +14,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 单个页面缩略图，反映模板内容与选择状态。
+ */
+
 import { computed, onMounted, PropType, ref, watch } from 'vue';
 import { StaticCanvas, Group } from 'fabric';
 import { Template, CanvasElement } from '@/types/canvas';

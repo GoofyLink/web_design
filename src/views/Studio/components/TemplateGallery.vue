@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 根据场景及关键词过滤内置示例模板卡片。
+ */
+
 import { computed, ref } from 'vue';
 import { templates, topics } from '../data';
 import type { DesignTemplate } from '../data';
@@ -23,6 +27,7 @@ const visible = computed(() => {
     ? result.filter((item) => [1, 2, 3, 7].includes(item.id))
     : result;
 });
+/** 按示例 ID 查找内置模板；调用方须传入配置中已有的 ID。 */
 const find = (id: number) => templates.find((item) => item.id === id)!;
 </script>
 <template>

@@ -1,8 +1,12 @@
+/**
+ * @file 将指针按下、移动和结束转换为画布拖动状态与位移。
+ */
 import { tryOnScopeDispose } from '@vueuse/shared';
 import { reactive, ref, computed } from 'vue';
 import { useCanvasEvent } from './useCanvasEvent';
 import type { TPointerEventInfo, TPointerEvent, Point } from 'fabric';
 
+/** 补充触摸事件字段的本地包装，不改变浏览器原生 TouchEvent 实现。 */
 class TouchEvent extends UIEvent {
   public touches: any;
   public targetTouches: any;
@@ -15,12 +19,14 @@ class TouchEvent extends UIEvent {
   }
 }
 
+/** 画布拖动开始、过程和结束回调，载荷沿用 Fabric 指针事件。 */
 export interface UseSwipeOptions {
   onSwipeStart?: (e: TPointerEventInfo<TPointerEvent>) => void;
   onSwipe?: (e: TPointerEventInfo<TPointerEvent>) => void;
   onSwipeEnd?: (e: TPointerEventInfo<TPointerEvent>) => void;
 }
 
+/** 跟踪画布指针起止位置并调用拖动回调，事件订阅随作用域释放。 */
 export default (options: UseSwipeOptions = {}) => {
   const { onSwipe, onSwipeEnd, onSwipeStart } = options;
 

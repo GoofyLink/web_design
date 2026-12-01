@@ -1,3 +1,6 @@
+/**
+ * @file 旧版抠图模块的笔刷绘制类型契约。
+ */
 import {
   BoardDrawingContexts,
   MouseMovements,

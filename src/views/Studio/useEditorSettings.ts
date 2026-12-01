@@ -1,10 +1,15 @@
+/**
+ * @file 读取后台编辑器展示配置，区分未加载、加载失败和管理员主动清空配置。
+ */
 import { onMounted, ref } from 'vue';
 import { studioRequest } from './useStudioSession';
+/** 后台维护的 AI 快捷描述及目标布局类型，不代表服务已接入模型。 */
 export interface EditorSuggestion {
   title: string;
   prompt: string;
   layout: 'poster' | 'card' | 'detail';
 }
+/** 前台展示配置；空数组表示主动清空，与配置加载失败不同。 */
 export interface EditorSettings {
   disabledFilters: string[];
   disabledLayouts: string[];

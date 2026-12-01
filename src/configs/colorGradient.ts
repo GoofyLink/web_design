@@ -1,3 +1,6 @@
+/**
+ * @file 渐变色预设数据，供背景及图形填充选择器使用。
+ */
 export const GradientColorLibs = [
   {
     name: 'Omolon',

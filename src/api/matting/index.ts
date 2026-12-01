@@ -1,3 +1,6 @@
+/**
+ * @file 旧抠图服务的文件及 URL 上传接口；当前浏览器人像分割在 Studio 中实现。
+ */
 import request from '@/utils/request';
 import { AxiosPromise } from 'axios';
 import { UploadResult } from './types';

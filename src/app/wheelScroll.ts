@@ -1,3 +1,6 @@
+/**
+ * @file 将滚轮事件映射为画布缩放或平移，维护视口变换。
+ */
 import {
   CanvasEvents,
   Canvas,

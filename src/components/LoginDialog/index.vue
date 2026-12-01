@@ -129,6 +129,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧版验证码与 OAuth 登录弹窗；公司内部账号使用 Studio LoginPanel。
+ */
+
 import { computed, ref, watch } from 'vue';
 import { oauthWechat, oauthTokenGithub } from '@/api/oauth';
 import { UserResult } from '@/api/oauth/types';

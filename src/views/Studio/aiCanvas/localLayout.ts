@@ -1,3 +1,8 @@
+/**
+ * @file 根据描述和参考图生成确定性的本地排版；输出可编辑图层，不调用 AI 模型。
+ */
+
+/** 本地排版输入，包含画布尺寸、描述及可选参考图片资源。 */
 export interface LocalLayoutRequest {
   prompt: string;
   layout: 'poster' | 'card' | 'detail';
@@ -42,6 +47,7 @@ export function localLayout(
     .trim()
     .slice(0, 220);
   const objects: Record<string, any>[] = [];
+  /** 生成布局矩形节点，使用作品坐标而非屏幕坐标。 */
   const rect = (x: number, y: number, w: number, h: number, fill: string) =>
     objects.push({
       type: 'Rect',
@@ -52,6 +58,7 @@ export function localLayout(
       fill,
       strokeWidth: 0,
     });
+  /** 生成可继续编辑的文本节点，本地排版结果保留图层结构。 */
   const text = (
     value: string,
     x: number,

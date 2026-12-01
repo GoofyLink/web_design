@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 首页 AI 创建弹层，展示文字描述和参考图入口，具体状态由 useAiEntry 管理。
+ */
+
 import { useAiEntry } from '../useAiEntry';
 import StudioDialog from './StudioDialog.vue';
 import LoginPanel from './LoginPanel.vue';

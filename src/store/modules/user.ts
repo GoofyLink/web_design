@@ -1,3 +1,6 @@
+/**
+ * @file 保存旧 OAuth 用户资料与登录标志；公司内部用户会话使用 useStudioSession。
+ */
 import { Object as FabricObject } from 'fabric';
 import { customAlphabet } from 'nanoid';
 import { defineStore } from 'pinia';

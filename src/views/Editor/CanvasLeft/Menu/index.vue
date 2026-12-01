@@ -11,6 +11,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 根据当前工具选择素材面板。
+ */
+
 import { useMainStore } from '@/store';
 import { storeToRefs } from 'pinia';
 import { computed } from 'vue';

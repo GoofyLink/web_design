@@ -1,3 +1,6 @@
+/**
+ * @file 旧编辑器的图标对象扩展；序列化字段与 Fabric 类型注册需同步维护。
+ */
 // Function to generate a circular icon with a specified path content
 export function circleIcon(content: string) {
   // Combine the SVG content with the data URI for embedding in HTML

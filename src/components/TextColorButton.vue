@@ -11,6 +11,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 文字颜色触发按钮，展示当前文字颜色。
+ */
+
 defineProps({
   color: {
     type: String,

@@ -52,6 +52,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器多页面缩略图列表及页面操作。
+ */
+
 import useLoadTemplates from '@/hooks/useLoadTemplates';
 import useHandleTemplate from '@/hooks/useHandleTemplate';
 import ThumbnailTemplate from './components/Template.vue';

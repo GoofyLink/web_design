@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 以卡片或列表呈现工作区条目，具体资源操作由父级处理。
+ */
+
 import type { WorkspaceItem, WorkspaceTab } from '../useMyWorkspace';
 import StudioIcon from './StudioIcon.vue';
 import { useAutoAnimate } from '@formkit/auto-animate/vue';
@@ -17,6 +21,7 @@ defineEmits<{
     action: 'delete' | 'restore' | 'rename' | 'copy' | 'move',
   ): void;
 }>();
+/** 将接口时间转换为列表展示日期，统一处理缺省值。 */
 const date = (value?: string) =>
   value ? new Date(value).toLocaleDateString('zh-CN') : '已收藏';
 </script>

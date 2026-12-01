@@ -17,6 +17,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 颜色透明度拖动条，将指针位置映射为透明度值。
+ */
+
 import { computed, onUnmounted, PropType, ref } from 'vue';
 
 import Checkboard from './Checkboard.vue';

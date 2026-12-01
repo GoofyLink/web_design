@@ -1,3 +1,6 @@
+/**
+ * @file 旧版服务的 Axios 封装，使用 code=200 响应约定；Go Studio 接口使用 useStudioSession。
+ */
 import axios, { AxiosResponse } from 'axios';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import { localStorage } from '@/utils/storage';

@@ -5,6 +5,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 全屏加载遮罩，阻止异步初始化过程中继续操作底层内容。
+ */
+
 const props = defineProps({
   loading: {
     type: Boolean,

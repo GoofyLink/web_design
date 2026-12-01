@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 内部账号登录表单，不开放自行注册；账号由公司管理员创建。
+ */
+
 import { ref } from 'vue';
 import { NButton, NInput } from 'naive-ui';
 import { useStudioSession } from '../useStudioSession';
@@ -8,6 +12,7 @@ const busy = ref(false);
 const username = ref('');
 const password = ref('');
 const feedback = ref('');
+/** 提交内部账号登录，统一展示错误并在成功后通知父级恢复待办操作。 */
 async function submit() {
   if (busy.value) return;
   if (!username.value.trim() || !password.value) {

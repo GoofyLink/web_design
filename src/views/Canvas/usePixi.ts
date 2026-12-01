@@ -1,3 +1,6 @@
+/**
+ * @file 连接旧编辑器画布与 Pixi 滤镜渲染流程。
+ */
 // import { useTemplatesStore } from "@/store"
 // import { CanvasElement, GroupElement } from "@/types/canvas"
 // import { ElementNames } from "@/types/elements"

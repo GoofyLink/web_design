@@ -42,6 +42,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器 AI 文本结果弹窗，展示并复制外部返回内容。
+ */
+
 import { debounce } from 'lodash-es';
 import { copyText } from '@/utils/clipboard';
 import { ElMessage } from 'element-plus';

@@ -1,3 +1,6 @@
+/**
+ * @file 将 Fabric 对象属性桥接为 Vue 可观察引用，便于属性面板读写。
+ */
 import { reactive } from 'vue';
 import { Object as FabricObject, ObjectRef } from 'fabric';
 

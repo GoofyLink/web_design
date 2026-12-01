@@ -1,3 +1,6 @@
+/**
+ * @file 解析 PSD 图层并导出可导入位图，限制尺寸及内存规模，结果传回主线程上传。
+ */
 import {
   readPsd,
   getLayerImageData,
@@ -19,6 +22,7 @@ initializeCanvas(
   },
   (width, height) => new ImageData(width, height),
 );
+/** 限制 PSD 画布和图层边长及总像素，避免解码或生成超大中间图。 */
 function dimensions(width: number, height: number) {
   if (
     !Number.isInteger(width) ||
@@ -31,6 +35,7 @@ function dimensions(width: number, height: number) {
   )
     throw Error('PSD 画布或图层尺寸超限：宽高最大 8192，总像素最大 4000 万');
 }
+/** 把 PSD 像素数据转成 PNG，缺少兼容预览或超出单资源限制时明确报错。 */
 async function png(pixels: PixelData | undefined): Promise<Blob> {
   if (!pixels)
     throw Error(
@@ -113,6 +118,7 @@ self.onmessage = async (
       }[] = [];
       let count = 0,
         pixels = 0;
+      /** 按画布堆叠顺序递归图层；限制数量和深度，不支持的混合效果要求使用合成模式。 */
       function visit(
         children: Layer[],
         visible = true,

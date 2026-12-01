@@ -1,3 +1,6 @@
+/**
+ * @file 旧版 OAuth 认证、验证码及用户资料结构。
+ */
 export interface YFTUser {
   id: number;
   uuid: string;

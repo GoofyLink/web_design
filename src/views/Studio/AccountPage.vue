@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 账户设置页面：展示当前内部用户资料、存储占用及密码修改操作。
+ */
+
 import StudioPageHeader from './components/StudioPageHeader.vue';
 import { onMounted, ref } from 'vue';
 import { studioRequest, useStudioSession } from './useStudioSession';
@@ -23,6 +27,7 @@ const storage = ref<{ usedBytes: number; limitBytes: number }>(),
     reservedUnits: number;
     limitUnits: number;
   }>();
+/** 恢复会话后刷新资料，并分别读取存储与任务额度；单项失败不丢弃其他成功结果。 */
 async function load() {
   error.value = '';
   try {
@@ -48,6 +53,7 @@ async function load() {
     error.value = (e as Error).message;
   }
 }
+/** 提交昵称和头像引用，成功后刷新共享用户资料。 */
 async function profile() {
   busy.value = true;
   error.value = '';
@@ -68,6 +74,7 @@ async function profile() {
     busy.value = false;
   }
 }
+/** 上传头像资源但暂不修改用户资料，仍需点击保存后才绑定账号。 */
 async function chooseAvatar(e: Event) {
   const input = e.target as HTMLInputElement,
     file = input.files?.[0];
@@ -84,6 +91,7 @@ async function chooseAvatar(e: Event) {
     busy.value = false;
   }
 }
+/** 按 UTF-8 字节数校验新密码，修改成功后清空输入与本地会话，要求重新登录。 */
 async function password() {
   error.value = '';
   notice.value = '';

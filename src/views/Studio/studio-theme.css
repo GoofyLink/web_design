@@ -1,3 +1,6 @@
+/**
+ * @file Studio 共享设计变量及组件外观覆盖。
+ */
 /* Shared user-workspace theme. Scoped to Studio surfaces, excluding the legacy editor/admin. */
 #app :is(.design-studio, .studio-tools, .image-editor, .studio-dialog) {
   --ui-ink: #202939;

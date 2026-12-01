@@ -1,3 +1,6 @@
+/**
+ * @file 协调 PSD Worker 解析、图片资源上传和画布创建，支持取消及进度反馈。
+ */
 import { blankContent, uploadImage } from './designDocument';
 import type { PsdImportMode, PsdImportResult } from './psdImportTypes';
 
@@ -28,7 +31,9 @@ export async function importPsd(
       () => finish(undefined, 'PSD 解析超时，请缩小文件或减少图层'),
       60_000,
     );
+    /** 把取消信号交给统一结束流程，防止 Worker 继续占用资源。 */
     const abort = () => finish(undefined, '已取消导入');
+    /** 结束 PSD 解析等待，清除超时、取消监听与 Worker，再完成或拒绝 Promise。 */
     function finish(value?: PsdImportResult, error?: string) {
       clearTimeout(timeout);
       signal?.removeEventListener('abort', abort);

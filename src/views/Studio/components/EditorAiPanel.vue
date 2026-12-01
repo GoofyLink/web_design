@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 通用编辑器的 AI 描述与参考图面板，读取可用服务并向父级发出任务意图。
+ */
+
 import { computed, onMounted, shallowRef } from 'vue';
 import { readAiDraft, writeAiDraft } from '../aiDraft';
 import { studioRequest } from '../useStudioSession';
@@ -19,6 +23,7 @@ const providers = shallowRef<
 const selectedProvider = computed(() =>
   providers.value.find((p) => p.id === providerId.value),
 );
+/** 加载可用图片服务，并修正已经失效的服务选择。 */
 async function load() {
   loading.value = true;
   error.value = '';
@@ -35,6 +40,7 @@ async function load() {
     loading.value = false;
   }
 }
+/** 仅将描述暂存到当前标签页，不向 AI 服务发送请求。 */
 function save() {
   try {
     writeAiDraft(props.designId, {
@@ -48,6 +54,7 @@ function save() {
     error.value = '浏览器暂存失败，请复制描述后重试';
   }
 }
+/** 将选中图片交给父级编辑器处理，重置输入值允许重复选择。 */
 function imageSelected(e: Event) {
   const input = e.target as HTMLInputElement,
     file = input.files?.[0];

@@ -1,5 +1,9 @@
 <!-- setup 无法设置组件名称，组件名称keepAlive必须 -->
 <script lang="ts">
+/**
+ * @file 旧 OAuth 流程使用的找不到页面提示。
+ */
+
 export default {
   name: 'Page404',
 };

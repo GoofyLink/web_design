@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 单图文字工具面板：发出添加、更新和删除文字事件，不直接操作文件存储。
+ */
+
 import {
   NButton,
   NInput,

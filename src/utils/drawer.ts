@@ -1,3 +1,6 @@
+/**
+ * @file 绘制 Fabric 控制点图标及辅助图形，使用调用方提供的 Canvas 上下文。
+ */
 import * as fabric from 'fabric';
 import { AngleRect } from '@/types/elements';
 import { CanvasElement } from '@/types/canvas';

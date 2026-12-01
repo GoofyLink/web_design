@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 单图裁剪交互层：以归一化坐标表示选区，拖动结果交给父级处理。
+ */
+
 import { computed, ref } from 'vue';
 import { NButton, NSelect, NModal, NCard } from 'naive-ui';
 import type { PhotoSettings } from './photoModel';
@@ -17,6 +21,7 @@ const style = computed(() => ({
   width: box.value.w * 100 + '%',
   height: box.value.h * 100 + '%',
 }));
+/** 把目标像素宽高比换算为归一化裁剪比例，并居中放置选区。 */
 function preset(value: number) {
   ratio.value = value;
   if (!value) return;
@@ -25,6 +30,7 @@ function preset(value: number) {
     h = Math.min(1, 1 / normalized);
   box.value = { x: (1 - w) / 2, y: (1 - h) / 2, w, h };
 }
+/** 捕获指针后安装本次拖动监听，结束或取消时统一解绑。 */
 function drag(e: PointerEvent, mode: string) {
   e.preventDefault();
   const target = e.currentTarget as HTMLElement;
@@ -33,6 +39,7 @@ function drag(e: PointerEvent, mode: string) {
     bounds = surface.value!.getBoundingClientRect(),
     x = e.clientX,
     y = e.clientY;
+  /** 把屏幕位移转成归一化选区变化，限制越界并按需维持宽高比。 */
   const move = (event: PointerEvent) => {
     const dx = (event.clientX - x) / bounds.width,
       dy = (event.clientY - y) / bounds.height;
@@ -73,6 +80,7 @@ function drag(e: PointerEvent, mode: string) {
       h,
     };
   };
+  /** 释放本次裁剪拖动的移动、抬起和取消监听。 */
   const end = () => {
     target.removeEventListener('pointermove', move);
     target.removeEventListener('pointerup', end);

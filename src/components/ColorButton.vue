@@ -8,6 +8,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 颜色触发按钮，展示当前填充色并接收外部交互。
+ */
+
 defineProps({
   color: {
     type: String,

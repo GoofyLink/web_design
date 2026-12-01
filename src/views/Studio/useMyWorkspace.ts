@@ -1,7 +1,12 @@
+/**
+ * @file 管理我的作品、素材、收藏和回收站列表，并维护预览图片的临时 URL。
+ */
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { studioRequest, useStudioSession } from './useStudioSession';
 
+/** 工作区列表类型，决定作品、素材、收藏或回收站查询入口。 */
 export type WorkspaceTab = '作品' | '上传' | '收藏' | '回收站';
+/** 工作区统一展示条目，允许不同资源保留各自元数据。 */
 export interface WorkspaceItem {
   id: string;
   title?: string;
@@ -29,6 +34,7 @@ export function useMyWorkspace() {
   const folderId = ref('');
   let generation = 0;
   const blobs = new Set<string>();
+  /** 释放上一轮预览对象 URL，防止切换列表后持续占用图片内存。 */
   function clearImages() {
     blobs.forEach((url) => URL.revokeObjectURL(url));
     blobs.clear();
@@ -46,6 +52,7 @@ export function useMyWorkspace() {
       );
     return rows;
   });
+  /** 读取当前工作区列表并还原图片预览，使用请求序号隔离过期结果。 */
   async function load() {
     const current = ++generation;
     clearImages();
@@ -111,10 +118,12 @@ export function useMyWorkspace() {
       if (current === generation) busy.value = false;
     }
   }
+  /** 提交关键词检索并回到合适的列表起始状态。 */
   function search() {
     if (page.value !== 1) page.value = 1;
     else void load();
   }
+  /** 上传个人素材并刷新列表，上传失败保留错误信息供界面展示。 */
   async function upload(file: File) {
     if (
       !['image/png', 'image/jpeg', 'image/webp'].includes(file.type) ||
@@ -132,6 +141,7 @@ export function useMyWorkspace() {
       page.value = 1;
     }
   }
+  /** 执行作品或素材的状态变更，再刷新当前列表以反映服务端状态。 */
   async function mutate(
     item: WorkspaceItem,
     action: 'delete' | 'restore' | 'rename',

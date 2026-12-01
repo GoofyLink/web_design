@@ -1,3 +1,6 @@
+/**
+ * @file 把指针轨迹转换为旧版抠图笔刷的绘制坐标与范围。
+ */
 import {
   DRAW_INTERPOLATION_RADIUS_THRESHOLD,
   DRAW_INTERPOLATION_STEP_BASE,

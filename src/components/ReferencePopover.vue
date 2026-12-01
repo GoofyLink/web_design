@@ -53,6 +53,10 @@
   </div>
 </template>
 <script lang="ts" setup>
+/**
+ * @file 设置参考线方向与距离，并向旧画布添加辅助线。
+ */
+
 import { ref } from 'vue';
 import { ReferenceLine } from '@/extension/object/ReferenceLine';
 import { useMainStore, useTemplatesStore } from '@/store';

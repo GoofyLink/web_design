@@ -1,3 +1,6 @@
+/**
+ * @file 弧形文字对象的排版与渲染混入逻辑。
+ */
 import {
   Object as FabricObject,
   TPointerEventInfo,

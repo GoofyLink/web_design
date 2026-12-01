@@ -1,3 +1,6 @@
+/**
+ * @file 将蒙版变化合成到旧版抠图结果画板。
+ */
 import { DEFAULT_MASK_COLOR } from '../constants';
 import { getWebGLContext, initShaders } from '../libs/cuon-utils';
 import { GLColor } from '../types/mattingDrawing';

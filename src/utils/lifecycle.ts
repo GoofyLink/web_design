@@ -1,3 +1,6 @@
+/**
+ * @file 统一释放监听器和资源集合，防止退出后仍有回调或对象引用。
+ */
 /*---------------------------------------------------------------------------------------------
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.

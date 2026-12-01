@@ -11,6 +11,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器SVG导出参数面板，通过导出 hook 执行下载或转换。
+ */
+
 import { computed } from 'vue';
 import useCanvasExport from '@/hooks/useCanvasExport';
 

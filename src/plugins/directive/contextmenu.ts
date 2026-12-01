@@ -1,3 +1,6 @@
+/**
+ * @file 将元素右键行为连接到自定义菜单，并管理菜单的挂载与关闭。
+ */
 import { storeToRefs } from 'pinia';
 import { useFabricStore } from '@/store';
 import { Directive, createVNode, render, DirectiveBinding } from 'vue';

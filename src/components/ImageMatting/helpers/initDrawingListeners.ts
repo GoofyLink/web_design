@@ -1,3 +1,6 @@
+/**
+ * @file 组装笔刷按下、移动和结束的事件处理器。
+ */
 import {
   EventType,
   GLOBAL_COMPOSITE_OPERATION_DESTINATION_OUT,

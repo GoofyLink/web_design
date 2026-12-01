@@ -1,3 +1,6 @@
+/**
+ * @file 竖排文字对象的布局与绘制混入逻辑。
+ */
 import {
   Object as FabricObject,
   TPointerEventInfo,

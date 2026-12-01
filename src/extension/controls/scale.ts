@@ -1,3 +1,6 @@
+/**
+ * @file 扩展对象缩放控制点逻辑，处理原点、比例及指针位移。
+ */
 import * as fabric from 'fabric';
 import type {
   Object as FabricObject,

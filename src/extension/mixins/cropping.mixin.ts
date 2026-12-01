@@ -1,3 +1,6 @@
+/**
+ * @file 图片裁剪状态与交互方法混入，供扩展 Image 对象使用。
+ */
 import { containsPoint } from '@/utils/utility';
 import { CLIPPATHS, ClipPathType } from '@/configs/images';
 import { defaultControls } from '@/app/fabricControls';

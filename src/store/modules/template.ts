@@ -1,3 +1,6 @@
+/**
+ * @file 管理旧编辑器多页面模板、当前页及页面元素，负责与 Fabric 画布同步。
+ */
 import { defineStore } from 'pinia';
 import { Templates } from '@/mocks/templates';
 import {

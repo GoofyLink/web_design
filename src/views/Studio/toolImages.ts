@@ -1,3 +1,6 @@
+/**
+ * @file 图片工具共用的解码、Canvas 转 Blob 和下载函数，调用方负责图片处理流程。
+ */
 import { checkSize } from './designDocument';
 /** 解码并校验图片；返回的 ImageBitmap 由调用方在使用完后 close，避免累积位图内存。 */
 export async function decodeImage(file: File) {

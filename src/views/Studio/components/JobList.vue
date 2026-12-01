@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 任务列表展示组件，分页与操作通过父级任务状态管理。
+ */
+
 import { jobLabels, type StudioJob } from '../useJobCenter';
 defineProps<{ items: StudioJob[]; busy: boolean }>();
 defineEmits<{

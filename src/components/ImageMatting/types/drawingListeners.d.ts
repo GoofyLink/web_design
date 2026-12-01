@@ -1,3 +1,6 @@
+/**
+ * @file 旧版抠图模块的绘制事件类型契约。
+ */
 import ListenerManager from '../helpers/listenerManager';
 import { Ref } from 'vue';
 import {

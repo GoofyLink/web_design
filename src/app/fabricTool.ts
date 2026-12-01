@@ -1,3 +1,6 @@
+/**
+ * @file 协调旧编辑器画布平移、选择和辅助工具交互。
+ */
 import { Point, Canvas } from 'fabric';
 import { watch, computed } from 'vue';
 import { storeToRefs } from 'pinia';

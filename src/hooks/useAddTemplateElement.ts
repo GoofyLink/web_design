@@ -1,3 +1,6 @@
+/**
+ * @file 把导入模板或元素加入旧编辑器，处理对象标识和当前页面关系。
+ */
 import { storeToRefs } from 'pinia';
 import { nanoid } from 'nanoid';
 import { useTemplatesStore, useMainStore } from '@/store';
@@ -5,6 +8,7 @@ import { createTemplateIdMap, createElementIdMap } from '@/utils/element';
 import { CanvasElement, Template } from '@/types/canvas';
 import { ElementNames } from '@/types/elements';
 
+/** 返回模板和元素导入操作，重建导入标识以避免与当前页面冲突。 */
 export default () => {
   const mainStore = useMainStore();
   const templatesStore = useTemplatesStore();

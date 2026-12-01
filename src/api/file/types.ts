@@ -1,3 +1,6 @@
+/**
+ * @file 旧服务文件上传、SVG 和导出请求响应结构。
+ */
 import { Template } from '@/types/canvas';
 
 export interface SVGInfo {

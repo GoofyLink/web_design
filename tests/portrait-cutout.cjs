@@ -1,3 +1,6 @@
+/**
+ * @file 人像抠图浏览器回归，检查工具交互和导出行为。
+ */
 const { chromium, expect } = require(process.env.PLAYWRIGHT_MODULE ||
   'playwright/test');
 const fs = require('node:fs');

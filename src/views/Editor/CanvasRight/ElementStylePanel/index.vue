@@ -5,6 +5,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 按当前对象类型分发对应属性面板。
+ */
+
 import { computed } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useMainStore } from '@/store';

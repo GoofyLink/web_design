@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 图片亮度、对比度和饱和度控件，界面百分值由编辑层转换为滤镜数值。
+ */
+
 import { NButton } from 'naive-ui';
 import type { SelectionInfo } from '../useCanvasEditing';
 defineProps<{ selected: SelectionInfo; disabled: boolean }>();

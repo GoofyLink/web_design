@@ -1,3 +1,6 @@
+/**
+ * @file 管理旧编辑器多页面模板的创建、复制、删除、选择及排序。
+ */
 import { computed } from 'vue';
 import { DefaultVersion } from '@/configs/size';
 import { useMainStore, useTemplatesStore } from '@/store';
@@ -11,6 +14,7 @@ import { KEYS } from '@/configs/hotkey';
 import { WorkSpaceDrawType, CanvasBackground } from '@/configs/canvas';
 import usePasteTextClipboardData from '@/hooks/usePasteTextClipboardData';
 
+/** 返回多页面模板的增删、复制粘贴和排序操作，保持当前页面索引一致。 */
 export default () => {
   const templatesStore = useTemplatesStore();
   const mainStore = useMainStore();

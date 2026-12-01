@@ -1,3 +1,6 @@
+/**
+ * @file 图片轮廓及描边效果实现。
+ */
 /*
  * @Author: June
  * @Description:

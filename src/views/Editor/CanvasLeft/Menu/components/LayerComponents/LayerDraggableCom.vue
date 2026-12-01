@@ -117,6 +117,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器图层拖放容器，保持组合结构与画布层级同步。
+ */
+
 import { computed, PropType } from 'vue';
 import { CanvasElement, TextboxElement } from '@/types/canvas';
 import { ElementNames } from '@/types/elements';

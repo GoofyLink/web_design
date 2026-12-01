@@ -1,3 +1,6 @@
+/**
+ * @file Fabric 图像蒙版滤镜，处理图像像素或着色器所需参数。
+ */
 import {
   filters,
   TWebGLPipelineState,

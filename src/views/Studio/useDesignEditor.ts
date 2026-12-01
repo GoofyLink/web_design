@@ -1,3 +1,6 @@
+/**
+ * @file 作品编辑生命周期：资源还原、版本保存、撤销重做、图层编辑和导出，退出时释放资源。
+ */
 import { computed, onBeforeUnmount, shallowRef } from 'vue';
 import { localLayout, type LocalLayoutRequest } from './aiCanvas/localLayout';
 import {
@@ -68,6 +71,7 @@ export function useDesignEditor(id: string) {
   );
   const blobs: string[] = [];
   const assetCache = new Map<string, string>();
+  /** 把当前规范化文档加入本地历史，更新未保存状态；还原期间不额外记录历史。 */
   function changed() {
     if (suppress || !ready.value) return;
     editing.sync();
@@ -87,6 +91,7 @@ export function useDesignEditor(id: string) {
       historyCount.value = history.length;
     }
   }
+  /** 存在未保存修改时触发浏览器离开确认，避免关闭标签页丢失编辑。 */
   function unload(e: BeforeUnloadEvent) {
     if (dirty.value) {
       e.preventDefault();
@@ -94,6 +99,7 @@ export function useDesignEditor(id: string) {
     }
   }
   window.addEventListener('beforeunload', unload);
+  /** 申请资源访问票据并生成可供 Fabric 读取的临时地址，复用当前编辑会话缓存。 */
   async function assetURL(assetId: string) {
     if (assetCache.has(assetId)) return assetCache.get(assetId)!;
     const ticket = await studioRequest<{ url: string }>(
@@ -110,6 +116,7 @@ export function useDesignEditor(id: string) {
     assetCache.set(assetId, url);
     return url;
   }
+  /** 将持久化资源标识还原为可显示的图片地址和已加载字体，不把临时地址当作资源身份。 */
   async function hydrate(node: any): Promise<void> {
     if (!node || typeof node !== 'object') return;
     if (node.editorLocked) {
@@ -127,6 +134,7 @@ export function useDesignEditor(id: string) {
         .map(hydrate),
     );
   }
+  /** 读取作品并初始化画布、资源及监听；异步完成时检查编辑器是否已退出。 */
   async function init(element: HTMLCanvasElement, container?: HTMLElement) {
     host = container;
     busy.value = true;
@@ -202,11 +210,13 @@ export function useDesignEditor(id: string) {
     }
   }
   // 保存与撤销使用同一种文档结构，资源按 assetId 持久化，避免保存临时 URL。
+  /** 生成适合保存的画布文档，保留资源 ID 并清除临时显示地址。 */
   function canonical(): DesignContent {
     if (!canvas || !design.value) throw new Error('画布尚未就绪');
     const document = canvas.toObject();
     if (design.value.content.document.editorMode)
       document.editorMode = design.value.content.document.editorMode;
+    /** 遍历序列化对象及分组，规范化嵌套资源字段，避免仅处理顶层图片。 */
     const walk = (node: any) => {
       if (!node || typeof node !== 'object') return;
       if (String(node.type).toLowerCase() === 'image') {
@@ -220,6 +230,7 @@ export function useDesignEditor(id: string) {
     walk(document);
     return { ...design.value.content, engineVersion: fabricVersion, document };
   }
+  /** 按当前作品版本提交文档并更新本地基准；冲突或失败保留未保存状态供用户处理。 */
   async function save() {
     if (busy.value || !ready.value) return;
     busy.value = true;
@@ -325,6 +336,7 @@ export function useDesignEditor(id: string) {
     canvas.requestRenderAll();
     return true;
   }
+  /** 添加可编辑文字对象并选中，后续修改通过画布事件进入历史。 */
   function addText() {
     if (!canvas || busy.value) return;
     const text = new Textbox('双击编辑文字', {
@@ -338,6 +350,7 @@ export function useDesignEditor(id: string) {
     canvas.add(text);
     canvas.setActiveObject(text);
   }
+  /** 添加基础矩形对象，为本地排版提供可编辑图形。 */
   function addRect() {
     if (!canvas || busy.value) return;
     const rect = new Rect({
@@ -350,6 +363,7 @@ export function useDesignEditor(id: string) {
     canvas.add(rect);
     canvas.setActiveObject(rect);
   }
+  /** 删除允许操作的选中对象，锁定对象不参与删除。 */
   function remove() {
     if (!canvas || busy.value) return;
     const active = canvas
@@ -362,6 +376,7 @@ export function useDesignEditor(id: string) {
     changed();
     canvas.requestRenderAll();
   }
+  /** 先上传图片得到资源 ID，再插入可持久化的图片对象。 */
   async function addImage(file: File) {
     if (!canvas || busy.value) return;
     busy.value = true;
@@ -385,6 +400,7 @@ export function useDesignEditor(id: string) {
       busy.value = false;
     }
   }
+  /** 读取已有图片资源并插入当前画布，保留资源 ID 供保存时验证引用。 */
   async function addAsset(assetId: string) {
     if (!canvas || busy.value || !ready.value) return;
     busy.value = true;
@@ -409,6 +425,7 @@ export function useDesignEditor(id: string) {
       busy.value = false;
     }
   }
+  /** 加载选中的资源字体后应用到文字对象，避免仅设置字体名导致渲染回退。 */
   async function applyFont(assetId: string) {
     const object = canvas?.getActiveObject() as
       | (Textbox & { fontAssetId?: string; editorLocked?: boolean })
@@ -436,6 +453,7 @@ export function useDesignEditor(id: string) {
       busy.value = false;
     }
   }
+  /** 创建本地备份下载，生成的对象 URL 在使用后回收。 */
   function download(blob: Blob, name: string) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -444,6 +462,7 @@ export function useDesignEditor(id: string) {
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
+  /** 导出当前作品文档作为本地备份，不等同于保存到后端。 */
   function local() {
     try {
       download(
@@ -464,6 +483,7 @@ export function useDesignEditor(id: string) {
       error.value = (e as Error).message;
     }
   }
+  /** 修改视口比例和显示尺寸，保持作品的原始像素尺寸。 */
   function applyZoom(value: number) {
     if (!canvas || !design.value) return;
     scale = Math.min(4, Math.max(0.01, value / 100));
@@ -475,6 +495,7 @@ export function useDesignEditor(id: string) {
     canvas.setViewportTransform([scale, 0, 0, scale, 0, 0]);
     canvas.requestRenderAll();
   }
+  /** 根据编辑区可用空间计算适配缩放，不修改文档宽高。 */
   function fit() {
     if (!design.value) return;
     const width = host?.clientWidth || window.innerWidth - 420,
@@ -487,6 +508,7 @@ export function useDesignEditor(id: string) {
       ) * 100,
     );
   }
+  /** 从本地撤销历史还原文档，抑制还原过程产生的重复历史事件。 */
   async function restore(index: number) {
     if (!canvas || busy.value || index < 0 || index >= history.length) return;
     busy.value = true;
@@ -525,12 +547,15 @@ export function useDesignEditor(id: string) {
       busy.value = false;
     }
   }
+  /** 向前移动本地历史游标并还原对应文档。 */
   function undo() {
     return restore(historyIndex.value - 1);
   }
+  /** 向后移动本地历史游标并还原对应文档。 */
   function redo() {
     return restore(historyIndex.value + 1);
   }
+  /** 克隆选中对象并偏移位置，重新生成编辑标识避免图层 ID 冲突。 */
   async function duplicate() {
     const obj = canvas?.getActiveObject();
     if (
@@ -556,10 +581,12 @@ export function useDesignEditor(id: string) {
       busy.value = false;
     }
   }
+  /** 递归重建克隆对象及组合子对象的编辑 ID。 */
   function freshIds(object: FabricObject) {
     (object as EditableObject).editorId = crypto.randomUUID();
     if (object instanceof Group) object.getObjects().forEach(freshIds);
   }
+  /** 克隆当前可编辑对象到编辑器内存剪贴板，不覆盖系统剪贴板。 */
   async function copySelection() {
     const obj = canvas?.getActiveObject();
     if (
@@ -579,6 +606,7 @@ export function useDesignEditor(id: string) {
       busy.value = false;
     }
   }
+  /** 克隆内存剪贴板对象，更新各层 ID 并逐次偏移粘贴位置。 */
   async function pasteSelection() {
     if (!canvas || !clipboard || busy.value || !ready.value) return;
     busy.value = true;
@@ -598,6 +626,7 @@ export function useDesignEditor(id: string) {
       busy.value = false;
     }
   }
+  /** 按画布坐标微移选区；锁定对象或包含锁定对象的选区不移动。 */
   function nudge(dx: number, dy: number) {
     const obj = canvas?.getActiveObject();
     if (
@@ -617,6 +646,7 @@ export function useDesignEditor(id: string) {
     canvas.requestRenderAll();
     changed();
   }
+  /** 更新画布底色；AI 画布还同步本地排版背景对象，确保视觉一致。 */
   function setBackground(value: string) {
     if (!canvas || busy.value) return;
     if (design.value?.content.document.editorMode === 'ai-canvas') {
@@ -630,6 +660,7 @@ export function useDesignEditor(id: string) {
     canvas.requestRenderAll();
     changed();
   }
+  /** 只选择可见且未锁定的对象，并同步属性面板。 */
   function selectAll() {
     if (!canvas || busy.value || !ready.value) return;
     const objects = canvas
@@ -642,6 +673,7 @@ export function useDesignEditor(id: string) {
     canvas.requestRenderAll();
     editing.sync();
   }
+  /** 按现有层级组合选中对象，将多步操作合并为一条历史记录。 */
   function groupSelection() {
     if (!canvas || busy.value || !ready.value) return;
     const objects = canvas.getActiveObjects();
@@ -665,6 +697,7 @@ export function useDesignEditor(id: string) {
     }
     changed();
   }
+  /** 解除普通分组并恢复子对象层级，避免把临时多选当作持久分组处理。 */
   function ungroupSelection() {
     const group = canvas?.getActiveObject();
     if (
@@ -690,6 +723,7 @@ export function useDesignEditor(id: string) {
     }
     changed();
   }
+  /** 校验新画布尺寸后调整工作区；不自动缩放已有对象。 */
   function resize(width: number, height: number) {
     if (!canvas || busy.value || !design.value) return;
     try {
@@ -704,6 +738,7 @@ export function useDesignEditor(id: string) {
       error.value = (e as Error).message;
     }
   }
+  /** 按作品实际尺寸将当前对象居中，不使用屏幕视口尺寸定位。 */
   function center() {
     const obj = canvas?.getActiveObject();
     if (!canvas || !obj || busy.value || (obj as EditableObject).editorLocked)
@@ -720,6 +755,7 @@ export function useDesignEditor(id: string) {
     canvas.requestRenderAll();
     changed();
   }
+  /** 让后端把历史快照保存为新版本，再重新加载并重置本地撤销历史。 */
   async function restoreHistory(historyId: string) {
     if (!canvas || busy.value || !design.value) return false;
     busy.value = true;
@@ -758,6 +794,7 @@ export function useDesignEditor(id: string) {
     }
   }
   // 先保存当前版本再申请导出检查，确保上报记录对应实际导出的作品。
+  /** 先保存未提交修改，再预检并渲染导出；下载触发和结果上报失败分别提示。 */
   async function png(format: 'png' | 'jpeg' = 'png') {
     if (!canvas || !ready.value || busy.value) return;
     if (dirty.value) {
@@ -826,6 +863,7 @@ export function useDesignEditor(id: string) {
       busy.value = false;
     }
   }
+  /** 生成缩略封面资源并按版本绑定到作品，刷新本地版本号和保存基准。 */
   async function updateCover() {
     if (!canvas || !ready.value || busy.value) return;
     if (dirty.value) {
@@ -875,12 +913,14 @@ export function useDesignEditor(id: string) {
       busy.value = false;
     }
   }
+  /** 构造带文件名的下载链接，由调用方决定何时触发下载。 */
   function documentLink(href: string, name: string) {
     const link = document.createElement('a');
     link.href = href;
     link.download = name;
     return link;
   }
+  /** 处理保存、撤销、选区及方向键操作；文字输入场景保留正常键盘行为。 */
   function keyboard(event: KeyboardEvent) {
     const target = event.target as HTMLElement;
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') {

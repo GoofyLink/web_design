@@ -1,3 +1,6 @@
+/**
+ * @file 旧编辑器对象对齐和图层工具，结合当前选区与模板数据执行。
+ */
 import useCanvas from '@/views/Canvas/useCanvas';
 import useCenter from '@/views/Canvas/useCenter';
 import useCanvasZindex from './useCanvasZindex';
@@ -5,6 +8,7 @@ import { AlignCommand, ElementNames, LayerCommand } from '@/types/elements';
 import { useTemplatesStore } from '@/store';
 import { Group } from 'fabric';
 
+/** 返回选区对齐和图层工具，多选与单对象采用各自的坐标系。 */
 export default () => {
   const alignElement = (command: AlignCommand) => {
     const [canvas] = useCanvas();

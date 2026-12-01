@@ -1,3 +1,6 @@
+/**
+ * @file 系统字体与内置网页字体选项，不包含后端动态上传的字体列表。
+ */
 import { SystemFont } from '@/types/common';
 
 export const SYS_FONTS: SystemFont[] = [

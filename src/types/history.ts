@@ -1,3 +1,6 @@
+/**
+ * @file 旧编辑器撤销重做快照结构，供历史存储和回放共同使用。
+ */
 import type { SerializedObjectProps, Transform, FabricObject } from 'fabric';
 
 export interface Snapshot {

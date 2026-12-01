@@ -36,6 +36,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器图片面板，连接相关素材或编辑操作。
+ */
+
 import { onMounted, ref } from 'vue';
 import { Search } from '@element-plus/icons-vue';
 import { getImageDataURL } from '@/utils/image';

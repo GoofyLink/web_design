@@ -1,3 +1,4 @@
+<!-- 旧编辑器底部备案及站点信息展示。 -->
 <template>
   <div class="absolute bottom-[5px] text-[12px] icp">
     进网许可证：<a href="https://beian.miit.gov.cn/">鄂ICP备2022008030号-1</a>

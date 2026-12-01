@@ -1,3 +1,6 @@
+/**
+ * @file 保存对象变换信息并计算缩放约束，供控件拖动使用。
+ */
 import * as fabric from 'fabric';
 
 const getDistanceFromPointToLine = (

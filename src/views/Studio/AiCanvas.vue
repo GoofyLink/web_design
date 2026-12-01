@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file AI 画布页面：左侧编辑、右侧描述与本地排版入口，复用作品编辑器保存流程。
+ */
+
 import { onMounted, ref } from 'vue';
 import { useRoute, onBeforeRouteLeave } from 'vue-router';
 import {
@@ -49,6 +53,7 @@ const notice = ref(''),
   hand = ref(false),
   inspector = ref(true),
   assistant = ref(true);
+/** 执行本地排版并提示用户继续编辑；此入口不把描述发送给真实 AI 服务。 */
 async function generate(request: LocalLayoutRequest) {
   generating.value = true;
   notice.value = '';
@@ -62,12 +67,14 @@ async function generate(request: LocalLayoutRequest) {
     generating.value = false;
   }
 }
+/** 将选中的单张图片交给作品编辑器上传，重置输入以允许再次选择同一文件。 */
 async function upload(event: Event) {
   const el = event.target as HTMLInputElement;
   const file = el.files?.[0];
   el.value = '';
   if (file) await e.addImage(file);
 }
+/** 接收单张拖入图片，生成或保存期间不启动新的导入。 */
 function drop(event: DragEvent) {
   if (busy.value || generating.value) return;
   const files = event.dataTransfer?.files;
@@ -75,6 +82,7 @@ function drop(event: DragEvent) {
   else error.value = '请一次上传一张图片';
 }
 let drag: { x: number; y: number; left: number; top: number } | undefined;
+/** 手型模式下记录滚动起点并捕获指针，移动的是视口而非画布内容。 */
 function start(event: PointerEvent) {
   if (!hand.value || !stage.value) return;
   drag = {
@@ -86,6 +94,7 @@ function start(event: PointerEvent) {
   stage.value.setPointerCapture(event.pointerId);
   event.preventDefault();
 }
+/** 根据指针位移平移滚动容器，保持对象文档坐标不变。 */
 function move(event: PointerEvent) {
   if (!drag || !stage.value) return;
   stage.value.scrollLeft = drag.left - event.clientX + drag.x;

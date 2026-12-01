@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 示例海报视觉组件，用于静态展示，不承担真实作品保存。
+ */
+
 import type { DesignTemplate } from '../data';
 defineProps<{ item: DesignTemplate; compact?: boolean }>();
 </script>

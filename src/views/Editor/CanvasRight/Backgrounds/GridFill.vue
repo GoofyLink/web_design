@@ -54,6 +54,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 背景网格样式及配色面板。
+ */
+
 import { nextTick, ref, watch } from 'vue';
 import trianglify from '@/plugins/trianglify/trianglify';
 import { GridColorSelf } from '@/configs/colorGrid';

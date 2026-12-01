@@ -98,6 +98,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器水印参数和预览操作面板。
+ */
+
 import useCanvas from '@/views/Canvas/useCanvas';
 import useI18n from '@/hooks/useI18n';
 import { ref, reactive } from 'vue';

@@ -1,3 +1,6 @@
+/**
+ * @file 把 Fabric 选中对象映射为属性表单，并集中执行图层变更、滤镜、裁剪和排序。
+ */
 import { shallowRef } from 'vue';
 import {
   Canvas,
@@ -7,11 +10,13 @@ import {
   Shadow,
   filters,
 } from 'fabric';
+/** 为 Fabric 对象补充编辑器名称、锁定状态及持久化编辑 ID。 */
 export type EditableObject = FabricObject & {
   editorId?: string;
   editorLocked?: boolean;
   editorName?: string;
 };
+/** 图层列表的显示模型，顺序与画布堆叠关系转换后供侧栏展示。 */
 export interface LayerInfo {
   id: string;
   name: string;
@@ -20,6 +25,7 @@ export interface LayerInfo {
   locked: boolean;
   selected: boolean;
 }
+/** 选中对象表单模型，尺寸为缩放后的像素值，透明度使用百分数。 */
 export interface SelectionInfo {
   id: string;
   kind: string;
@@ -73,12 +79,15 @@ export function useCanvasEditing(
   const selected = shallowRef<SelectionInfo>();
   const selectionCount = shallowRef(0);
   const layers = shallowRef<LayerInfo[]>([]);
+  /** 读取 Fabric 当前活动对象，不把对象实例复制进表单状态。 */
   const current = () =>
     getCanvas()?.getActiveObject() as EditableObject | undefined;
+  /** 为无编辑 ID 的对象分配稳定标识，供图层列表定位。 */
   function identify(obj: EditableObject) {
     if (!obj.editorId) obj.editorId = crypto.randomUUID();
     return obj.editorId;
   }
+  /** 从画布重建图层与选区摘要；多选或锁定对象不作为单对象属性表单编辑。 */
   function sync() {
     const canvas = getCanvas();
     if (!canvas) return;
@@ -181,6 +190,7 @@ export function useCanvasEditing(
       shadowY: active.shadow?.offsetY || 0,
     };
   }
+  /** 统一校验编辑状态和锁定条件，修改后更新坐标、重绘、同步表单并记录历史。 */
   function mutate(fn: (obj: EditableObject, canvas: Canvas) => void) {
     const canvas = getCanvas(),
       obj = current();
@@ -202,6 +212,7 @@ export function useCanvasEditing(
       report((e as Error).message);
     }
   }
+  /** 校验表单字段并转换为 Fabric 属性；宽高通过缩放实现，可选择保持比例。 */
   function update(
     field: string,
     value: string | number | boolean,
@@ -266,6 +277,7 @@ export function useCanvasEditing(
       }
     });
   }
+  /** 切换当前对象的水平或垂直翻转，复用统一变更流程。 */
   function flip(axis: 'X' | 'Y') {
     mutate((obj) =>
       obj.set(
@@ -274,6 +286,7 @@ export function useCanvasEditing(
       ),
     );
   }
+  /** 把 -100 至 100 的界面值转换成滤镜参数，只替换对应色彩调整滤镜。 */
   function adjustImage(
     field: 'brightness' | 'contrast' | 'saturation',
     value: number,
@@ -293,6 +306,7 @@ export function useCanvasEditing(
       obj.applyFilters();
     });
   }
+  /** 移除亮度、对比度和饱和度调整，保留其他效果。 */
   function resetImageAdjustments() {
     mutate((obj) => {
       if (!(obj instanceof FabricImage)) return;
@@ -302,9 +316,11 @@ export function useCanvasEditing(
       obj.applyFilters();
     });
   }
+  /** 将当前对象顺时针旋转 90 度，并规范到一周范围。 */
   function rotate() {
     mutate((obj) => obj.rotate((obj.angle + 90) % 360));
   }
+  /** 校验描边和阴影参数，再更新对象外观，避免无效颜色或越界数值。 */
   function appearance(field: string, value: string | number | boolean) {
     mutate((obj) => {
       if (field === 'stroke' || field === 'shadowColor') {
@@ -339,6 +355,7 @@ export function useCanvasEditing(
       }
     });
   }
+  /** 应用命名的外观或图片预设，通过统一变更入口同步画布历史。 */
   function preset(name: string) {
     const presets: Record<string, [number, number, number]> = {
       original: [0, 0, 0],
@@ -367,6 +384,7 @@ export function useCanvasEditing(
       obj.applyFilters();
     });
   }
+  /** 以作品画布边界计算对象对齐位置，区别于视口居中。 */
   function alignCanvas(direction: string) {
     mutate((obj, c) => {
       const bounds = obj.getBoundingRect(),
@@ -392,6 +410,7 @@ export function useCanvasEditing(
       obj.set({ left: obj.left + dx, top: obj.top + dy });
     });
   }
+  /** 修改图层显示名称，不改变对象的资源 ID 或类型。 */
   function rename(id: string, name: string) {
     const c = getCanvas(),
       obj = c
@@ -409,6 +428,7 @@ export function useCanvasEditing(
     sync();
     changed();
   }
+  /** 调整当前对象的堆叠次序，并更新侧栏图层显示。 */
   function order(direction: 'up' | 'down' | 'top' | 'bottom') {
     mutate((obj, c) => {
       if (direction === 'up') c.bringObjectForward(obj);
@@ -417,6 +437,7 @@ export function useCanvasEditing(
       else c.sendObjectToBack(obj);
     });
   }
+  /** 校验原图裁剪范围并更新图片裁剪参数，保持对象可继续编辑。 */
   function crop(x: number, y: number, width: number, height: number) {
     mutate((obj) => {
       if (!(obj instanceof FabricImage)) return;
@@ -438,6 +459,7 @@ export function useCanvasEditing(
       obj.setPositionByOrigin(center, 'center', 'center');
     });
   }
+  /** 根据目标比例计算图片裁剪区域，复用裁剪校验流程。 */
   function cropRatio(ratio: number) {
     const info = selected.value;
     if (!info || info.kind !== 'image') return;
@@ -452,6 +474,7 @@ export function useCanvasEditing(
       height,
     );
   }
+  /** 根据编辑 ID 选择画布对象并同步属性面板。 */
   function select(id: string) {
     const c = getCanvas(),
       obj = c
@@ -468,6 +491,7 @@ export function useCanvasEditing(
     c.requestRenderAll();
     sync();
   }
+  /** 切换指定图层的显示或锁定状态，并更新画布交互能力。 */
   function toggle(id: string, key: 'visible' | 'locked') {
     const c = getCanvas(),
       obj = c

@@ -3,6 +3,10 @@
 </template>
 
 <script setup lang="ts">
+/**
+ * @file 旧 GitHub OAuth 回调页面；与内部账号登录接口分开维护。
+ */
+
 import { onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { oauthCallbackGithub } from '@/api/oauth';

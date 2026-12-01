@@ -1,3 +1,6 @@
+/**
+ * @file 处理旧编辑器的 Pixi 图像滤镜和遮罩消息，按任务返回处理结果。
+ */
 import {
   Application,
   Texture,

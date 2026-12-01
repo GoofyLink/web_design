@@ -1,3 +1,6 @@
+/**
+ * @file 旧编辑器内置示例模板数据，不代表后端已发布的模板目录。
+ */
 // @ts-nocheck
 import { Template } from '@/types/canvas';
 

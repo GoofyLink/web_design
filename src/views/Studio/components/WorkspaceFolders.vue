@@ -1,7 +1,12 @@
 <script setup lang="ts">
+/**
+ * @file 文件夹列表与编辑弹窗，保存删除携带版本，加载结果使用序号隔离。
+ */
+
 import { computed, ref, watch } from 'vue';
 import { studioRequest, useStudioSession } from '../useStudioSession';
 import StudioDialog from './StudioDialog.vue';
+/** 文件夹摘要，版本用于名称修改和删除时的并发检查。 */
 export interface Folder {
   id: string;
   name: string;
@@ -23,6 +28,7 @@ const current = computed(() =>
   folders.value.find((f) => f.id === props.modelValue),
 );
 let generation = 0;
+/** 读取文件夹列表，使用请求序号避免旧结果覆盖新状态。 */
 async function load() {
   const seq = ++generation;
   error.value = '';
@@ -37,11 +43,13 @@ async function load() {
     if (seq === generation) error.value = (e as Error).message;
   }
 }
+/** 打开新增或重命名弹窗，并准备对应名称与版本。 */
 function edit(folder?: Folder) {
   editing.value = folder;
   name.value = folder?.name || '';
   dialog.value = true;
 }
+/** 新增或按版本修改文件夹，成功后刷新列表。 */
 async function save() {
   if (busy.value || !name.value.trim()) return;
   busy.value = true;
@@ -65,6 +73,7 @@ async function save() {
     busy.value = false;
   }
 }
+/** 确认后按版本删除当前文件夹；其中作品仍保留，移出当前文件夹筛选。 */
 async function remove() {
   const folder = current.value;
   if (!folder || !confirm('删除这个文件夹？其中的作品会保留。')) return;

@@ -1,3 +1,6 @@
+/**
+ * @file 管理旧编辑器撤销重做记录及 IndexedDB 快照，维护游标与历史容量。
+ */
 import { defineStore, storeToRefs } from 'pinia';
 import { IndexableTypeArray } from 'dexie';
 import { useTemplatesStore } from '@/store';

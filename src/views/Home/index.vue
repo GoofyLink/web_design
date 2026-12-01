@@ -82,6 +82,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 保留的旧版首页容器；当前站点首页由 Studio 路由承载。
+ */
+
 import MainSearch from './components/MainSearch.vue';
 import MainScene from './components/MainScene.vue';
 import MainTools from './components/MainTools.vue';

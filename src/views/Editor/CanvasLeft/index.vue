@@ -9,6 +9,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器左侧面板，组合分类标签、素材菜单与页面缩略图。
+ */
+
 import Label from './Label/index.vue';
 import Menu from './Menu/index.vue';
 import Thumb from './Thumb/index.vue';

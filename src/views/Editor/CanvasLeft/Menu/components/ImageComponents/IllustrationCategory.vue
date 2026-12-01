@@ -83,6 +83,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器插画分类展示与选择入口。
+ */
+
 import { onMounted, ref, computed } from 'vue';
 import { debounce, throttle } from 'lodash-es';
 import {

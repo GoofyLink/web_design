@@ -1,3 +1,6 @@
+/**
+ * @file 本地批量图片处理的浏览器回归，检查格式和尺寸输出。
+ */
 const { chromium, expect } = require(process.env.PLAYWRIGHT_MODULE ||
   'playwright/test');
 const assert = require('node:assert/strict');

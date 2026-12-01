@@ -1,3 +1,6 @@
+/**
+ * @file 按需加载浏览器人像分割模型并生成蒙版；模型输出仍可由用户手工修正。
+ */
 import { FilesetResolver, ImageSegmenter } from '@mediapipe/tasks-vision';
 import simdLoader from '../../../node_modules/@mediapipe/tasks-vision/wasm/vision_wasm_internal.js?url';
 import simdBinary from '../../../node_modules/@mediapipe/tasks-vision/wasm/vision_wasm_internal.wasm?url';

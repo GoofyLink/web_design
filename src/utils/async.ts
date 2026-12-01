@@ -1,4 +1,7 @@
 /**
+ * @file 空闲调度及惰性值计算工具，提供可取消的任务包装。
+ */
+/**
  * A disposable object
  */
 export interface IDisposable {

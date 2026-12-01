@@ -1,3 +1,6 @@
+/**
+ * @file 通用作品编辑器工具栏、画布和属性区布局。
+ */
 .image-editor {
   height: 100dvh;
   display: flex;

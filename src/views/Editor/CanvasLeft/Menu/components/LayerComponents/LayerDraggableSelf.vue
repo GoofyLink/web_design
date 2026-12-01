@@ -28,6 +28,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器当前图层条目，保持组合结构与画布层级同步。
+ */
+
 import { PropType } from 'vue';
 import { Object as FabricObject, SerializedObjectProps } from 'fabric';
 import { ElementNames } from '@/types/elements';

@@ -13,6 +13,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器圆形对象专用属性面板。
+ */
+
 import ElementPosition from '../Components/ElementPosition.vue';
 import ElementOpacity from '../Components/ElementOpacity.vue';
 import ElementOutline from '../Components/ElementOutline.vue';

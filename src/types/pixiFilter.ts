@@ -1,3 +1,6 @@
+/**
+ * @file 旧编辑器 Pixi 滤镜参数的类型约定。
+ */
 export interface PixiFilter {
   type: string;
 }

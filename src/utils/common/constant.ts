@@ -1,3 +1,6 @@
+/**
+ * @file 界面主题及演示数据使用的常量和随机值工具。
+ */
 export const THEME_TYPE = [
   {
     id: 0,

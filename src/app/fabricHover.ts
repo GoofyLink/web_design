@@ -1,3 +1,6 @@
+/**
+ * @file 在悬停时绘制对象边界提示，不改变作品对象的实际描边。
+ */
 import {
   Object as FabricObject,
   CanvasEvents,

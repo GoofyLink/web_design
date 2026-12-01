@@ -12,6 +12,10 @@
 </template>
 
 <script setup lang="ts">
+/**
+ * @file 旧首页的设计场景入口展示。
+ */
+
 import { HomeScenes } from '@/configs/home';
 </script>
 

@@ -1,3 +1,6 @@
+/**
+ * @file 封装剪贴板读写，以及自定义模板、表格文本的解析。
+ */
 import Clipboard from 'clipboard';
 import { decrypt } from '@/utils/crypto';
 
@@ -28,6 +31,7 @@ export const copyText = (text: string) => {
 };
 
 // 读取剪贴板
+/** 读取系统剪贴板文本；空内容或不支持直接读取时提示改用粘贴快捷键。 */
 export const readClipboard = (): Promise<string> => {
   return new Promise((resolve, reject) => {
     if (navigator.clipboard?.readText) {
@@ -40,6 +44,7 @@ export const readClipboard = (): Promise<string> => {
 };
 
 // 解析加密后的剪贴板内容
+/** 尝试解码旧编辑器的自定义内容，失败时原样返回文本供普通文字粘贴。 */
 export const pasteCustomClipboardString = (text: string) => {
   let clipboardData;
   try {
@@ -52,6 +57,7 @@ export const pasteCustomClipboardString = (text: string) => {
 };
 
 // 尝试解析剪贴板内容是否为Excel表格（或类似的）数据格式
+/** 按 CRLF 和制表符解析矩形表格，单列或行列数不一致时返回 null。 */
 export const pasteExcelClipboardString = (text: string): string[][] | null => {
   const lines: string[] = text.split('\r\n');
 

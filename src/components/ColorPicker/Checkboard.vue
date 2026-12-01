@@ -3,6 +3,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 透明色预览使用的棋盘格底纹。
+ */
+
 import { computed } from 'vue';
 
 const props = defineProps({

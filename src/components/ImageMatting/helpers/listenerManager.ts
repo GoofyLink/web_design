@@ -1,3 +1,6 @@
+/**
+ * @file 统一注册和释放旧版抠图鼠标及滚轮监听，避免重复绑定。
+ */
 import { EventType } from '../constants';
 import {
   UnbindDownUpCache,

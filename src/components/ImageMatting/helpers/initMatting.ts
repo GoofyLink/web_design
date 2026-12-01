@@ -1,3 +1,6 @@
+/**
+ * @file 准备旧版抠图图像、蒙版及输入输出上下文。
+ */
 import { DEFAULT_IMAGE_SMOOTH_CHOICE, INITIAL_GAP_SIZE } from '../constants';
 import { TransformConfig } from '../types/common';
 import {

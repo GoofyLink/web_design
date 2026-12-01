@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 只读还原作品画布；素材通过访问票据加载，预览销毁时回收临时资源。
+ */
+
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { StaticCanvas } from 'fabric';
 import type { DesignContent } from '../designDocument';
@@ -11,6 +15,7 @@ const element = ref<HTMLCanvasElement>(),
 let canvas: StaticCanvas | undefined,
   disposed = false;
 const urls: string[] = [];
+/** 递归还原图片及字体引用；临时地址只用于本次预览并加入回收列表。 */
 async function hydrate(node: any): Promise<void> {
   if (!node || typeof node !== 'object') return;
   if (node.fontAssetId)

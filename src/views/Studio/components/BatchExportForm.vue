@@ -1,7 +1,12 @@
 <script setup lang="ts">
+/**
+ * @file 提交后端批量导出任务的表单，选择服务商和带版本的作品列表。
+ */
+
 import { onMounted, shallowRef } from 'vue';
 import { studioRequest } from '../useStudioSession';
 const emit = defineEmits<{ created: [] }>();
+/** 批量任务中的作品摘要，版本用于提交时锁定文档快照。 */
 interface Design {
   id: string;
   title: string;
@@ -21,6 +26,7 @@ const busy = shallowRef(false),
   notice = shallowRef('');
 let previousPayload = '',
   key = crypto.randomUUID();
+/** 分页查询可选作品，加载中阻止重复请求。 */
 async function load() {
   if (busy.value) return;
   busy.value = true;
@@ -39,6 +45,7 @@ async function load() {
     busy.value = false;
   }
 }
+/** 读取渲染服务和可用任务额度，剔除已不可用的服务选择。 */
 async function capabilities() {
   error.value = '';
   try {
@@ -54,16 +61,19 @@ async function capabilities() {
     error.value = (e as Error).message;
   }
 }
+/** 切换作品选择状态，一次最多选择 10 份作品。 */
 function toggle(design: Design) {
   if (selected.value.some((d) => d.id === design.id))
     selected.value = selected.value.filter((d) => d.id !== design.id);
   else if (selected.value.length < 10)
     selected.value = [...selected.value, design];
 }
+/** 重置到第一页并按关键词查询作品。 */
 function search() {
   page.value = 1;
   void load();
 }
+/** 提交带版本的作品集合；相同载荷重试复用幂等键，成功后清空选择并刷新额度。 */
 async function submit() {
   if (busy.value || !provider.value || !selected.value.length) return;
   busy.value = true;

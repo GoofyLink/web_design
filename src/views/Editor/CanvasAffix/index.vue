@@ -54,6 +54,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器浮动操作区域。
+ */
+
 import { ref } from 'vue';
 import { storeToRefs } from 'pinia';
 import { CanvasElement } from '@/types/canvas';

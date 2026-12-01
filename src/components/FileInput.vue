@@ -13,6 +13,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 包装隐藏文件输入，通过事件向调用方返回选择的文件。
+ */
+
 import { ref } from 'vue';
 
 defineProps({

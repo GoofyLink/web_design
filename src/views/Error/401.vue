@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 权限不足时的提示页和返回入口。
+ */
+
 import { reactive, toRefs } from 'vue';
 import { useRouter } from 'vue-router';
 

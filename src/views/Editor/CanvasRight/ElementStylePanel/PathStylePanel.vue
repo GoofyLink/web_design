@@ -17,6 +17,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器路径对象专用属性面板。
+ */
+
 import ElementPosition from '../Components/ElementPosition.vue';
 import ElementOpacity from '../Components/ElementOpacity.vue';
 import ElementOutline from '../Components/ElementOutline.vue';

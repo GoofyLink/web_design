@@ -15,6 +15,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器移动端布局，适配画布与操作面板。
+ */
+
 // import CanvasLeft from './CanvasLeft/index.vue'
 // import CanvasMenu from './CanvasMenu/index.vue'
 // import MobileThumb from './CanvasLeft/Thumb/mobile.vue'

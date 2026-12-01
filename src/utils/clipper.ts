@@ -1,3 +1,6 @@
+/**
+ * @file 把 Fabric 路径转换为 Clipper 多边形，执行图形布尔运算后恢复坐标。
+ */
 import { Path, Object as FabricObject } from 'fabric';
 import ClipperLib from 'clipper-lib';
 import Raphael from 'raphael';

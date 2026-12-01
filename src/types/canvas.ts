@@ -1,3 +1,6 @@
+/**
+ * @file 旧编辑器画布、页面、背景与扩展对象的共享类型契约。
+ */
 import type {
   Gradient,
   Pattern,

@@ -62,6 +62,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 图片取色与颜色填充操作界面，配合文件读取及画布预览。
+ */
+
 import { computed, ref, watch, nextTick } from 'vue';
 import { UploadFilled } from '@element-plus/icons-vue';
 import { getImageDataURL, getImageText } from '@/utils/image';

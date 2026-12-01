@@ -1,3 +1,6 @@
+/**
+ * @file Fabric 扩展使用的版本、矩阵、鼠标按钮及几何常量，保留原引擎约定。
+ */
 import type { TMat2D } from 'fabric';
 // // use this syntax so babel plugin see this import here
 import { version } from 'fabric';

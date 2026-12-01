@@ -1,3 +1,6 @@
+/**
+ * @file 旧抠图上传结果及图片尺寸结构。
+ */
 export interface ImageSize {
   width: number;
   height: number;

@@ -1,3 +1,6 @@
+/**
+ * @file 从原图应用裁剪、旋转、色彩与布局，返回渲染位图而不写入服务端。
+ */
 import { filters, photoBox, type PhotoSettings } from './photoModel';
 // Pixels stay off the UI thread. Previews and exports share the same pipeline.
 self.onmessage = async (

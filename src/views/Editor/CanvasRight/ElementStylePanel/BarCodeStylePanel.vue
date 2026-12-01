@@ -89,6 +89,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器条码对象专用属性面板。
+ */
+
 import { computed, onMounted, ref } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useMainStore, useTemplatesStore } from '@/store';

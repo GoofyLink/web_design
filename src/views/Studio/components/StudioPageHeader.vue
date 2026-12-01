@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file Studio 内页标题与返回导航的公共展示组件。
+ */
+
 import StudioIcon from './StudioIcon.vue';
 </script>
 

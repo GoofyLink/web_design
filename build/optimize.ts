@@ -1,3 +1,6 @@
+/**
+ * @file Vite 依赖预构建配置，用于控制开发启动时的模块预处理。
+ */
 const include = [
   'vue',
   'axios',
@@ -79,9 +82,9 @@ const include = [
   'element-plus/es/components/collapse/style/css',
   'element-plus/es/components/collapse-item/style/css',
   'element-plus/es/components/button-group/style/css',
-  'element-plus/es/components/text/style/css'
-]
+  'element-plus/es/components/text/style/css',
+];
 
-const exclude = []
+const exclude = [];
 
-export { include, exclude }
+export { include, exclude };

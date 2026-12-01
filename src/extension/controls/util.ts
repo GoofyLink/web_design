@@ -1,3 +1,6 @@
+/**
+ * @file 扩展控件共享的坐标与变换辅助函数。
+ */
 import * as fabric from 'fabric';
 import type {
   Object as FabricObject,

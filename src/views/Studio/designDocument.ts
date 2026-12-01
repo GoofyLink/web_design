@@ -1,3 +1,6 @@
+/**
+ * @file 定义 Go 后端画布契约，统一空白文档、图片上传和图片作品初始化。
+ */
 import { studioRequest } from './useStudioSession';
 /** 服务端保存的画布文档；资源引用使用资产 ID，不持久化临时访问凭证。 */
 export interface DesignContent {
@@ -9,6 +12,7 @@ export interface DesignContent {
   coverAssetId?: string;
   document: Record<string, any>;
 }
+/** 后端返回的作品及版本；更新必须携带该版本以检查并发冲突。 */
 export interface SavedDesign {
   id: string;
   title: string;

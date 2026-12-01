@@ -1,3 +1,6 @@
+/**
+ * @file 图形、路径、文字及特效面板使用的元素类型与枚举。
+ */
 import { ImageHit } from '@/api/static/types';
 import { XY } from 'fabric';
 import { ImageElement } from './canvas';

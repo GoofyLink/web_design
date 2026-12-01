@@ -15,6 +15,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 根组件：组合 Element Plus 语言配置、Naive UI 主题和路由出口。
+ */
+
 import useI18n from '@/hooks/useI18n';
 import { NConfigProvider } from 'naive-ui';
 import { studioTheme } from '@/views/Studio/studioTheme';

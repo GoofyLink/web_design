@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 选中对象属性面板，组合位置、尺寸、文字及图片裁剪相关控件。
+ */
+
 import { reactive, ref, watch } from 'vue';
 import type { SelectionInfo } from '../useCanvasEditing';
 import EditorImageAdjustments from './EditorImageAdjustments.vue';
@@ -50,6 +54,7 @@ watch(
   () => [props.width, props.height],
   () => Object.assign(size, { width: props.width, height: props.height }),
 );
+/** 将输入文本转为数值并附带比例锁状态交给编辑层校验。 */
 function number(field: string, e: Event) {
   emit(
     'update',

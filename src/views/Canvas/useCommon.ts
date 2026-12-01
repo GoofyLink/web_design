@@ -1,3 +1,6 @@
+/**
+ * @file 创建旧编辑器工作区、裁切区和辅助蒙层等非业务图层。
+ */
 import { useFabricStore, useTemplatesStore } from '@/store';
 import { DefaultDPI, DefaultRatio } from '@/configs/size';
 import { Padding } from '@/configs/background';

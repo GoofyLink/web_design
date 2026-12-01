@@ -1,3 +1,6 @@
+/**
+ * @file 保存旧编辑器的画布缩放、工作区和交互状态。
+ */
 import { defineStore } from 'pinia';
 import { Point } from 'fabric/fabric-impl';
 import { verticalLine, horizontalLine } from '@/types/elements';

@@ -329,6 +329,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器文本框对象专用属性面板。
+ */
+
 import { computed, ref, onMounted } from 'vue';
 import { useMainStore, useTemplatesStore } from '@/store';
 import { storeToRefs } from 'pinia';

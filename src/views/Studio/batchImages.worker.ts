@@ -1,9 +1,13 @@
+/**
+ * @file 在 Worker 内解码、缩放和编码单个批量任务，使用消息 ID 关联返回结果。
+ */
 import * as UTIF from 'utif';
 import factory from '@jsquash/avif/codec/enc/avif_enc.js';
 import wasmUrl from '@jsquash/avif/codec/enc/avif_enc.wasm?url';
 import { defaultOptions } from '@jsquash/avif/meta.js';
 import { geometry, checkDimensions, type BatchOptions } from './batchGeometry';
 
+/** 编码 24 位 BMP：像素按 BGR 顺序、行从底部开始，并对齐到四字节边界。 */
 function bmp(data: ImageData) {
   const { width: w, height: h } = data,
     stride = (w * 3 + 3) & ~3;

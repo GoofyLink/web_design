@@ -1,4 +1,7 @@
 /**
+ * @file JSON 化的 localStorage 与 sessionStorage 包装，不代替令牌安全存储设计。
+ */
+/**
  * window.localStorage 浏览器永久缓存
  */
 export const localStorage = {

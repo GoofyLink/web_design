@@ -1,3 +1,6 @@
+/**
+ * @file 旧版抠图模块的事件注册与解绑类型契约。
+ */
 export interface MouseListenerContext {
   /** 触发鼠标事件的目标DOM */
   mouseTarget: HTMLElement;

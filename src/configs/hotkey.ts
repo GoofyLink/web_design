@@ -1,3 +1,6 @@
+/**
+ * @file 快捷键名称与帮助文案，实际执行逻辑在 useCanvasHotkey 中维护。
+ */
 export const enum KEYS {
   C = 'C',
   V = 'V',

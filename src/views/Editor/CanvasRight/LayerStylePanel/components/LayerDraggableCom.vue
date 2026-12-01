@@ -90,6 +90,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器图层拖放容器，保持组合结构与画布层级同步。
+ */
+
 import useHandleElement from '@/hooks/useHandleElement';
 import { useMainStore, useTemplatesStore } from '@/store';
 import { TextboxElement } from '@/types/canvas';

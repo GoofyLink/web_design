@@ -1,3 +1,6 @@
+/**
+ * @file Fabric 对象与控件的补充类型及角度工具。
+ */
 import type { Control } from 'fabric';
 import { PiBy180 } from '@/utils/common';
 

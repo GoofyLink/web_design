@@ -12,6 +12,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器图层树视图和层级交互。
+ */
+
 import { computed, ref, unref } from 'vue';
 import { Search } from '@element-plus/icons-vue';
 import { storeToRefs } from 'pinia';

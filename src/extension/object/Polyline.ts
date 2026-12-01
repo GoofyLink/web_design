@@ -1,3 +1,6 @@
+/**
+ * @file 旧编辑器的折线对象扩展；序列化字段与 Fabric 类型注册需同步维护。
+ */
 import { TControlSet } from '@/types/fabric';
 import {
   polygonPositionHandler,

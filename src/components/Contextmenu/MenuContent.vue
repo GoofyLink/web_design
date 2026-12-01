@@ -33,6 +33,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 右键菜单条目与子菜单展示，执行传入的菜单动作。
+ */
+
 import { PropType } from 'vue';
 import { ContextMenu } from './types';
 

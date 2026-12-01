@@ -1,3 +1,6 @@
+/**
+ * @file 计算旋转后元素的边界、偏移和尺寸，供编辑器定位及吸附使用。
+ */
 import tinycolor from 'tinycolor2';
 import { nanoid } from 'nanoid';
 import { Template, CanvasElement } from '@/types/canvas';

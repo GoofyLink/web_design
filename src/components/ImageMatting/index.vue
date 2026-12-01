@@ -113,6 +113,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧版抠图工具容器，组合图像输入与手动蒙版编辑界面。
+ */
+
 import { computed, ref, watch, reactive } from 'vue';
 import { UploadFilled } from '@element-plus/icons-vue';
 import { getImageDataURL, getImageText, getImageSize } from '@/utils/image';

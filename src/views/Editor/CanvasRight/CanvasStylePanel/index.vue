@@ -186,6 +186,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器画布级尺寸和外观设置面板。
+ */
+
 import { Rect } from 'fabric';
 import { storeToRefs } from 'pinia';
 import { ElMessage } from 'element-plus';

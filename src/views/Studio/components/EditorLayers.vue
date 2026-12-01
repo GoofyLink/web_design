@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 显示图层顺序与状态，向父级提交选择、重命名、显隐和锁定操作。
+ */
+
 import type { LayerInfo } from '../useCanvasEditing';
 defineProps<{ layers: LayerInfo[]; disabled: boolean }>();
 const emit = defineEmits<{
@@ -7,6 +11,7 @@ const emit = defineEmits<{
   order: [direction: 'up' | 'down' | 'top' | 'bottom'];
   rename: [id: string, name: string];
 }>();
+/** 收集新图层名称并发出事件，最终长度校验及修改由编辑层负责。 */
 function rename(id: string, name: string) {
   const value = window.prompt('图层名称（最多 80 字）', name);
   if (value !== null) emit('rename', id, value);

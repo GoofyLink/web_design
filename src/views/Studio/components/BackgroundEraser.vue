@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 人像抠图操作界面，组合工具、背景选项与蒙版预览。
+ */
+
 import { computed } from 'vue';
 import { NButton, NSlider, NSelect, NSpin } from 'naive-ui';
 import { usePortraitCutout } from '../usePortraitCutout';

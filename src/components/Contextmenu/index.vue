@@ -18,6 +18,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 自定义右键菜单容器，管理展示位置与关闭交互。
+ */
+
 import { computed, PropType } from 'vue';
 import { ContextMenu, Axis } from './types';
 

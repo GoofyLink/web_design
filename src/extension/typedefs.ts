@@ -1,3 +1,6 @@
+/**
+ * @file Fabric 扩展对象和自定义属性的类型契约。
+ */
 // https://www.typescriptlang.org/docs/handbook/utility-types.html
 // import type { Gradient } from './gradient/Gradient';
 // import type { Pattern } from './Pattern';

@@ -1,3 +1,6 @@
+/**
+ * @file 创建并取得旧编辑器 Fabric 实例，安装控件扩展及工作区初始化逻辑。
+ */
 import { watch } from 'vue';
 import { storeToRefs } from 'pinia';
 import {

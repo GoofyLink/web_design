@@ -1,3 +1,6 @@
+/**
+ * @file 自定义 Fabric 对象控制点，处理尺寸、曲率、路径等拖动交互。
+ */
 import { noop } from '@vueuse/core';
 import { TControlSet } from '@/types/fabric';
 import { PolygonElement } from '@/types/canvas';

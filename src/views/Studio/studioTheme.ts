@@ -1,3 +1,6 @@
+/**
+ * @file Naive UI 的 Studio 主题覆盖，统一按钮、表单和弹窗视觉变量。
+ */
 import type { GlobalThemeOverrides } from 'naive-ui';
 
 export const studioTheme: GlobalThemeOverrides = {

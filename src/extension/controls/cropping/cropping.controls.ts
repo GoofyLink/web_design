@@ -1,3 +1,6 @@
+/**
+ * @file 组装裁剪控件位置、绘制与处理器配置。
+ */
 import * as fabric from 'fabric';
 import {
   cropFromTop,

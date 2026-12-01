@@ -1,3 +1,6 @@
+/**
+ * @file 基础多边形命中判断，供图形编辑交互使用。
+ */
 export function containsPoint(
   pointer: { x: number; y: number },
   points: Array<{ x: number; y: number }>,

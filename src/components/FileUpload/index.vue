@@ -33,6 +33,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器文件导入弹窗，解析文件后加入模板状态。
+ */
+
 import { uploadFile } from '@/api/file';
 import { propertiesToInclude, WorkSpaceDrawData } from '@/configs/canvas';
 import useCanvasScale from '@/hooks/useCanvasScale';

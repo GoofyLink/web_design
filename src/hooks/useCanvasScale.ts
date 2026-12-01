@@ -1,3 +1,6 @@
+/**
+ * @file 管理旧编辑器视口缩放及工作区适配；视口比例不是文档像素尺寸。
+ */
 import { computed } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useFabricStore, useTemplatesStore } from '@/store';
@@ -8,6 +11,7 @@ import useCenter from '@/views/Canvas/useCenter';
 import { WorkSpaceThumbType } from '@/configs/canvas';
 import { getObjectsBoundingBox } from '@/extension/util/common';
 
+/** 返回视口缩放与工作区适配操作，界面百分比和作品像素尺寸分别维护。 */
 export default () => {
   const fabricStore = useFabricStore();
   const { zoom, wrapperRef, scalePercentage } = storeToRefs(fabricStore);

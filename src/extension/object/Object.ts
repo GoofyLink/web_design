@@ -1,3 +1,6 @@
+/**
+ * @file 旧编辑器的基础对象对象扩展；序列化字段与 Fabric 类型注册需同步维护。
+ */
 import {
   Object as OriginObject,
   FabricObjectProps,

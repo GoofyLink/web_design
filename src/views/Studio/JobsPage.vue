@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 异步任务中心页面，展示任务状态、详情和结果下载操作。
+ */
+
 import StudioPageHeader from './components/StudioPageHeader.vue';
 import LoginPanel from './components/LoginPanel.vue';
 import JobList from './components/JobList.vue';

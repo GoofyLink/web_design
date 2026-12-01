@@ -1,3 +1,6 @@
+/**
+ * @file 画布背景类型、填充方式及尺寸限制常量。
+ */
 export const TransparentFill = 'rgba(0,0,0,0)';
 export const MinSize = 30;
 export const MaxSize = 800;

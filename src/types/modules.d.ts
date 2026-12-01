@@ -1,3 +1,6 @@
+/**
+ * @file 为缺少类型的外部模块补充声明；声明不代表运行时一定具备对应能力。
+ */
 declare;
 ('@/plugins/trianglify/trianglify');
 

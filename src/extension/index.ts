@@ -1,3 +1,6 @@
+/**
+ * @file 通过副作用导入注册自定义 Fabric 对象，使反序列化可以识别扩展类型。
+ */
 import './object/Image';
 import './object/Group';
 import './object/Polygon';

@@ -1,3 +1,6 @@
+/**
+ * @file 路径蒙版的几何与绘制实现。
+ */
 import { Path as OriginPath } from '@/extension/object/Path';
 import { Image as FabricImage, SerializedPathProps } from 'fabric';
 

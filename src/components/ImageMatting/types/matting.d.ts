@@ -1,3 +1,6 @@
+/**
+ * @file 旧版抠图模块的抠图状态类型契约。
+ */
 export interface MattingType {
   value: {};
   /** 是否为擦除画笔 */

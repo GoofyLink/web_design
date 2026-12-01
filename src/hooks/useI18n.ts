@@ -1,3 +1,6 @@
+/**
+ * @file 统一取得项目国际化实例及响应式语言消息。
+ */
 /*
  * @Author: June 1601745371@qq.com
  * @Date: 2024-03-08 11:17:26
@@ -9,6 +12,7 @@
 import { useI18n as i18n } from 'vue-i18n';
 import { changeLocale } from '@/plugins/i18n';
 
+/** 组合 vue-i18n 返回值与项目语言切换方法，供旧组件共用。 */
 const useI18n = () => {
   return {
     changeLocale,

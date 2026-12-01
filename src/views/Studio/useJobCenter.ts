@@ -1,9 +1,13 @@
+/**
+ * @file 分页读取任务、查看执行详情和下载结果，处理任务操作后的列表刷新。
+ */
 import { onMounted, shallowRef } from 'vue';
 import {
   studioDownload,
   studioRequest,
   useStudioSession,
 } from './useStudioSession';
+/** 任务列表与详情模型，状态和额度由服务端维护。 */
 export interface StudioJob {
   id: string;
   kind: string;
@@ -35,6 +39,7 @@ export function useJobCenter() {
     error = shallowRef(''),
     notice = shallowRef('');
   let sequence = 0;
+  /** 分页读取任务列表，避免旧请求写回新的筛选结果。 */
   async function load() {
     const current = ++sequence;
     busy.value = true;
@@ -64,6 +69,7 @@ export function useJobCenter() {
       if (current === sequence) busy.value = false;
     }
   }
+  /** 读取单个任务详情，展示状态、错误及可访问的结果资源。 */
   async function inspect(id: string) {
     if (busy.value) return;
     busy.value = true;
@@ -76,6 +82,7 @@ export function useJobCenter() {
       busy.value = false;
     }
   }
+  /** 执行取消、重试或删除任务，并刷新列表及当前详情。 */
   async function act(job: StudioJob, action: 'cancel' | 'retry' | 'delete') {
     if (busy.value || (action === 'retry' && job.kind === 'ai-image')) return;
     const prompt =
@@ -102,6 +109,7 @@ export function useJobCenter() {
       busy.value = false;
     }
   }
+  /** 下载当前用户有权读取的任务结果，响应错误不作为文件保存。 */
   async function download(job: StudioJob) {
     if (busy.value || job.kind !== 'batch-export' || job.status !== 'succeeded')
       return;
@@ -123,10 +131,12 @@ export function useJobCenter() {
       busy.value = false;
     }
   }
+  /** 切换任务状态筛选并重新加载列表。 */
   function filter() {
     page.value = 1;
     void load();
   }
+  /** 切换任务页码并加载对应数据。 */
   function paginate(next: number) {
     page.value = next;
     void load();

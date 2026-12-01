@@ -14,6 +14,10 @@
 </template>
 
 <script setup lang="ts">
+/**
+ * @file 旧首页搜索栏及搜索分类选择。
+ */
+
 import { Search } from '@element-plus/icons-vue';
 const searchSelect = ref<string>('1');
 </script>

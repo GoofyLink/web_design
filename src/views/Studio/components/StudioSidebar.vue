@@ -1,10 +1,15 @@
 <script setup lang="ts">
+/**
+ * @file 站点侧边导航和账号入口，导航显隐不是服务端权限校验。
+ */
+
 import StudioIcon from './StudioIcon.vue';
 import { NAvatar, NButton, NDivider, NPopover } from 'naive-ui';
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 const accountOpen = ref(false);
 const router = useRouter();
+/** 关闭账号菜单并导航到账户设置页面。 */
 function accountPage(path: string) {
   accountOpen.value = false;
   void router.push(path);

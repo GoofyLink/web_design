@@ -92,6 +92,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 组合色相、透明度和数值输入的颜色选择器。
+ */
+
 import { computed, onMounted, ref, watch } from 'vue';
 import tinycolor, { ColorFormats } from 'tinycolor2';
 import { debounce } from 'lodash-es';

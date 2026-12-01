@@ -51,6 +51,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器素材分类标签和辅助入口。
+ */
+
 import { useMainStore } from '@/store';
 import { PoolType } from '@/types/common';
 import { storeToRefs } from 'pinia';

@@ -1,3 +1,6 @@
+/**
+ * @file 集中声明 Studio 与旧编辑器路由；页面可进入不代表已取得服务端资源权限。
+ */
 import { createRouter, createWebHistory } from 'vue-router';
 import type { RouteRecordRaw } from 'vue-router';
 // 静态路由

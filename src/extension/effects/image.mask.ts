@@ -1,3 +1,6 @@
+/**
+ * @file 为图片对象增加遮罩效果，连接遮罩资源与图像渲染。
+ */
 import { Image as FabricImage } from '@/extension/object/Image';
 import { Mask } from '@/types/elements';
 

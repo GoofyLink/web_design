@@ -10,6 +10,10 @@
 </template>
 
 <script lang="ts" setup>
+/**
+ * @file 旧编辑器画布中心区域，连接画布初始化与容器尺寸。
+ */
+
 import { storeToRefs } from 'pinia';
 import { onMounted, onUnmounted } from 'vue';
 import { useFabricStore, useMainStore, useTemplatesStore } from '@/store';

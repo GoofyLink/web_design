@@ -1,3 +1,6 @@
+/**
+ * @file 旧版抠图画板尺寸、笔刷、变换及事件常量。
+ */
 import { GapSize, RectSize, TransformConfig } from '../types/common';
 import { GLColor } from '../types/mattingDrawing';
 

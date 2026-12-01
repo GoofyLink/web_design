@@ -1,3 +1,6 @@
+/**
+ * @file 计算并绘制对象对齐辅助线，支持对象拖动时的吸附。
+ */
 import {
   StaticCanvas,
   Canvas,

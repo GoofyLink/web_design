@@ -1,3 +1,6 @@
+/**
+ * @file 管理旧版抠图笔刷状态及输入输出画板，组装初始化与监听配置。
+ */
 import {
   INITIAL_RADIUS,
   INITIAL_HARDNESS,

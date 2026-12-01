@@ -1,3 +1,6 @@
+/**
+ * @file 把 Fabric 原点名称或数值转换为相对中心的偏移。
+ */
 import { TOriginX, TOriginY } from '@/types/typedefs';
 
 const originOffset = {

@@ -1,3 +1,6 @@
+/**
+ * @file 旧编辑器的颜色对象扩展；序列化字段与 Fabric 类型注册需同步维护。
+ */
 import { Color as FabricColor, TColorArg } from 'fabric';
 
 export class Color extends FabricColor {

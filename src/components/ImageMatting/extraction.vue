@@ -49,6 +49,10 @@
 </template>
 
 <script setup lang="ts">
+/**
+ * @file 旧版图像提取界面，负责输入图像与抠图流程衔接。
+ */
+
 import { reactive, toRefs, nextTick, DefineComponent } from 'vue';
 import matting from './matting.vue';
 import { ElRadioGroup, ElRadio } from 'element-plus';

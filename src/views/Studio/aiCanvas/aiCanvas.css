@@ -1,3 +1,6 @@
+/**
+ * @file AI 画布三栏布局、工具栏和窄屏适配样式。
+ */
 .ai-board {
   height: 100dvh;
   display: flex;

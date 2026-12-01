@@ -1,3 +1,6 @@
+/**
+ * @file 旧编辑器 localStorage 包装及序列化处理。
+ */
 /*
  * @Author: June 1601745371@qq.com
  * @Date: 2024-03-08 10:48:02

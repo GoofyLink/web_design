@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file Studio 首页和工作区容器，协调导航、登录、搜索及创建弹层。
+ */
+
 import { computed, onMounted, ref } from 'vue';
 import { NButton, NInput } from 'naive-ui';
 import StudioSidebar from './StudioSidebar.vue';
@@ -18,6 +22,7 @@ const { user } = session;
 onMounted(() => {
   void session.init();
 });
+/** 退出内部用户会话，并更新首页的登录展示状态。 */
 async function logout() {
   try {
     await session.logout();
@@ -26,6 +31,7 @@ async function logout() {
     modal.value = '账号提示';
   }
 }
+/** 关闭登录弹层后导航到我的工作区。 */
 function loggedIn() {
   close();
   void router.push('/my');
@@ -42,6 +48,7 @@ const category = ref('全部分类');
 const query = ref('');
 const modal = ref('');
 const notice = ref('');
+/** 等待下一帧后平滑滚动到模板展示区域。 */
 function gallery() {
   requestAnimationFrame(() =>
     document
@@ -49,14 +56,17 @@ function gallery() {
       ?.scrollIntoView({ behavior: 'smooth' }),
   );
 }
+/** 保存去除首尾空白的搜索词，并滚动到模板展示区域。 */
 function search(value: string) {
   query.value = value.trim();
   gallery();
 }
+/** 更新场景分类并滚动到模板展示区域。 */
 function chooseCategory(value: string) {
   category.value = value;
   gallery();
 }
+/** 统一处理侧栏导航意图，协调当前弹层与页面状态。 */
 async function navigate(value: string) {
   if (value === '我的') {
     await router.push('/my');
@@ -71,6 +81,7 @@ async function navigate(value: string) {
       .querySelector('.studio-main')
       ?.scrollTo({ top: 0, behavior: 'smooth' });
 }
+/** 按工具入口选择创建弹层或对应工具页面。 */
 function tool(value: string) {
   notice.value = '';
   const paths: Record<string, string> = {
@@ -83,6 +94,7 @@ function tool(value: string) {
   };
   if (paths[value]) void router.push('/tools/' + paths[value]);
 }
+/** 关闭当前首页弹层并清理其显示状态。 */
 function close() {
   modal.value = '';
   notice.value = '';
